@@ -20,6 +20,8 @@ export async function POST(request: Request) {
 
   const { amount, method, evidence } = await request.json();
   if (!amount || amount <= 0) return NextResponse.json({ success: false, error: 'Monto inválido' }, { status: 400 });
+  if (amount < 250) return NextResponse.json({ success: false, error: 'La recarga mínima es de $250.00 MXN' }, { status: 400 });
+  if (!evidence) return NextResponse.json({ success: false, error: 'Debes subir el comprobante de transferencia' }, { status: 400 });
 
   const reference = 'NXM-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substring(2, 6).toUpperCase();
 

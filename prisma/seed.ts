@@ -170,11 +170,11 @@ async function main() {
 
   // Default site config
   const configs = [
-    { key: 'bank_name', value: 'Banco Nexum' },
-    { key: 'bank_clabe', value: '0000 0000 0000 0000 00' },
-    { key: 'bank_reference', value: 'NEXUM' },
-    { key: 'bank_account', value: 'Nexum Digital SA de CV' },
-    { key: 'min_payment', value: '50' },
+    { key: 'bank_name', value: 'SANTANDER' },
+    { key: 'bank_clabe', value: '0146 1014 0229 4278 94' },
+    { key: 'bank_reference', value: 'PANELTRAMITES' },
+    { key: 'bank_account', value: 'EVANGELINA GARCIA' },
+    { key: 'min_payment', value: '250' },
     { key: 'max_payment', value: '50000' },
     { key: 'site_name', value: 'Nexum' },
     { key: 'site_description', value: 'Plataforma de Trámites Digitales' },
