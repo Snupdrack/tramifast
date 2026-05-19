@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUM - Plataforma de Tramites Digitales (Preview)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23a800e6'/><stop offset='1' stop-color='%23c026d3'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><text x='50' y='68' font-family='Arial' font-size='50' font-weight='bold' fill='white' text-anchor='middle'>N</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0f; }
+  ::-webkit-scrollbar-thumb { background: #2a2a45; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #a800e6; }
+
+  body {
+    background: #0a0a0f;
+    color: #fff;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+
+  /* ─── NAVIGATION ─── */
+  .nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid #2a2a45;
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none; cursor: pointer;
+  }
+  .nav-logo-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #a800e6, #c026d3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-icon svg { width: 20px; height: 20px; color: white; }
+  .nav-logo-text {
+    font-size: 20px; font-weight: 700;
+    background: linear-gradient(90deg, #a855f7, #d946ef);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links { display: flex; align-items: center; gap: 24px; }
+  .nav-link {
+    font-size: 14px; color: #d1d5db; text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: #fff; }
+  .nav-link svg { width: 16px; height: 16px; }
+  .nav-wallet {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 8px;
+    background: rgba(168,0,230,0.1);
+    border: 1px solid rgba(168,0,230,0.3);
+  }
+  .nav-wallet svg { width: 16px; height: 16px; color: #a800e6; }
+  .nav-wallet span { font-size: 14px; font-weight: 600; color: #a800e6; }
+  .nav-user {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 8px;
+    background: #25253d; border: 1px solid #2a2a45;
+    cursor: pointer;
+  }
+  .nav-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, #a800e6, #c026d3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: white;
+  }
+  .nav-user span { font-size: 14px; color: #d1d5db; }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 80px 16px 96px; text-align: center;
+  }
+  .hero-gradient {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(168,0,230,0.05) 0%, transparent 100%);
+  }
+  .hero-blob1 {
+    position: absolute; top: 80px; left: 25%;
+    width: 288px; height: 288px;
+    background: rgba(168,0,230,0.1); border-radius: 50%;
+    filter: blur(64px);
+  }
+  .hero-blob2 {
+    position: absolute; bottom: 40px; right: 25%;
+    width: 224px; height: 224px;
+    background: rgba(192,38,211,0.1); border-radius: 50%;
+    filter: blur(64px);
+  }
+  .hero-content { position: relative; max-width: 1280px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 999px;
+    background: rgba(168,0,230,0.1);
+    border: 1px solid rgba(168,0,230,0.2);
+    color: #a800e6; font-size: 14px; font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .hero-badge svg { width: 16px; height: 16px; }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 60px); font-weight: 700;
+    line-height: 1.1; margin-bottom: 24px;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, #a855f7, #d946ef);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: clamp(16px, 2vw, 20px); color: #9ca3af;
+    max-width: 672px; margin: 0 auto 40px;
+  }
+  .hero-search {
+    max-width: 576px; margin: 0 auto 32px; position: relative;
+  }
+  .hero-search svg {
+    position: absolute; left: 16px; top: 50%;
+    transform: translateY(-50%); width: 20px; height: 20px; color: #6b7280;
+  }
+  .hero-search input {
+    width: 100%; padding: 16px 16px 16px 48px;
+    background: #1a1a2e; border: 1px solid #2a2a45;
+    border-radius: 12px; color: white; font-size: 18px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .hero-search input::placeholder { color: #6b7280; }
+  .hero-search input:focus { border-color: #a800e6; box-shadow: 0 0 0 3px rgba(168,0,230,0.15); }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 32px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #a800e6, #c026d3);
+    color: white; font-size: 18px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { filter: brightness(0.9); transform: translateY(-1px); }
+  .btn-primary svg { width: 20px; height: 20px; }
+
+  /* ─── STATS ─── */
+  .stats {
+    padding: 32px 16px;
+    border-top: 1px solid #2a2a45;
+    border-bottom: 1px solid #2a2a45;
+    background: #0f0f1a;
+  }
+  .stats-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px 32px;
+  }
+  .stat {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .stat-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .stat-icon svg { width: 24px; height: 24px; }
+  .stat-icon.purple { background: rgba(168,0,230,0.15); color: #a800e6; }
+  .stat-icon.green { background: rgba(16,185,129,0.15); color: #10b981; }
+  .stat-icon.blue { background: rgba(59,130,246,0.15); color: #3b82f6; }
+  .stat-icon.amber { background: rgba(245,158,11,0.15); color: #f59e0b; }
+  .stat-value { font-size: 24px; font-weight: 700; }
+  .stat-label { font-size: 13px; color: #9ca3af; }
+
+  /* ─── CATEGORIES ─── */
+  .section {
+    max-width: 1280px; margin: 0 auto;
+    padding: 64px 16px;
+  }
+  .section-title {
+    font-size: 24px; font-weight: 700;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title svg { width: 20px; height: 20px; color: #a800e6; }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .cat-card {
+    padding: 16px; border-radius: 12px;
+    background: #1a1a2e; border: 1px solid #2a2a45;
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none;
+  }
+  .cat-card:hover { border-color: rgba(168,0,230,0.5); transform: translateY(-2px); }
+  .cat-icon { font-size: 24px; }
+  .cat-name { font-size: 14px; font-weight: 500; color: #d1d5db; }
+  .cat-count {
+    font-size: 11px; color: #6b7280;
+    background: #25253d; padding: 2px 8px;
+    border-radius: 999px; margin-left: auto;
+  }
+
+  /* ─── SERVICES ─── */
+  .svc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .svc-card {
+    background: #1a1a2e; border: 1px solid #2a2a45;
+    border-radius: 16px; padding: 20px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .svc-card:hover { border-color: rgba(168,0,230,0.5); transform: translateY(-2px); box-shadow: 0 0 20px rgba(168,0,230,0.1); }
+  .svc-card-top { display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px; }
+  .svc-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(168,0,230,0.1);
+    border: 1px solid rgba(168,0,230,0.2);
+    font-size: 12px; color: #a800e6;
+  }
+  .svc-time {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; color: #6b7280;
+  }
+  .svc-time svg { width: 14px; height: 14px; }
+  .svc-name { font-size: 15px; font-weight: 600; margin-bottom: 12px; line-height: 1.3; }
+  .svc-price-row { display: flex; justify-content: space-between; align-items: center; }
+  .svc-price { font-size: 20px; font-weight: 700; color: #10b981; }
+  .svc-btn {
+    padding: 8px 16px; border-radius: 8px; border: none;
+    background: linear-gradient(135deg, #a800e6, #c026d3);
+    color: white; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .svc-btn:hover { filter: brightness(0.9); }
+  .svc-btn svg { width: 14px; height: 14px; }
+
+  /* ─── PAGE SEPARATOR ─── */
+  .page-sep {
+    max-width: 1280px; margin: 0 auto;
+    padding: 48px 16px;
+    border-top: 1px dashed #2a2a45;
+  }
+  .page-sep-title {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 20px; border-radius: 999px;
+    background: rgba(168,0,230,0.1);
+    border: 1px solid rgba(168,0,230,0.3);
+    color: #a800e6; font-size: 14px; font-weight: 600;
+    margin-bottom: 32px;
+  }
+  .page-sep-title svg { width: 16px; height: 16px; }
+
+  /* ─── WALLET PAGE ─── */
+  .wallet-balance-card {
+    background: linear-gradient(135deg, #a800e6, #c026d3);
+    border-radius: 16px; padding: 32px 40px;
+    position: relative; overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .wallet-balance-blob {
+    position: absolute; top: 0; right: 0;
+    width: 256px; height: 256px;
+    background: rgba(255,255,255,0.05); border-radius: 50%;
+    transform: translateY(-50%) translateX(50%);
+  }
+  .wallet-balance-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; position: relative; }
+  .wallet-balance-icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .wallet-balance-icon svg { width: 24px; height: 24px; color: white; }
+  .wallet-balance-label { color: rgba(255,255,255,0.8); font-size: 14px; font-weight: 500; }
+  .wallet-balance-amount { font-size: 36px; font-weight: 700; color: white; position: relative; margin-bottom: 16px; }
+  .btn-outline-white {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 12px;
+    background: rgba(255,255,255,0.2);
+    border: none; color: rgba(255,255,255,0.9);
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    position: relative; text-decoration: none;
+  }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.3); }
+  .btn-outline-white svg { width: 16px; height: 16px; }
+
+  /* ─── RECHARGE CARD ─── */
+  .recharge-card {
+    background: #1a1a2e; border: 1px solid #2a2a45;
+    border-radius: 16px; padding: 32px 40px;
+    margin-bottom: 32px;
+  }
+  .recharge-title {
+    font-size: 20px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 24px;
+  }
+  .recharge-title svg { width: 20px; height: 20px; color: #a800e6; }
+  .form-label { display: block; font-size: 14px; font-weight: 500; color: #d1d5db; margin-bottom: 8px; }
+  .amount-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .amount-preset {
+    padding: 8px 16px; border-radius: 12px;
+    background: #25253d; border: 1px solid #2a2a45;
+    color: #9ca3af; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .amount-preset.active {
+    background: #a800e6; color: white; border-color: #a800e6;
+  }
+  .amount-preset:hover { color: white; }
+  .form-input {
+    width: 100%; padding: 12px 16px;
+    background: #0f0f1a; border: 1px solid #2a2a45;
+    border-radius: 12px; color: white; font-size: 14px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-input::placeholder { color: #6b7280; }
+  .form-input:focus { border-color: #a800e6; box-shadow: 0 0 0 3px rgba(168,0,230,0.15); }
+
+  /* ─── BANK INFO ─── */
+  .bank-info {
+    background: #0f0f1a; border: 1px solid #2a2a45;
+    border-radius: 12px; padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .bank-info-title { font-size: 14px; font-weight: 600; color: #d1d5db; margin-bottom: 16px; }
+  .bank-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0;
+  }
+  .bank-row + .bank-row { border-top: 1px solid #1a1a2e; }
+  .bank-label { font-size: 14px; color: #9ca3af; }
+  .bank-value { font-size: 14px; font-weight: 500; color: white; }
+  .bank-value.clabe { font-family: 'Courier New', monospace; letter-spacing: 1px; }
+  .bank-value.concept { color: #a800e6; font-weight: 600; }
+  .copy-btn {
+    background: none; border: none; color: #9ca3af; cursor: pointer;
+    padding: 4px; transition: color 0.2s; margin-left: 8px;
+  }
+  .copy-btn:hover { color: #a800e6; }
+  .copy-btn svg { width: 16px; height: 16px; }
+
+  /* ─── UPLOAD ZONE ─── */
+  .upload-zone {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; padding: 24px;
+    border: 2px dashed #2a2a45; border-radius: 12px;
+    color: #6b7280; font-size: 14px;
+    cursor: pointer; transition: all 0.2s;
+    margin-bottom: 24px;
+  }
+  .upload-zone:hover { border-color: rgba(168,0,230,0.5); }
+  .upload-zone svg { width: 20px; height: 20px; }
+  .upload-zone.uploaded { border-color: #10b981; color: #10b981; }
+
+  /* ─── PAYMENT HISTORY ─── */
+  .payment-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #1a1a2e; border: 1px solid #2a2a45;
+    border-radius: 12px; padding: 16px 20px;
+  }
+  .payment-item + .payment-item { margin-top: 12px; }
+  .payment-ref { font-size: 14px; font-weight: 600; }
+  .payment-date { font-size: 12px; color: #6b7280; margin-top: 2px; }
+  .payment-amount { font-size: 14px; font-weight: 600; }
+  .payment-status {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 12px; font-weight: 500; margin-top: 4px;
+    border: 1px solid;
+  }
+  .payment-status.verified { background: rgba(16,185,129,0.2); color: #10b981; border-color: rgba(16,185,129,0.3); }
+  .payment-status.pending { background: rgba(245,158,11,0.2); color: #f59e0b; border-color: rgba(245,158,11,0.3); }
+  .payment-status.rejected { background: rgba(239,68,68,0.2); color: #ef4444; border-color: rgba(239,68,68,0.3); }
+
+  /* ─── ADMIN PANEL ─── */
+  .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .admin-tab {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 12px;
+    background: #25253d; border: 1px solid #2a2a45;
+    color: #9ca3af; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .admin-tab:hover { color: white; }
+  .admin-tab.active { background: #a800e6; color: white; border-color: #a800e6; }
+  .admin-tab svg { width: 16px; height: 16px; }
+
+  /* ─── TABLE ─── */
+  .data-table {
+    width: 100%; border-collapse: collapse;
+    background: #1a1a2e; border-radius: 12px;
+    overflow: hidden; border: 1px solid #2a2a45;
+  }
+  .data-table th {
+    background: #0f0f1a; color: #9ca3af;
+    text-align: left; padding: 12px 16px;
+    font-size: 12px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .data-table td {
+    padding: 12px 16px; border-top: 1px solid #2a2a45;
+    font-size: 14px;
+  }
+  .data-table tr:hover td { background: #1f1f35; }
+  .toggle {
+    width: 40px; height: 20px; border-radius: 999px;
+    border: none; cursor: pointer; position: relative;
+    transition: background 0.2s;
+  }
+  .toggle.on { background: #a800e6; }
+  .toggle.off { background: #4b5563; }
+  .toggle-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: white; position: absolute; top: 2px;
+    transition: left 0.2s;
+  }
+  .toggle.on .toggle-dot { left: 22px; }
+  .toggle.off .toggle-dot { left: 2px; }
+  .price-input {
+    width: 80px; padding: 6px 10px;
+    background: #0f0f1a; border: 1px solid #2a2a45;
+    border-radius: 8px; color: white; font-size: 14px;
+    outline: none; text-align: right;
+  }
+  .price-input:focus { border-color: #a800e6; }
+
+  /* ─── CONFIG PAGE ─── */
+  .config-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 16px;
+  }
+  .config-item {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .config-item label {
+    font-size: 13px; font-weight: 500; color: #d1d5db;
+  }
+  .config-item input {
+    padding: 10px 14px;
+    background: #0f0f1a; border: 1px solid #2a2a45;
+    border-radius: 8px; color: white; font-size: 14px;
+    outline: none;
+  }
+  .config-item input:focus { border-color: #a800e6; }
+  .btn-save {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 24px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #a800e6, #c026d3);
+    color: white; font-size: 14px; font-weight: 600;
+    cursor: pointer; margin-top: 24px;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center; padding: 40px 16px;
+    border-top: 1px solid #2a2a45; margin-top: 64px;
+    color: #6b7280; font-size: 13px;
+  }
+  .footer a { color: #a800e6; text-decoration: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .config-grid { grid-template-columns: 1fr; }
+    .recharge-card { padding: 24px 20px; }
+    .wallet-balance-card { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <span class="nav-logo-text">NEXUM</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" href="#home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Inicio
+      </a>
+      <a class="nav-link" href="#services">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Servicios
+      </a>
+      <div class="nav-wallet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        <span>$9,999.00</span>
+      </div>
+      <div class="nav-user">
+        <div class="nav-avatar">A</div>
+        <span>Admin</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<section id="home" class="hero">
+  <div class="hero-gradient"></div>
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Plataforma #1 de Tramites Digitales
+    </div>
+    <h1>Tu Plataforma de<br><span>Tramites Digitales</span></h1>
+    <p>Gestiona todos tus tramites y servicios en un solo lugar. Rapido, seguro y sin complicaciones.</p>
+    <div class="hero-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" placeholder="Buscar tramites, documentos, certificados...">
+    </div>
+    <br>
+    <a class="btn-primary" href="#services">
+      Ver Servicios
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════ STATS ═══════════════ -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-icon purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </div>
+      <div>
+        <div class="stat-value">97+</div>
+        <div class="stat-label">Servicios</div>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div>
+        <div class="stat-value">8</div>
+        <div class="stat-label">Categorias</div>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div>
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">Disponibilidad</div>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div>
+        <div class="stat-value">Rapido</div>
+        <div class="stat-label">10-45 min</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CATEGORIES ═══════════════ -->
+<section class="section">
+  <h2 class="section-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+    Categorias
+  </h2>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <span class="cat-icon">📄</span>
+      <span class="cat-name">Actas y Certificados</span>
+      <span class="cat-count">18</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">💰</span>
+      <span class="cat-name">Tramites Fiscales</span>
+      <span class="cat-count">10</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🏥</span>
+      <span class="cat-name">IMSS e Infonavit</span>
+      <span class="cat-count">30</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🏦</span>
+      <span class="cat-name">Buro y Credito</span>
+      <span class="cat-count">9</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🚗</span>
+      <span class="cat-name">Permisos de Conducir</span>
+      <span class="cat-count">9</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">💿</span>
+      <span class="cat-name">Licencias y Software</span>
+      <span class="cat-count">7</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">📺</span>
+      <span class="cat-name">Streaming e IPTV</span>
+      <span class="cat-count">16</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🪪</span>
+      <span class="cat-name">Identidad y CURP</span>
+      <span class="cat-count">1</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section class="section" id="services">
+  <h2 class="section-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    Servicios Populares
+  </h2>
+  <div class="svc-grid">
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-badge">📄 Actas</span>
+        <span class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 10-45 MIN</span>
+      </div>
+      <div class="svc-name">Acta de Nacimiento con N Cadena</div>
+      <div class="svc-price-row">
+        <span class="svc-price">$25.00</span>
+        <button class="svc-btn">Solicitar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-badge">🏥 IMSS</span>
+        <span class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 10-15 MIN</span>
+      </div>
+      <div class="svc-name">Numero Seguro Social IMSS</div>
+      <div class="svc-price-row">
+        <span class="svc-price">$100.00</span>
+        <button class="svc-btn">Solicitar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-badge">💰 Fiscales</span>
+        <span class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 2-3 Hrs</span>
+      </div>
+      <div class="svc-name">Antecedentes No Penales Federal Original</div>
+      <div class="svc-price-row">
+        <span class="svc-price">$280.00</span>
+        <button class="svc-btn">Solicitar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-badge">🏦 Buro</span>
+        <span class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 2-24 Hrs</span>
+      </div>
+      <div class="svc-name">Buro de Credito sin Datos Original</div>
+      <div class="svc-price-row">
+        <span class="svc-price">$160.00</span>
+        <button class="svc-btn">Solicitar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-badge">📺 Streaming</span>
+        <span class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 24/7 Instant</span>
+      </div>
+      <div class="svc-name">Cuenta FlujoTV 12 Meses</div>
+      <div class="svc-price-row">
+        <span class="svc-price">$500.00</span>
+        <button class="svc-btn">Solicitar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-badge">🚗 Conducir</span>
+        <span class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 10-45 MIN</span>
+      </div>
+      <div class="svc-name">Permiso Conducir sin Placa CDMX</div>
+      <div class="svc-price-row">
+        <span class="svc-price">$25.00</span>
+        <button class="svc-btn">Solicitar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SEPARATOR: WALLET PAGE ═══════════════ -->
+<div class="page-sep">
+  <div class="page-sep-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+    PAGINA: MONEDERO / RECARGA DE SALDO
+  </div>
+</div>
+
+<!-- ═══════════════ WALLET PAGE ═══════════════ -->
+<section class="section" style="padding-top:0;">
+  <h2 class="section-title" style="font-size:28px; margin-bottom:24px;">Monedero</h2>
+
+  <!-- Balance Card -->
+  <div class="wallet-balance-card">
+    <div class="wallet-balance-blob"></div>
+    <div class="wallet-balance-row">
+      <div class="wallet-balance-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+      </div>
+      <span class="wallet-balance-label">Saldo Disponible</span>
+    </div>
+    <div class="wallet-balance-amount">$9,999.00 MXN</div>
+    <a class="btn-outline-white" href="#recharge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+      Recargar Saldo
+    </a>
+  </div>
+
+  <!-- Recharge Section -->
+  <div class="recharge-card" id="recharge">
+    <h3 class="recharge-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+      Recargar Saldo
+    </h3>
+
+    <!-- Amount -->
+    <div style="margin-bottom:24px;">
+      <label class="form-label">Monto a recargar</label>
+      <div class="amount-presets">
+        <div class="amount-preset active">$250</div>
+        <div class="amount-preset">$500</div>
+        <div class="amount-preset">$1,000</div>
+        <div class="amount-preset">$2,000</div>
+        <div class="amount-preset">$5,000</div>
+      </div>
+      <input class="form-input" type="number" min="250" value="250" placeholder="Monto minimo $250.00 MXN">
+    </div>
+
+    <!-- Bank Info -->
+    <div class="bank-info">
+      <div class="bank-info-title">Realiza tu transferencia a la siguiente cuenta:</div>
+      <div class="bank-row">
+        <span class="bank-label">Banco:</span>
+        <span class="bank-value">SANTANDER</span>
+      </div>
+      <div class="bank-row">
+        <span class="bank-label">CLABE:</span>
+        <div style="display:flex; align-items:center;">
+          <span class="bank-value clabe">0146 1014 0229 4278 94</span>
+          <button class="copy-btn" title="Copiar CLABE" onclick="navigator.clipboard.writeText('014610140229427894'); this.innerHTML='<span style=color:#10b981;font-size:12px>✓ Copiado</span>';">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="bank-row">
+        <span class="bank-label">Titular:</span>
+        <span class="bank-value">EVANGELINA GARCIA</span>
+      </div>
+      <div class="bank-row">
+        <span class="bank-label">Concepto:</span>
+        <span class="bank-value concept">PANELTRAMITES</span>
+      </div>
+    </div>
+
+    <!-- Upload -->
+    <div style="margin-bottom:24px;">
+      <label class="form-label">Comprobante de pago</label>
+      <div class="upload-zone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+        Haz clic para subir el comprobante
+      </div>
+    </div>
+
+    <button class="btn-primary" style="width:100%; justify-content:center; padding:14px; font-size:16px; opacity:0.5; cursor:not-allowed;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Enviar Solicitud
+    </button>
+  </div>
+
+  <!-- Payment History -->
+  <div>
+    <h3 class="recharge-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Historial de Pagos
+    </h3>
+    <div class="payment-item">
+      <div>
+        <div class="payment-ref">NXM-M3K7QR2A</div>
+        <div class="payment-date">15 May 2026</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="payment-amount">$1,000.00</div>
+        <span class="payment-status verified">Verificado</span>
+      </div>
+    </div>
+    <div class="payment-item" style="margin-top:12px;">
+      <div>
+        <div class="payment-ref">NXM-P9X2KW8B</div>
+        <div class="payment-date">18 May 2026</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="payment-amount">$500.00</div>
+        <span class="payment-status pending">Pendiente</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SEPARATOR: ADMIN PAGE ═══════════════ -->
+<div class="page-sep">
+  <div class="page-sep-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    PAGINA: PANEL DE ADMINISTRACION
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN PAGE ═══════════════ -->
+<section class="section" style="padding-top:0;">
+  <h2 style="font-size:28px; font-weight:700; display:flex; align-items:center; gap:12px; margin-bottom:24px;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#a800e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:32px; height:32px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Panel de Administracion
+  </h2>
+
+  <!-- Admin Tabs -->
+  <div class="admin-tabs">
+    <div class="admin-tab active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Servicios
+    </div>
+    <div class="admin-tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      APIs
+    </div>
+    <div class="admin-tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Usuarios
+    </div>
+    <div class="admin-tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Pedidos
+    </div>
+    <div class="admin-tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+      Pagos
+    </div>
+    <div class="admin-tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      Configuracion
+    </div>
+  </div>
+
+  <!-- Services Table -->
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Servicio</th>
+        <th>Categoria</th>
+        <th>Precio</th>
+        <th style="text-align:center;">Activo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-weight:500;">Acta de Nacimiento con N Cadena</td>
+        <td style="color:#9ca3af;">Actas y Certificados</td>
+        <td><input class="price-input" type="number" value="25.00" step="0.01"></td>
+        <td style="text-align:center;"><button class="toggle on"><span class="toggle-dot"></span></button></td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;">Numero Seguro Social IMSS</td>
+        <td style="color:#9ca3af;">IMSS e Infonavit</td>
+        <td><input class="price-input" type="number" value="100.00" step="0.01"></td>
+        <td style="text-align:center;"><button class="toggle on"><span class="toggle-dot"></span></button></td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;">Buro de Credito sin Datos Original</td>
+        <td style="color:#9ca3af;">Buro y Credito</td>
+        <td><input class="price-input" type="number" value="160.00" step="0.01"></td>
+        <td style="text-align:center;"><button class="toggle on"><span class="toggle-dot"></span></button></td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;">Cuenta FlujoTV 12 Meses</td>
+        <td style="color:#9ca3af;">Streaming e IPTV</td>
+        <td><input class="price-input" type="number" value="500.00" step="0.01"></td>
+        <td style="text-align:center;"><button class="toggle on"><span class="toggle-dot"></span></button></td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;">Permiso Conducir sin Placa CDMX</td>
+        <td style="color:#9ca3af;">Permisos de Conducir</td>
+        <td><input class="price-input" type="number" value="25.00" step="0.01"></td>
+        <td style="text-align:center;"><button class="toggle off"><span class="toggle-dot"></span></button></td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;">Licencia IBO Player Pro 1 Ano</td>
+        <td style="color:#9ca3af;">Licencias y Software</td>
+        <td><input class="price-input" type="number" value="30.00" step="0.01"></td>
+        <td style="text-align:center;"><button class="toggle on"><span class="toggle-dot"></span></button></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═══════════════ SEPARATOR: CONFIG PAGE ═══════════════ -->
+<div class="page-sep">
+  <div class="page-sep-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+    PAGINA: CONFIGURACION DEL SITIO
+  </div>
+</div>
+
+<!-- ═══════════════ CONFIG PAGE ═══════════════ -->
+<section class="section" style="padding-top:0;">
+  <div class="recharge-card">
+    <h3 class="recharge-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      Configuracion del Sitio
+    </h3>
+    <div class="config-grid">
+      <div class="config-item">
+        <label>Nombre del Banco</label>
+        <input type="text" value="SANTANDER">
+      </div>
+      <div class="config-item">
+        <label>CLABE Interbancaria</label>
+        <input type="text" value="0146 1014 0229 4278 94">
+      </div>
+      <div class="config-item">
+        <label>Titular de la Cuenta</label>
+        <input type="text" value="EVANGELINA GARCIA">
+      </div>
+      <div class="config-item">
+        <label>Referencia / Concepto</label>
+        <input type="text" value="PANELTRAMITES">
+      </div>
+      <div class="config-item">
+        <label>Monto Minimo de Recarga</label>
+        <input type="text" value="250">
+      </div>
+      <div class="config-item">
+        <label>Monto Maximo de Recarga</label>
+        <input type="text" value="50000">
+      </div>
+      <div class="config-item">
+        <label>WhatsApp</label>
+        <input type="text" value="5217411104223">
+      </div>
+      <div class="config-item">
+        <label>Email de Soporte</label>
+        <input type="text" value="soporte@nexum.io">
+      </div>
+    </div>
+    <button class="btn-save">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      Guardar Configuracion
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <p>NEXUM &copy; 2026 - Plataforma de Tramites Digitales</p>
+  <p style="margin-top:8px;">Admin: <strong>admin@nexum.io</strong> / <strong>admin123</strong></p>
+  <p style="margin-top:8px;">Este es un preview estatico. Para la version funcional, consulta el README.</p>
+</footer>
+
+</body>
+</html>
