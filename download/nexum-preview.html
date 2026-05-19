@@ -464,6 +464,144 @@
     cursor: pointer; margin-top: 24px;
   }
 
+  /* ─── STREAMING SECTION ─── */
+  .stream-header {
+    text-align: center; margin-bottom: 32px;
+  }
+  .stream-header h2 {
+    font-size: 28px; font-weight: 800; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .stream-header h2 span {
+    background: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #8b5cf6, #a855f7);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stream-renew {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; color: #9ca3af; font-weight: 500;
+  }
+  .stream-renew .renew-icon {
+    color: #22c55e; font-size: 18px;
+  }
+  .stream-accept {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 8px; padding: 6px 16px;
+    background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3);
+    border-radius: 999px; color: #22c55e; font-size: 13px; font-weight: 600;
+  }
+  .stream-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .stream-card {
+    background: #1a1a2e; border: 1px solid #2a2a45;
+    border-radius: 16px; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .stream-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .stream-card-head {
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    position: relative;
+  }
+  .stream-card-head .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .stream-card-head h3 {
+    font-size: 16px; font-weight: 700; flex: 1;
+  }
+  .stream-card-head .badge-live {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+    padding: 3px 8px; border-radius: 4px;
+    background: rgba(239,68,68,0.2); color: #ef4444;
+    text-transform: uppercase;
+  }
+  /* Netflix */
+  .card-netflix .stream-card-head { background: linear-gradient(135deg, #1a1a2e 0%, #2d0a0a 100%); }
+  .card-netflix .dot { background: #ef4444; box-shadow: 0 0 12px rgba(239,68,68,0.5); }
+  .card-netflix h3 { color: #ef4444; }
+  /* Disney */
+  .card-disney .stream-card-head { background: linear-gradient(135deg, #1a1a2e 0%, #0a1a3d 100%); }
+  .card-disney .dot { background: #3b82f6; box-shadow: 0 0 12px rgba(59,130,246,0.5); }
+  .card-disney h3 { color: #60a5fa; }
+  /* Spotify */
+  .card-spotify .stream-card-head { background: linear-gradient(135deg, #1a1a2e 0%, #0a2d1a 100%); }
+  .card-spotify .dot { background: #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.5); }
+  .card-spotify h3 { color: #22c55e; }
+  /* Prime */
+  .card-prime .stream-card-head { background: linear-gradient(135deg, #1a1a2e 0%, #2d2a0a 100%); }
+  .card-prime .dot { background: #eab308; box-shadow: 0 0 12px rgba(234,179,8,0.5); }
+  .card-prime h3 { color: #eab308; }
+  /* Claro */
+  .card-claro .stream-card-head { background: linear-gradient(135deg, #1a1a2e 0%, #0a1a3d 100%); }
+  .card-claro .dot { background: #3b82f6; box-shadow: 0 0 12px rgba(59,130,246,0.5); }
+  .card-claro h3 { color: #60a5fa; }
+  .card-claro .sub { font-size: 11px; color: #9ca3af; font-weight: 400; }
+  /* HBO */
+  .card-hbo .stream-card-head { background: linear-gradient(135deg, #1a1a2e 0%, #2d0a3d 100%); }
+  .card-hbo .dot { background: #a855f7; box-shadow: 0 0 12px rgba(168,85,247,0.5); }
+  .card-hbo h3 { color: #c084fc; }
+  /* IPTV */
+  .card-iptv .stream-card-head { background: linear-gradient(135deg, #1a1a2e 0%, #2d1a0a 100%); }
+  .card-iptv .dot { background: #f97316; box-shadow: 0 0 12px rgba(249,115,22,0.5); }
+  .card-iptv h3 { color: #fb923c; }
+  /* Herramientas */
+  .card-tool .stream-card-head { background: linear-gradient(135deg, #1a1a2e 0%, #1a2a3d 100%); }
+  .card-tool .dot { background: #06b6d4; box-shadow: 0 0 12px rgba(6,182,212,0.5); }
+  .card-tool h3 { color: #22d3ee; }
+
+  .stream-card-body { padding: 16px 20px 20px; }
+  .stream-plan {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; border-radius: 10px;
+    background: #0f0f1a; margin-bottom: 8px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .stream-plan:hover { border-color: rgba(168,0,230,0.3); }
+  .stream-plan:last-child { margin-bottom: 0; }
+  .stream-plan-name {
+    font-size: 14px; color: #d1d5db; font-weight: 500;
+  }
+  .stream-plan-name small {
+    display: block; font-size: 11px; color: #6b7280; font-weight: 400; margin-top: 2px;
+  }
+  .stream-plan-price {
+    font-size: 16px; font-weight: 700; color: #fff;
+    white-space: nowrap;
+  }
+  .stream-plan-price .currency {
+    font-size: 12px; font-weight: 400; color: #9ca3af;
+  }
+
+  /* Guarantee banner */
+  .guarantee-banner {
+    margin-top: 32px;
+    background: linear-gradient(135deg, rgba(34,197,94,0.08), rgba(168,0,230,0.08));
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 16px; padding: 24px 32px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 32px; flex-wrap: wrap;
+  }
+  .guarantee-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 600; color: #d1d5db;
+  }
+  .guarantee-item .g-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .guarantee-item .g-icon.green { background: rgba(34,197,94,0.15); }
+  .guarantee-item .g-icon.purple { background: rgba(168,0,230,0.15); }
+  .guarantee-item .g-icon.blue { background: rgba(59,130,246,0.15); }
+
   /* ─── FOOTER ─── */
   .footer {
     text-align: center; padding: 40px 16px;
@@ -704,6 +842,272 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- ═══════════════ STREAMING SECTION ═══════════════ -->
+<section class="section" id="streaming">
+  <div class="stream-header">
+    <h2>📺🎬 <span>STREAMING DISPONIBLE</span></h2>
+    <div class="stream-renew">🔁 Renueva mes con mes</div>
+    <div class="stream-accept">✅ Acepto Trato admin</div>
+  </div>
+
+  <div class="stream-grid">
+
+    <!-- NETFLIX -->
+    <div class="stream-card card-netflix">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>NETFLIX</h3>
+        <span class="badge-live">DISPONIBLE</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">Cuenta completa<small>Portal de codigo Hogar Incluido</small></span>
+          <span class="stream-plan-price">$185 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">Perfil</span>
+          <span class="stream-plan-price">$55 <span class="currency">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISNEY+ PREMIUM -->
+    <div class="stream-card card-disney">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>DISNEY+ PREMIUM</h3>
+        <span class="badge-live">DISPONIBLE</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">Cuenta completa</span>
+          <span class="stream-plan-price">$110 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">Perfil</span>
+          <span class="stream-plan-price">$50 <span class="currency">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPOTIFY -->
+    <div class="stream-card card-spotify">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>SPOTIFY</h3>
+        <span class="badge-live" style="background:rgba(34,197,94,0.2);color:#22c55e;">DISPONIBLE</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">1 Mes</span>
+          <span class="stream-plan-price">$40 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">2 Meses</span>
+          <span class="stream-plan-price">$65 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">3 Meses</span>
+          <span class="stream-plan-price">$85 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">Renovacion</span>
+          <span class="stream-plan-price">$55 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan" style="background:rgba(34,197,94,0.05); border:1px solid rgba(34,197,94,0.15);">
+          <span class="stream-plan-name" style="color:#22c55e;">Familiar 1 Mes</span>
+          <span class="stream-plan-price" style="color:#22c55e;">$110 <span class="currency" style="color:rgba(34,197,94,0.6);">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIME VIDEO -->
+    <div class="stream-card card-prime">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>PRIME VIDEO</h3>
+        <span class="badge-live" style="background:rgba(234,179,8,0.2);color:#eab308;">DISPONIBLE</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">Cuenta completa</span>
+          <span class="stream-plan-price">$75 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">Perfil</span>
+          <span class="stream-plan-price">$20 <span class="currency">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLAROVIDEO + FOX ONE -->
+    <div class="stream-card card-claro">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>CLAROVIDEO <span class="sub">+ FOX ONE</span></h3>
+        <span class="badge-live">DISPONIBLE</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">Cuenta completa</span>
+          <span class="stream-plan-price">$60 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">Perfil</span>
+          <span class="stream-plan-price">$35 <span class="currency">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLAROVIDEO + CRUNCHYROLL -->
+    <div class="stream-card card-claro">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>CLAROVIDEO <span class="sub">+ CRUNCHYROLL</span></h3>
+        <span class="badge-live">DISPONIBLE</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">Cuenta completa</span>
+          <span class="stream-plan-price">$60 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">Perfil</span>
+          <span class="stream-plan-price">$35 <span class="currency">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HBO MAX PLATINO -->
+    <div class="stream-card card-hbo">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>HBO MAX PLATINO</h3>
+        <span class="badge-live" style="background:rgba(168,85,247,0.2);color:#c084fc;">DISPONIBLE</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">Cuenta completa</span>
+          <span class="stream-plan-price">$80 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">Perfil</span>
+          <span class="stream-plan-price">$30 <span class="currency">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IPTV M327 -->
+    <div class="stream-card card-iptv">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>IPTV M327</h3>
+        <span class="badge-live" style="background:rgba(249,115,22,0.2);color:#fb923c;">EN VIVO</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">3 dispositivos</span>
+          <span class="stream-plan-price">$110 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">1 dispositivo</span>
+          <span class="stream-plan-price">$55 <span class="currency">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANVA -->
+    <div class="stream-card card-tool">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>CANVA PRO</h3>
+        <span class="badge-live" style="background:rgba(6,182,212,0.2);color:#22d3ee;">DISPONIBLE</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">1 Mes<small>Acceso completo a Canva Pro</small></span>
+          <span class="stream-plan-price">$45 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">Equipo<small>Hasta 5 integrantes</small></span>
+          <span class="stream-plan-price">$120 <span class="currency">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AMAZON MUSIC -->
+    <div class="stream-card card-tool">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>AMAZON MUSIC</h3>
+        <span class="badge-live" style="background:rgba(6,182,212,0.2);color:#22d3ee;">DISPONIBLE</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">1 Mes<small>Amazon Music Unlimited</small></span>
+          <span class="stream-plan-price">$35 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">3 Meses<small>Ahorra con el paquete trimestral</small></span>
+          <span class="stream-plan-price">$85 <span class="currency">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUNTO DE VENTA -->
+    <div class="stream-card card-tool">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>PUNTO DE VENTA</h3>
+        <span class="badge-live" style="background:rgba(6,182,212,0.2);color:#22d3ee;">DISPONIBLE</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">Eleventa Multicaja<small>5.20 Permanente</small></span>
+          <span class="stream-plan-price">$160 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">Multi Punto<small>Sistema completo</small></span>
+          <span class="stream-plan-price">$200 <span class="currency">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SISTEMA DE FACTURACION -->
+    <div class="stream-card card-tool">
+      <div class="stream-card-head">
+        <span class="dot"></span>
+        <h3>SISTEMA DE FACTURACION</h3>
+        <span class="badge-live" style="background:rgba(6,182,212,0.2);color:#22d3ee;">DISPONIBLE</span>
+      </div>
+      <div class="stream-card-body">
+        <div class="stream-plan">
+          <span class="stream-plan-name">CSF con CURP<small>Persona Fisica Original</small></span>
+          <span class="stream-plan-price">$140 <span class="currency">MXN</span></span>
+        </div>
+        <div class="stream-plan">
+          <span class="stream-plan-name">CSF Verificable<small>Express con CURP</small></span>
+          <span class="stream-plan-price">$70 <span class="currency">MXN</span></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Guarantee Banner -->
+  <div class="guarantee-banner">
+    <div class="guarantee-item">
+      <div class="g-icon green">🛡️</div>
+      GARANTIA Y SOPORTE DURANTE 1 MES
+    </div>
+    <div class="guarantee-item">
+      <div class="g-icon purple">✅</div>
+      Garantia de activacion
+    </div>
+  </div>
+
 </section>
 
 <!-- ═══════════════ SEPARATOR: WALLET PAGE ═══════════════ -->
