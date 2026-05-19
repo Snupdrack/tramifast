@@ -398,7 +398,7 @@ export default function NexumApp() {
   const handlePayment = async (e: FormEvent) => {
     e.preventDefault();
     const amount = parseFloat(walletAmount);
-    if (!amount || amount <= 0) { toast.error('Ingresa un monto válido'); return; }
+    if (!amount || amount < 250) { toast.error('La recarga mínima es de $250.00 MXN'); return; }
     if (!walletEvidence) { toast.error('Sube el comprobante de pago'); return; }
     setLoading(true);
     const res = await api('/api/payments', {
@@ -1309,19 +1309,19 @@ export default function NexumApp() {
             <div className="mb-6">
               <label className="block text-sm font-medium text-gray-300 mb-2">Monto a recargar</label>
               <div className="flex gap-2 mb-3 flex-wrap">
-                {[100, 200, 500, 1000].map(amt => (
+                {[250, 500, 1000, 2000, 5000].map(amt => (
                   <button type="button" key={amt} onClick={() => setWalletAmount(String(amt))} className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${walletAmount === String(amt) ? 'bg-[#a800e6] text-white' : 'bg-[#25253d] text-gray-400 hover:text-white border border-[#2a2a45]'}`}>
                     ${amt}
                   </button>
                 ))}
               </div>
-              <input type="number" min="1" required value={walletAmount} onChange={(e) => setWalletAmount(e.target.value)} placeholder="O ingresa otro monto" className="w-full bg-[#0f0f1a] border border-[#2a2a45] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-[#a800e6] focus:ring-1 focus:ring-[#a800e6]/50 outline-none" />
+              <input type="number" min="250" step="0.01" required value={walletAmount} onChange={(e) => setWalletAmount(e.target.value)} placeholder="Monto minimo $250.00 MXN" className="w-full bg-[#0f0f1a] border border-[#2a2a45] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-[#a800e6] focus:ring-1 focus:ring-[#a800e6]/50 outline-none" />
             </div>
 
             {/* Bank info */}
             {siteConfig.bank_clabe && (
               <div className="mb-6 p-4 rounded-xl bg-[#0f0f1a] border border-[#2a2a45]">
-                <h3 className="text-sm font-semibold text-gray-300 mb-3">Datos bancarios para transferencia:</h3>
+                <h3 className="text-sm font-semibold text-gray-300 mb-3">Realiza tu transferencia a la siguiente cuenta:</h3>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-400">Banco:</span>
@@ -1331,15 +1331,19 @@ export default function NexumApp() {
                     <span className="text-sm text-gray-400">CLABE:</span>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-mono font-medium text-white">{siteConfig.bank_clabe}</span>
-                      <button type="button" onClick={() => copyToClipboard(siteConfig.bank_clabe)} className="text-gray-400 hover:text-[#a800e6]"><Copy className="w-4 h-4" /></button>
+                      <button type="button" onClick={() => copyToClipboard(siteConfig.bank_clabe.replace(/\s/g, ''))} className="text-gray-400 hover:text-[#a800e6]"><Copy className="w-4 h-4" /></button>
                     </div>
                   </div>
                   {siteConfig.bank_account && (
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-400">Cuenta:</span>
+                      <span className="text-sm text-gray-400">Titular:</span>
                       <span className="text-sm font-medium text-white">{siteConfig.bank_account}</span>
                     </div>
                   )}
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-400">Concepto:</span>
+                    <span className="text-sm font-semibold text-[#a800e6]">PANELTRAMITES</span>
+                  </div>
                 </div>
               </div>
             )}
