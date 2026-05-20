@@ -974,7 +974,12 @@ export default function NexumApp() {
               </div>
               <span className="text-xl font-bold bg-gradient-to-r from-purple-500 to-fuchsia-500 bg-clip-text text-transparent">NEXUM</span>
             </div>
-            <p className="text-sm text-gray-500">&copy; {new Date().getFullYear()} Nexum. Todos los derechos reservados.</p>
+            <div className="flex items-center gap-4 text-sm text-gray-500">
+              <a href="https://politica.synkdata.online/" target="_blank" rel="noopener noreferrer" className="hover:text-[#a800e6] transition-colors underline underline-offset-2">Política de Privacidad</a>
+              <span>|</span>
+              <p>&copy; {new Date().getFullYear()} Nexum. Todos los derechos reservados.</p>
+            </div>
+            <p className="text-sm text-gray-600">Powered by <span className="bg-gradient-to-r from-purple-400 to-fuchsia-400 bg-clip-text text-transparent font-semibold">Synkdata</span></p>
           </div>
         </div>
       </footer>
