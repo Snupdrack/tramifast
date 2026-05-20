@@ -31,6 +31,8 @@ async function main() {
     { name: 'Licencias y Software', slug: 'licencias', icon: '💿', order: 6 },
     { name: 'Streaming e IPTV', slug: 'streaming', icon: '📺', order: 7 },
     { name: 'Identidad y CURP', slug: 'identidad', icon: '🪪', order: 8 },
+    { name: 'Plataformas de Streaming', slug: 'plataformas', icon: '🎬', order: 9 },
+    { name: 'Software y Herramientas', slug: 'software', icon: '🛠️', order: 10 },
   ];
 
   for (const cat of categories) {
@@ -149,6 +151,32 @@ async function main() {
     { name: 'Cuenta Oleada TV 12 Meses', price: 500, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: '["email"]' },
     // Identidad
     { name: 'Documento CURP Estado Emergencia', price: 10, deliveryTime: '10-15 MIN', categorySlug: 'identidad', requiresData: '["nombre_completo","fecha_nacimiento","entidad"]' },
+    // Plataformas de Streaming
+    { name: 'Netflix Cuenta Individual', price: 185, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'Netflix Perfil Adicional', price: 55, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'Disney+ Cuenta Individual', price: 110, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'Disney+ Perfil Adicional', price: 50, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'Spotify Cuenta Individual', price: 40, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'Spotify Cuenta Premium', price: 110, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'Prime Video Cuenta Individual', price: 75, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'Prime Video Perfil Adicional', price: 20, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'ClaroVideo + Fox Premium', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'ClaroVideo + Fox Renovación', price: 35, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'ClaroVideo + Crunchyroll Premium', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'ClaroVideo + Crunchyroll Renovación', price: 35, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'HBO Max Cuenta Individual', price: 80, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'HBO Max Perfil Adicional', price: 30, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'IPTV M327 Cuenta Nueva', price: 110, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: '["email"]' },
+    { name: 'IPTV M327 Renovación', price: 55, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: '["email"]' },
+    { name: 'Amazon Music Individual', price: 35, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    { name: 'Amazon Music Anual', price: 85, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: '["email"]' },
+    // Software y Herramientas
+    { name: 'Canva Pro Mensual', price: 45, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: '["email"]' },
+    { name: 'Canva Pro Anual', price: 120, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: '["email"]' },
+    { name: 'Punto de Venta Mensual', price: 160, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: '["email","nombre"]' },
+    { name: 'Punto de Venta Permanente', price: 200, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: '["email","nombre"]' },
+    { name: 'Sistema de Facturación Mensual', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: '["email","nombre","rfc"]' },
+    { name: 'Sistema de Facturación Renovación', price: 70, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: '["email","rfc"]' },
   ];
 
   for (const svc of services) {
