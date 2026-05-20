@@ -51,6 +51,26 @@ export async function PATCH(request: Request) {
         },
       });
     });
+    // Notify user
+    await db.notification.create({
+      data: {
+        userId: payment.userId,
+        title: 'Recarga Aprobada',
+        message: `Tu recarga de $${payment.amount} ha sido verificada y agregada a tu saldo.`,
+        type: 'info',
+        createdBy: admin.id,
+      },
+    });
+  } else if (status === 'rejected') {
+    await db.notification.create({
+      data: {
+        userId: payment.userId,
+        title: 'Recarga Rechazada',
+        message: `Tu recarga de $${payment.amount} fue rechazada. Verifica los datos o contacta soporte.`,
+        type: 'alert',
+        createdBy: admin.id,
+      },
+    });
   }
 
   return NextResponse.json({ success: true, data: updated });

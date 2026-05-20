@@ -7,12 +7,13 @@ import {
   ArrowRight, CreditCard, Upload, Eye, Edit, Trash2, Plus, ChevronDown, Menu, X,
   Home, ShoppingBag, Package, LogOut, LogIn, UserPlus, RefreshCw, DollarSign, Zap,
   Star, ChevronLeft, TrendingUp, AlertCircle, ExternalLink, Copy, Check, Ban, EyeOff, ImageIcon,
+  Bell, Megaphone,
 } from 'lucide-react';
 
 /* ─── Types ─────────────────────────────────────────────────────────── */
 
 type Page = 'home' | 'services' | 'service-detail' | 'login' | 'register' | 'dashboard' | 'orders' | 'wallet' | 'admin';
-type AdminTab = 'services' | 'apis' | 'users' | 'orders' | 'payments' | 'config';
+type AdminTab = 'services' | 'apis' | 'users' | 'orders' | 'payments' | 'config' | 'notifications';
 
 interface User {
   id: string;
@@ -94,6 +95,18 @@ interface SiteConfig {
   bank_account: string;
   whatsapp: string;
   support_email: string;
+}
+
+interface Notification {
+  id: string;
+  userId: string;
+  title: string;
+  message: string;
+  type: string;
+  read: boolean;
+  createdBy: string;
+  createdAt: string;
+  user?: { id: string; name: string; email: string };
 }
 
 /* ─── Category icon map ────────────────────────────────────────────── */
@@ -188,6 +201,22 @@ export default function NexumApp() {
 
   // Expanded order
   const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
+
+  // Notifications
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [notifPanelOpen, setNotifPanelOpen] = useState(false);
+
+  // Admin notification form
+  const [notifForm, setNotifForm] = useState({ title: '', message: '', type: 'info', userId: '' });
+  const [adminNotifications, setAdminNotifications] = useState<Notification[]>([]);
+
+  // Service dialog (add/edit)
+  const [showServiceDialog, setShowServiceDialog] = useState(false);
+  const [serviceForm, setServiceForm] = useState({ name: '', price: '', deliveryTime: '10-15 MIN', categorySlug: '', requiresData: '[]' });
+  const [editingService, setEditingService] = useState<Service | null>(null);
+  const [adminServiceSearch, setAdminServiceSearch] = useState('');
+  const [adminServiceCategory, setAdminServiceCategory] = useState('');
 
   /* ─── API Helper ──────────────────────────────────────────────────── */
 
@@ -298,6 +327,20 @@ export default function NexumApp() {
     if (res.success && res.data) setUser(res.data);
   }, [api]);
 
+  const fetchNotifications = useCallback(async () => {
+    if (!token) return;
+    const res = await api('/api/notifications');
+    if (res.success) {
+      setNotifications(res.data || []);
+      setUnreadCount(res.unread || 0);
+    }
+  }, [api, token]);
+
+  const fetchAdminNotifications = useCallback(async () => {
+    const res = await api('/api/admin/notifications');
+    if (res.success) setAdminNotifications(res.data || []);
+  }, [api]);
+
   /* ─── Page navigation triggers data loading ──────────────────────── */
 
   /* eslint-disable react-hooks/set-state-in-effect */
@@ -319,9 +362,23 @@ export default function NexumApp() {
       fetchAdminPayments();
       fetchAdminApis();
       fetchAdminConfig();
+      fetchAdminNotifications();
+      fetchCategories();
+      const adminParams = new URLSearchParams();
+      if (adminServiceSearch) adminParams.set('search', adminServiceSearch);
+      if (adminServiceCategory) adminParams.set('category', adminServiceCategory);
+      api(`/api/admin/services?${adminParams.toString()}`).then((res: any) => { if (res.success) setServices(res.data || []); });
     }
   }, [page]);
   /* eslint-enable react-hooks/set-state-in-effect */
+
+  // Poll notifications every 30s
+  useEffect(() => {
+    if (!token) return;
+    fetchNotifications();
+    const interval = setInterval(fetchNotifications, 30000);
+    return () => clearInterval(interval);
+  }, [token, fetchNotifications]);
 
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
@@ -477,6 +534,93 @@ export default function NexumApp() {
     if (res.success) { toast.success('Configuración guardada'); } else { toast.error(res.error || 'Error'); }
   };
 
+  /* ─── Notification handlers ─────────────────────────────────────── */
+
+  const handleMarkNotifRead = async (id: string) => {
+    await api('/api/notifications', { method: 'PATCH', body: JSON.stringify({ id }) });
+    fetchNotifications();
+  };
+
+  const handleMarkAllRead = async () => {
+    await api('/api/notifications', { method: 'PATCH', body: JSON.stringify({ markAllRead: true }) });
+    fetchNotifications();
+    toast.success('Todas las notificaciones marcadas como leídas');
+  };
+
+  const handleSendNotification = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!notifForm.title || !notifForm.message) { toast.error('Título y mensaje requeridos'); return; }
+    const res = await api('/api/admin/notifications', { method: 'POST', body: JSON.stringify(notifForm) });
+    if (res.success) {
+      toast.success(notifForm.userId ? 'Aviso enviado al usuario' : `Aviso enviado a ${res.sent} usuarios`);
+      setNotifForm({ title: '', message: '', type: 'info', userId: '' });
+      fetchAdminNotifications();
+    } else { toast.error(res.error || 'Error'); }
+  };
+
+  /* ─── Service CRUD handlers ─────────────────────────────────────── */
+
+  const handleAddService = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!serviceForm.name || !serviceForm.price || !serviceForm.categorySlug) { toast.error('Nombre, precio y categoría requeridos'); return; }
+    const res = await api('/api/admin/services', { method: 'POST', body: JSON.stringify({ ...serviceForm, price: parseFloat(serviceForm.price) }) });
+    if (res.success) {
+      toast.success('Servicio creado');
+      setShowServiceDialog(false);
+      setServiceForm({ name: '', price: '', deliveryTime: '10-15 MIN', categorySlug: '', requiresData: '[]' });
+      // Refresh admin services
+      const adminParams = new URLSearchParams();
+      if (adminServiceSearch) adminParams.set('search', adminServiceSearch);
+      if (adminServiceCategory) adminParams.set('category', adminServiceCategory);
+      api(`/api/admin/services?${adminParams.toString()}`).then((r: any) => { if (r.success) setServices(r.data || []); });
+    } else { toast.error(res.error || 'Error'); }
+  };
+
+  const handleEditService = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!editingService) return;
+    const res = await api(`/api/admin/services/${editingService.id}`, { method: 'PUT', body: JSON.stringify({ ...serviceForm, price: parseFloat(serviceForm.price) }) });
+    if (res.success) {
+      toast.success('Servicio actualizado');
+      setShowServiceDialog(false);
+      setEditingService(null);
+      setServiceForm({ name: '', price: '', deliveryTime: '10-15 MIN', categorySlug: '', requiresData: '[]' });
+      const adminParams = new URLSearchParams();
+      if (adminServiceSearch) adminParams.set('search', adminServiceSearch);
+      if (adminServiceCategory) adminParams.set('category', adminServiceCategory);
+      api(`/api/admin/services?${adminParams.toString()}`).then((r: any) => { if (r.success) setServices(r.data || []); });
+    } else { toast.error(res.error || 'Error'); }
+  };
+
+  const handleDeleteService = async (serviceId: string) => {
+    if (!confirm('¿Estás seguro de eliminar este servicio?')) return;
+    const res = await api(`/api/admin/services/${serviceId}`, { method: 'DELETE' });
+    if (res.success) {
+      toast.success('Servicio eliminado');
+      setServices(prev => prev.filter(s => s.id !== serviceId));
+    } else { toast.error(res.error || 'Error'); }
+  };
+
+  const openEditService = (s: Service) => {
+    setEditingService(s);
+    setServiceForm({ name: s.name, price: String(s.price), deliveryTime: s.deliveryTime, categorySlug: s.categorySlug, requiresData: s.requiresData });
+    setShowServiceDialog(true);
+  };
+
+  const openAddService = () => {
+    setEditingService(null);
+    setServiceForm({ name: '', price: '', deliveryTime: '10-15 MIN', categorySlug: categories[0]?.slug || '', requiresData: '[]' });
+    setShowServiceDialog(true);
+  };
+
+  const handleAdminServiceSearch = () => {
+    const adminParams = new URLSearchParams();
+    if (adminServiceSearch) adminParams.set('search', adminServiceSearch);
+    if (adminServiceCategory) adminParams.set('category', adminServiceCategory);
+    setLoading(true);
+    api(`/api/admin/services?${adminParams.toString()}`).then((res: any) => { if (res.success) setServices(res.data || []); setLoading(false); });
+  };
+
   /* ─── Navigate to service detail ──────────────────────────────────── */
 
   const goToServiceDetail = async (service: Service) => {
@@ -549,6 +693,44 @@ export default function NexumApp() {
                   <Wallet className="w-4 h-4 text-[#a800e6]" />
                   <span className="text-sm font-semibold text-[#a800e6]">{formatMoneyShort(user.balance)}</span>
                 </button>
+                {/* Notification Bell */}
+                <div className="relative">
+                  <button onClick={() => { setNotifPanelOpen(!notifPanelOpen); }} className="relative p-2 rounded-lg bg-[#25253d] border border-[#2a2a45] hover:bg-[#2f2f4a] transition-colors">
+                    <Bell className="w-4 h-4 text-gray-300" />
+                    {unreadCount > 0 && (
+                      <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center">{unreadCount > 9 ? '9+' : unreadCount}</span>
+                    )}
+                  </button>
+                  {notifPanelOpen && (
+                    <>
+                      <div className="fixed inset-0 z-10" onClick={() => setNotifPanelOpen(false)} />
+                      <div className="absolute right-0 mt-2 w-80 bg-[#1a1a2e] border border-[#2a2a45] rounded-xl shadow-xl z-20 max-h-96 overflow-hidden animate-fade-in">
+                        <div className="flex items-center justify-between px-4 py-3 border-b border-[#2a2a45]">
+                          <h3 className="text-sm font-semibold text-white">Notificaciones</h3>
+                          {unreadCount > 0 && <button onClick={handleMarkAllRead} className="text-xs text-[#a800e6] hover:underline">Leer todo</button>}
+                        </div>
+                        <div className="overflow-y-auto max-h-72">
+                          {notifications.length === 0 ? (
+                            <p className="text-sm text-gray-500 px-4 py-6 text-center">No hay notificaciones</p>
+                          ) : (
+                            notifications.slice(0, 15).map(n => (
+                              <button key={n.id} onClick={() => handleMarkNotifRead(n.id)} className={`w-full text-left px-4 py-3 border-b border-[#2a2a45]/50 hover:bg-[#25253d] transition-colors ${!n.read ? 'bg-[#a800e6]/5' : ''}`}>
+                                <div className="flex items-start gap-2">
+                                  {!n.read && <div className="w-2 h-2 rounded-full bg-[#a800e6] mt-1.5 flex-shrink-0" />}
+                                  <div className={n.read ? 'pl-4' : ''}>
+                                    <p className="text-sm font-medium text-white">{n.title}</p>
+                                    <p className="text-xs text-gray-400 mt-0.5">{n.message}</p>
+                                    <p className="text-xs text-gray-600 mt-1">{formatDate(n.createdAt)}</p>
+                                  </div>
+                                </div>
+                              </button>
+                            ))
+                          )}
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
                 <div className="relative">
                   <button onClick={() => setUserDropdown(!userDropdown)} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#25253d] border border-[#2a2a45] hover:bg-[#2f2f4a] transition-colors">
                     <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#a800e6] to-[#c026d3] flex items-center justify-center text-white text-xs font-bold">
@@ -1425,6 +1607,7 @@ export default function NexumApp() {
       { key: 'users' as AdminTab, label: 'Usuarios', icon: <Users className="w-4 h-4" /> },
       { key: 'orders' as AdminTab, label: 'Pedidos', icon: <Package className="w-4 h-4" /> },
       { key: 'payments' as AdminTab, label: 'Pagos', icon: <CreditCard className="w-4 h-4" /> },
+      { key: 'notifications' as AdminTab, label: 'Avisos', icon: <Megaphone className="w-4 h-4" /> },
       { key: 'config' as AdminTab, label: 'Configuración', icon: <Settings className="w-4 h-4" /> },
     ];
 
@@ -1453,12 +1636,16 @@ export default function NexumApp() {
             <div className="flex flex-col sm:flex-row gap-4 mb-6">
               <div className="relative flex-1">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
-                <input type="text" placeholder="Buscar servicios..." className="w-full bg-[#1a1a2e] border border-[#2a2a45] rounded-xl pl-12 pr-4 py-3 text-white placeholder-gray-500 focus:border-[#a800e6] focus:ring-1 focus:ring-[#a800e6]/50 outline-none" />
+                <input type="text" placeholder="Buscar servicios..." value={adminServiceSearch} onChange={(e) => setAdminServiceSearch(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleAdminServiceSearch()} className="w-full bg-[#1a1a2e] border border-[#2a2a45] rounded-xl pl-12 pr-4 py-3 text-white placeholder-gray-500 focus:border-[#a800e6] focus:ring-1 focus:ring-[#a800e6]/50 outline-none" />
               </div>
-              <select onChange={(e) => {}} className="bg-[#1a1a2e] border border-[#2a2a45] rounded-xl px-4 py-3 text-white outline-none focus:border-[#a800e6]">
+              <select value={adminServiceCategory} onChange={(e) => setAdminServiceCategory(e.target.value)} className="bg-[#1a1a2e] border border-[#2a2a45] rounded-xl px-4 py-3 text-white outline-none focus:border-[#a800e6]">
                 <option value="">Todas las categorías</option>
                 {categories.map(c => <option key={c.id} value={c.slug}>{c.name}</option>)}
               </select>
+              <button onClick={handleAdminServiceSearch} className="px-4 py-3 bg-[#25253d] border border-[#2a2a45] rounded-xl text-gray-300 hover:bg-[#2f2f4a] transition-colors">Buscar</button>
+              <button onClick={openAddService} className="flex items-center gap-2 bg-gradient-to-r from-[#a800e6] to-[#c026d3] text-white text-sm font-medium py-3 px-5 rounded-xl hover:from-[#8b00c0] hover:to-[#a020b0] transition-all">
+                <Plus className="w-4 h-4" /> Nuevo Servicio
+              </button>
             </div>
             <div className="bg-[#1a1a2e] rounded-xl border border-[#2a2a45] overflow-hidden">
               <div className="overflow-x-auto">
@@ -1476,7 +1663,7 @@ export default function NexumApp() {
                     {services.map(s => (
                       <tr key={s.id} className="hover:bg-[#1f1f35] transition-colors">
                         <td className="px-4 py-3 font-medium text-sm">{s.name}</td>
-                        <td className="px-4 py-3 text-sm text-gray-400">{s.category?.name}</td>
+                        <td className="px-4 py-3 text-sm text-gray-400">{s.category?.icon} {s.category?.name}</td>
                         <td className="px-4 py-3">
                           <input
                             type="number"
@@ -1496,7 +1683,10 @@ export default function NexumApp() {
                           </button>
                         </td>
                         <td className="px-4 py-3 text-right">
-                          <button onClick={() => goToServiceDetail(s)} className="text-gray-400 hover:text-[#a800e6]"><Eye className="w-4 h-4" /></button>
+                          <div className="flex items-center justify-end gap-2">
+                            <button onClick={() => openEditService(s)} className="text-gray-400 hover:text-blue-400" title="Editar"><Edit className="w-4 h-4" /></button>
+                            <button onClick={() => handleDeleteService(s.id)} className="text-gray-400 hover:text-red-400" title="Eliminar"><Trash2 className="w-4 h-4" /></button>
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -1504,6 +1694,52 @@ export default function NexumApp() {
                 </table>
               </div>
             </div>
+
+            {/* Service Dialog (Add/Edit) */}
+            {showServiceDialog && (
+              <>
+                <div className="fixed inset-0 bg-black/60 z-40" onClick={() => { setShowServiceDialog(false); setEditingService(null); }} />
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+                  <div className="bg-[#1a1a2e] border border-[#2a2a45] rounded-xl shadow-xl w-full max-w-lg p-6 animate-fade-in">
+                    <div className="flex items-center justify-between mb-6">
+                      <h3 className="text-lg font-semibold text-white">{editingService ? 'Editar Servicio' : 'Nuevo Servicio'}</h3>
+                      <button onClick={() => { setShowServiceDialog(false); setEditingService(null); }} className="text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
+                    </div>
+                    <form onSubmit={editingService ? handleEditService : handleAddService} className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-1.5">Nombre del Servicio</label>
+                        <input type="text" value={serviceForm.name} onChange={(e) => setServiceForm(p => ({ ...p, name: e.target.value }))} required className="w-full bg-[#0f0f1a] border border-[#2a2a45] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-[#a800e6] outline-none" />
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-300 mb-1.5">Precio (MXN)</label>
+                          <input type="number" value={serviceForm.price} onChange={(e) => setServiceForm(p => ({ ...p, price: e.target.value }))} required min="0" step="0.01" className="w-full bg-[#0f0f1a] border border-[#2a2a45] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-[#a800e6] outline-none" />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-300 mb-1.5">Tiempo de Entrega</label>
+                          <input type="text" value={serviceForm.deliveryTime} onChange={(e) => setServiceForm(p => ({ ...p, deliveryTime: e.target.value }))} className="w-full bg-[#0f0f1a] border border-[#2a2a45] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-[#a800e6] outline-none" />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-1.5">Categoría</label>
+                        <select value={serviceForm.categorySlug} onChange={(e) => setServiceForm(p => ({ ...p, categorySlug: e.target.value }))} required className="w-full bg-[#0f0f1a] border border-[#2a2a45] rounded-xl px-4 py-3 text-white outline-none focus:border-[#a800e6]">
+                          <option value="">Seleccionar categoría</option>
+                          {categories.map(c => <option key={c.id} value={c.slug}>{c.icon} {c.name}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-1.5">Campos Requeridos (JSON)</label>
+                        <textarea value={serviceForm.requiresData} onChange={(e) => setServiceForm(p => ({ ...p, requiresData: e.target.value }))} rows={3} className="w-full bg-[#0f0f1a] border border-[#2a2a45] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-[#a800e6] outline-none font-mono text-sm" placeholder='["campo1","campo2"]' />
+                      </div>
+                      <div className="flex gap-3 pt-2">
+                        <button type="button" onClick={() => { setShowServiceDialog(false); setEditingService(null); }} className="flex-1 py-3 px-4 bg-[#25253d] border border-[#2a2a45] rounded-xl text-gray-300 hover:bg-[#2f2f4a] transition-colors">Cancelar</button>
+                        <button type="submit" className="flex-1 py-3 px-4 bg-gradient-to-r from-[#a800e6] to-[#c026d3] rounded-xl text-white font-semibold hover:from-[#8b00c0] hover:to-[#a020b0] transition-all">{editingService ? 'Guardar Cambios' : 'Crear Servicio'}</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         )}
 
@@ -1741,6 +1977,79 @@ export default function NexumApp() {
                   </div>
                 ))
               )}
+            </div>
+          </div>
+        )}
+
+        {/* Admin - Avisos / Notifications */}
+        {adminTab === 'notifications' && (
+          <div className="grid lg:grid-cols-2 gap-6">
+            {/* Send notification form */}
+            <div>
+              <h2 className="text-lg font-semibold mb-4 flex items-center gap-2"><Megaphone className="w-5 h-5 text-[#a800e6]" /> Enviar Aviso</h2>
+              <form onSubmit={handleSendNotification} className="bg-[#1a1a2e] border border-[#2a2a45] rounded-xl p-6 space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Título</label>
+                  <input type="text" value={notifForm.title} onChange={(e) => setNotifForm(p => ({ ...p, title: e.target.value }))} required placeholder="Ej: Mantenimiento programado" className="w-full bg-[#0f0f1a] border border-[#2a2a45] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-[#a800e6] outline-none" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Mensaje</label>
+                  <textarea value={notifForm.message} onChange={(e) => setNotifForm(p => ({ ...p, message: e.target.value }))} required rows={4} placeholder="Escribe el mensaje del aviso..." className="w-full bg-[#0f0f1a] border border-[#2a2a45] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-[#a800e6] outline-none resize-none" />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-300 mb-1.5">Tipo</label>
+                    <select value={notifForm.type} onChange={(e) => setNotifForm(p => ({ ...p, type: e.target.value }))} className="w-full bg-[#0f0f1a] border border-[#2a2a45] rounded-xl px-4 py-3 text-white outline-none focus:border-[#a800e6]">
+                      <option value="info">Información</option>
+                      <option value="order">Pedido</option>
+                      <option value="alert">Alerta</option>
+                      <option value="announcement">Anuncio</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-300 mb-1.5">Enviar a</label>
+                    <select value={notifForm.userId} onChange={(e) => setNotifForm(p => ({ ...p, userId: e.target.value }))} className="w-full bg-[#0f0f1a] border border-[#2a2a45] rounded-xl px-4 py-3 text-white outline-none focus:border-[#a800e6]">
+                      <option value="">Todos los usuarios</option>
+                      {adminUsers.filter(u => u.role !== 'admin').map(u => (
+                        <option key={u.id} value={u.id}>{u.name} ({u.email})</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" className="w-full bg-gradient-to-r from-[#a800e6] to-[#c026d3] hover:from-[#8b00c0] hover:to-[#a020b0] text-white font-semibold py-3 px-6 rounded-xl transition-all flex items-center justify-center gap-2">
+                  <Megaphone className="w-5 h-5" /> {notifForm.userId ? 'Enviar a Usuario' : 'Enviar a Todos'}
+                </button>
+              </form>
+            </div>
+
+            {/* Notification history */}
+            <div>
+              <h2 className="text-lg font-semibold mb-4">Historial de Avisos</h2>
+              <div className="bg-[#1a1a2e] border border-[#2a2a45] rounded-xl overflow-hidden max-h-[500px] overflow-y-auto">
+                {adminNotifications.length === 0 ? (
+                  <p className="text-sm text-gray-500 p-6 text-center">No hay avisos enviados</p>
+                ) : (
+                  <div className="divide-y divide-[#2a2a45]">
+                    {adminNotifications.map(n => (
+                      <div key={n.id} className="px-4 py-3 hover:bg-[#1f1f35] transition-colors">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className={`text-xs px-2 py-0.5 rounded-full ${n.type === 'alert' ? 'bg-red-500/20 text-red-400' : n.type === 'order' ? 'bg-blue-500/20 text-blue-400' : n.type === 'announcement' ? 'bg-purple-500/20 text-purple-400' : 'bg-emerald-500/20 text-emerald-400'}`}>
+                                {n.type === 'alert' ? 'Alerta' : n.type === 'order' ? 'Pedido' : n.type === 'announcement' ? 'Anuncio' : 'Info'}
+                              </span>
+                              <p className="text-sm font-medium text-white">{n.title}</p>
+                            </div>
+                            <p className="text-xs text-gray-400 mt-1">{n.message}</p>
+                            {n.user && <p className="text-xs text-gray-500 mt-1">Para: {n.user.name}</p>}
+                            <p className="text-xs text-gray-600 mt-1">{formatDate(n.createdAt)}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )}

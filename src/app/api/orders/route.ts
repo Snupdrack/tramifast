@@ -62,5 +62,19 @@ export async function POST(request: Request) {
     });
   });
 
+  // Notify admin about new order
+  const admins = await db.user.findMany({ where: { role: 'admin' }, select: { id: true } });
+  if (admins.length > 0) {
+    await db.notification.createMany({
+      data: admins.map(a => ({
+        userId: a.id,
+        title: 'Nuevo Pedido',
+        message: `${user.name} solicitó: ${service.name} ($${service.price})`,
+        type: 'order',
+        createdBy: user.id,
+      })),
+    });
+  }
+
   return NextResponse.json({ success: true, data: order });
 }

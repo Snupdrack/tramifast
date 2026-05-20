@@ -33,6 +33,7 @@ async function main() {
     { name: 'Identidad y CURP', slug: 'identidad', icon: '🪪', order: 8 },
     { name: 'Plataformas de Streaming', slug: 'plataformas', icon: '🎬', order: 9 },
     { name: 'Software y Herramientas', slug: 'software', icon: '🛠️', order: 10 },
+    { name: 'OSINT e Inteligencia', slug: 'osint', icon: '🔍', order: 11 },
   ];
 
   for (const cat of categories) {
@@ -177,6 +178,13 @@ async function main() {
     { name: 'Punto de Venta Permanente', price: 200, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: '["email","nombre"]' },
     { name: 'Sistema de Facturación Mensual', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: '["email","nombre","rfc"]' },
     { name: 'Sistema de Facturación Renovación', price: 70, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: '["email","rfc"]' },
+    // OSINT e Inteligencia
+    { name: 'Perfilamiento por Nombre Completo', price: 150, deliveryTime: '15-30 MIN', categorySlug: 'osint', requiresData: '["nombre_completo"]' },
+    { name: 'Perfilamiento por Número de Teléfono', price: 120, deliveryTime: '15-30 MIN', categorySlug: 'osint', requiresData: '["telefono"]' },
+    { name: 'Perfilamiento por Correo Electrónico', price: 100, deliveryTime: '15-30 MIN', categorySlug: 'osint', requiresData: '["email"]' },
+    { name: 'Enriquecimiento y Búsqueda de Redes Sociales', price: 80, deliveryTime: '10-20 MIN', categorySlug: 'osint', requiresData: '["nombre_completo","telefono"]' },
+    { name: 'Análisis de Riesgo y Búsqueda en Listas Negras', price: 200, deliveryTime: '20-45 MIN', categorySlug: 'osint', requiresData: '["nombre_completo","curp"]' },
+    { name: 'Antecedentes Penales Estatales en Tiempo Real', price: 250, deliveryTime: '30-60 MIN', categorySlug: 'osint', requiresData: '["nombre_completo","curp","entidad"]' },
   ];
 
   for (const svc of services) {

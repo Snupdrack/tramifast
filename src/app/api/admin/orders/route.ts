@@ -50,5 +50,24 @@ export async function PATCH(request: Request) {
     });
   }
 
+  // Notify user about order status change
+  const statusMessages: Record<string, string> = {
+    completed: `Tu pedido "${order.service.name}" ha sido completado.`,
+    processing: `Tu pedido "${order.service.name}" está siendo procesado.`,
+    failed: `Tu pedido "${order.service.name}" falló. Se te reembolsó $${order.totalPrice} a tu saldo.`,
+    cancelled: `Tu pedido "${order.service.name}" fue cancelado.`,
+  };
+  if (statusMessages[status]) {
+    await db.notification.create({
+      data: {
+        userId: order.userId,
+        title: `Pedido ${status === 'completed' ? 'Completado' : status === 'processing' ? 'En Proceso' : status === 'failed' ? 'Fallido' : 'Cancelado'}`,
+        message: statusMessages[status],
+        type: status === 'completed' ? 'info' : status === 'failed' ? 'alert' : 'order',
+        createdBy: admin.id,
+      },
+    });
+  }
+
   return NextResponse.json({ success: true, data: order });
 }

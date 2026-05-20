@@ -34,12 +34,36 @@ export async function PUT(
         ...(data.active !== undefined && { active: data.active }),
         ...(data.deliveryTime !== undefined && { deliveryTime: data.deliveryTime }),
         ...(data.description !== undefined && { description: data.description }),
+        ...(data.categorySlug !== undefined && { categorySlug: data.categorySlug }),
+        ...(data.requiresData !== undefined && { requiresData: data.requiresData }),
         ...(data.apiConfigId !== undefined && { apiConfigId: data.apiConfigId || null }),
       },
       include: { category: true },
     });
 
     return NextResponse.json({ success: true, data: service });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Error interno del servidor';
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
+  }
+}
+
+export async function DELETE(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const payload = getUser(req);
+    if (!payload) return NextResponse.json({ success: false, error: 'No autorizado' }, { status: 401 });
+
+    const user = await db.user.findUnique({ where: { id: payload.userId } });
+    if (!user || user.role !== 'admin') return NextResponse.json({ success: false, error: 'Acceso denegado' }, { status: 403 });
+
+    const { id } = await params;
+
+    await db.service.delete({ where: { id } });
+
+    return NextResponse.json({ success: true });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : 'Error interno del servidor';
     return NextResponse.json({ success: false, error: message }, { status: 500 });
