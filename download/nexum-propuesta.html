@@ -604,6 +604,129 @@
     font-weight: 700;
   }
 
+  /* ── FULL CATALOG ──────────────────────────────────────── */
+  .catalog-section {
+    padding: 0 24px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .catalog-section .section-header {
+    margin-bottom: 48px;
+  }
+  .cat-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 16px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border-light);
+  }
+  .cat-section-title:first-of-type {
+    margin-top: 0;
+  }
+  .cat-section-title .cat-emoji {
+    font-size: 24px;
+    line-height: 1;
+  }
+  .cat-section-title .cat-label-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    background: rgba(124,58,237,0.08);
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-left: 4px;
+  }
+  .catalog-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .catalog-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .catalog-table thead th {
+    background: var(--bg-soft);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .catalog-table thead th:nth-child(1) {
+    width: 48px;
+    text-align: center;
+  }
+  .catalog-table thead th:nth-child(3) {
+    width: 150px;
+  }
+  .catalog-table thead th:nth-child(4) {
+    width: 110px;
+    text-align: right;
+  }
+  .catalog-table tbody td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+  }
+  .catalog-table tbody tr:nth-child(odd) {
+    background: #ffffff;
+  }
+  .catalog-table tbody tr:nth-child(even) {
+    background: #faf8ff;
+  }
+  .catalog-table tbody tr:hover {
+    background: rgba(124,58,237,0.04);
+  }
+  .catalog-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .catalog-table tbody td:nth-child(1) {
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  .catalog-table tbody td:nth-child(3) {
+    color: var(--text-secondary);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .catalog-table tbody td:nth-child(4) {
+    text-align: right;
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .catalog-summary {
+    margin-top: 40px;
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .catalog-summary strong {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 18px;
+  }
+
   /* ── RESPONSIVE ────────────────────────────────────────── */
   @media (max-width: 768px) {
     .nav-links { display: none; }
@@ -617,6 +740,11 @@
     .cta-box { padding: 36px 24px; }
     .cta-box h2 { font-size: 22px; }
     .footer-inner { justify-content: center; text-align: center; }
+    .catalog-section { padding: 0 16px 60px; }
+    .cat-section-title { font-size: 17px; margin: 32px 0 12px; }
+    .catalog-table thead th, .catalog-table tbody td { padding: 8px 10px; font-size: 12px; }
+    .catalog-table thead th:nth-child(3), .catalog-table tbody td:nth-child(3) { width: auto; }
+    .catalog-table thead th:nth-child(4), .catalog-table tbody td:nth-child(4) { width: auto; }
   }
 
   /* ── ANIMATIONS ────────────────────────────────────────── */
@@ -696,7 +824,7 @@
 <section class="stats">
   <div class="stats-inner">
     <div class="stat-item">
-      <div class="stat-value">97+</div>
+      <div class="stat-value">127</div>
       <div class="stat-label">Servicios</div>
     </div>
     <div class="stat-item">
@@ -768,104 +896,985 @@
   </div>
 </section>
 
-<!-- ── SERVICES ────────────────────────────────────────── -->
-<section class="services" id="services">
-  <div class="svc-header">
-    <h2>Servicios Populares</h2>
-    <div class="svc-filters">
-      <button class="svc-filter active">Todos</button>
-      <button class="svc-filter">Actas</button>
-      <button class="svc-filter">Fiscales</button>
-      <button class="svc-filter">IMSS</button>
-      <button class="svc-filter">Streaming</button>
-      <button class="svc-filter">Plataformas</button>
-    </div>
+<!-- ── FULL CATALOG ─────────────────────────────── -->
+<section class="catalog-section" id="services">
+  <div class="section-header">
+    <h2>Catálogo Completo de Servicios</h2>
+    <p>Todos nuestros servicios organizados por categoría con precios y tiempos de entrega</p>
   </div>
-  <div class="svc-grid">
-    <div class="svc-card">
-      <div class="svc-card-top">
-        <span class="svc-cat">Actas</span>
-        <span class="svc-time">10-45 MIN</span>
-      </div>
-      <div class="svc-name">Certificado De No Deudor Alimentario</div>
-      <div class="svc-bottom">
-        <div class="svc-price">$80.00 <span>MXN</span></div>
-        <button class="svc-btn">
-          Solicitar
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="svc-card">
-      <div class="svc-card-top">
-        <span class="svc-cat">Fiscales</span>
-        <span class="svc-time">2-3 Hrs</span>
-      </div>
-      <div class="svc-name">Antecedentes No Penales Federal Original</div>
-      <div class="svc-bottom">
-        <div class="svc-price">$280.00 <span>MXN</span></div>
-        <button class="svc-btn">
-          Solicitar
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="svc-card">
-      <div class="svc-card-top">
-        <span class="svc-cat">IMSS</span>
-        <span class="svc-time">10-15 MIN</span>
-      </div>
-      <div class="svc-name">Numero Seguro Social IMSS</div>
-      <div class="svc-bottom">
-        <div class="svc-price">$100.00 <span>MXN</span></div>
-        <button class="svc-btn">
-          Solicitar
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="svc-card">
-      <div class="svc-card-top">
-        <span class="svc-cat">Streaming</span>
-        <span class="svc-time">24/7 Instant</span>
-      </div>
-      <div class="svc-name">Netflix Cuenta Individual</div>
-      <div class="svc-bottom">
-        <div class="svc-price">$185.00 <span>MXN</span></div>
-        <button class="svc-btn">
-          Solicitar
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="svc-card">
-      <div class="svc-card-top">
-        <span class="svc-cat">Plataformas</span>
-        <span class="svc-time">24/7 Instant</span>
-      </div>
-      <div class="svc-name">Disney+ Cuenta Individual</div>
-      <div class="svc-bottom">
-        <div class="svc-price">$110.00 <span>MXN</span></div>
-        <button class="svc-btn">
-          Solicitar
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="svc-card">
-      <div class="svc-card-top">
-        <span class="svc-cat">OSINT</span>
-        <span class="svc-time">15-30 MIN</span>
-      </div>
-      <div class="svc-name">Perfilamiento por Numero de Telefono</div>
-      <div class="svc-bottom">
-        <div class="svc-price">$120.00 <span>MXN</span></div>
-        <button class="svc-btn">
-          Solicitar
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-      </div>
-    </div>
+  <div class="cat-section-title">
+    <span class="cat-emoji">📋</span>
+    Actas y Certificados
+    <span class="cat-label-count">17 servicios</span>
+  </div>
+  <div class="catalog-table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Servicio</th>
+          <th>Tiempo de Entrega</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Certificado De No Deudor Alimentario</td>
+          <td>10-45 MIN</td>
+          <td>$80</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Acta de Defunción con Nº Cadena</td>
+          <td>10-45 MIN</td>
+          <td>$25</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Acta de Defunción Folio</td>
+          <td>10-15 MIN</td>
+          <td>$30</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Acta de Defunción México (Lento)</td>
+          <td>15-30 MIN</td>
+          <td>$12</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Acta de Defunción México Solo (L-D)</td>
+          <td>10-20 MIN</td>
+          <td>$25</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Acta de Divorcio con Nº Cadena</td>
+          <td>10-45 MIN</td>
+          <td>$25</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Acta de Divorcio Folio</td>
+          <td>10-15 MIN</td>
+          <td>$30</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Acta de Divorcio México (Lento)</td>
+          <td>15-30 MIN</td>
+          <td>$12</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Acta de Divorcio México Solo (L-D)</td>
+          <td>10-20 MIN</td>
+          <td>$25</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Acta de Matrimonio con Nº Cadena</td>
+          <td>10-45 MIN</td>
+          <td>$25</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>Acta de Matrimonio Folio</td>
+          <td>10-15 MIN</td>
+          <td>$40</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>Acta de Matrimonio México (Lento)</td>
+          <td>15-30 MIN</td>
+          <td>$12</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td>Acta de Matrimonio México Solo (L-D)</td>
+          <td>10-20 MIN</td>
+          <td>$25</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td>Acta de Nacimiento con Nº Cadena</td>
+          <td>10-45 MIN</td>
+          <td>$25</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td>Acta de Nacimiento Folio</td>
+          <td>10-15 MIN</td>
+          <td>$30</td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td>Acta de Nacimiento México (Lento)</td>
+          <td>15-30 MIN</td>
+          <td>$12</td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td>Acta de Nacimiento México Solo (L-D)</td>
+          <td>10-20 MIN</td>
+          <td>$25</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cat-section-title">
+    <span class="cat-emoji">💰</span>
+    Trámites Fiscales
+    <span class="cat-label-count">9 servicios</span>
+  </div>
+  <div class="catalog-table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Servicio</th>
+          <th>Tiempo de Entrega</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>18</td>
+          <td>Alta Contribuyente sin Acudir</td>
+          <td>15-25 Días</td>
+          <td>$700</td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td>Antecedentes No Penales Estatal (Reseteo)</td>
+          <td>24-72 Hrs</td>
+          <td>$110</td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td>Antecedentes No Penales Estatal (Primera Vez)</td>
+          <td>1-24 Hrs</td>
+          <td>$100</td>
+        </tr>
+        <tr>
+          <td>21</td>
+          <td>Antecedentes No Penales Federal Original</td>
+          <td>2-3 Hrs</td>
+          <td>$280</td>
+        </tr>
+        <tr>
+          <td>22</td>
+          <td>Cédula de Datos Fiscales</td>
+          <td>10-45 MIN</td>
+          <td>$40</td>
+        </tr>
+        <tr>
+          <td>23</td>
+          <td>Constancia de No Afiliación al ISSTE</td>
+          <td>10-15 MIN</td>
+          <td>$15</td>
+        </tr>
+        <tr>
+          <td>24</td>
+          <td>Opinión Cumplimiento Obligaciones Fiscales 32-D</td>
+          <td>10-15 MIN</td>
+          <td>$20</td>
+        </tr>
+        <tr>
+          <td>25</td>
+          <td>Generar CURP a RFC</td>
+          <td>10-15 MIN</td>
+          <td>$6</td>
+        </tr>
+        <tr>
+          <td>26</td>
+          <td>Refacturación Registrada SAT</td>
+          <td>10-15 MIN</td>
+          <td>$90</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cat-section-title">
+    <span class="cat-emoji">🏥</span>
+    IMSS e Infonavit
+    <span class="cat-label-count">29 servicios</span>
+  </div>
+  <div class="catalog-table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Servicio</th>
+          <th>Tiempo de Entrega</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>27</td>
+          <td>Asignación NSS IMSS</td>
+          <td>10-15 MIN</td>
+          <td>$20</td>
+        </tr>
+        <tr>
+          <td>28</td>
+          <td>Aviso Retención Infonavit</td>
+          <td>10-45 MIN</td>
+          <td>$200</td>
+        </tr>
+        <tr>
+          <td>29</td>
+          <td>Captura Promedio de Salario</td>
+          <td>10-45 MIN</td>
+          <td>$140</td>
+        </tr>
+        <tr>
+          <td>30</td>
+          <td>Desbloqueo + Cambio Contraseña Infonavit</td>
+          <td>10-15 MIN</td>
+          <td>$100</td>
+        </tr>
+        <tr>
+          <td>31</td>
+          <td>Desbloqueo Buró Infonavit (OCI)</td>
+          <td>10-15 MIN</td>
+          <td>$10</td>
+        </tr>
+        <tr>
+          <td>32</td>
+          <td>Desvinculación Dispositivo Infonavit</td>
+          <td>10-15 MIN</td>
+          <td>$200</td>
+        </tr>
+        <tr>
+          <td>33</td>
+          <td>Estado Cuenta Histórico Infonavit</td>
+          <td>10-15 MIN</td>
+          <td>$120</td>
+        </tr>
+        <tr>
+          <td>34</td>
+          <td>Localizar Afore</td>
+          <td>10-15 MIN</td>
+          <td>$90</td>
+        </tr>
+        <tr>
+          <td>35</td>
+          <td>Número Seguro Social IMSS</td>
+          <td>10-15 MIN</td>
+          <td>$100</td>
+        </tr>
+        <tr>
+          <td>36</td>
+          <td>Precalificación Infonavit Bansefi</td>
+          <td>10-15 MIN</td>
+          <td>$16</td>
+        </tr>
+        <tr>
+          <td>37</td>
+          <td>Precalificación Infonavit + Desbloqueo</td>
+          <td>10-15 MIN</td>
+          <td>$50</td>
+        </tr>
+        <tr>
+          <td>38</td>
+          <td>Precalificación Infonavit Sistema (OCI)</td>
+          <td>10-15 MIN</td>
+          <td>$400</td>
+        </tr>
+        <tr>
+          <td>39</td>
+          <td>Precalificación Mejoravit</td>
+          <td>10-15 MIN</td>
+          <td>$100</td>
+        </tr>
+        <tr>
+          <td>40</td>
+          <td>Recibo CFE Solo Número Servicio</td>
+          <td>10-15 MIN</td>
+          <td>$190</td>
+        </tr>
+        <tr>
+          <td>41</td>
+          <td>Registro Nuevo Infonavit</td>
+          <td>10-15 MIN</td>
+          <td>$120</td>
+        </tr>
+        <tr>
+          <td>42</td>
+          <td>Reporte Personalizado IMSS (RPCI)</td>
+          <td>10-45 MIN</td>
+          <td>$40</td>
+        </tr>
+        <tr>
+          <td>43</td>
+          <td>Reseteo Infonavit</td>
+          <td>10-15 MIN</td>
+          <td>$40</td>
+        </tr>
+        <tr>
+          <td>44</td>
+          <td>Resumen Movimientos Infonavit</td>
+          <td>10-15 MIN</td>
+          <td>$60</td>
+        </tr>
+        <tr>
+          <td>45</td>
+          <td>Semanas Cotizadas Detalladas (Premium)</td>
+          <td>10-15 MIN</td>
+          <td>$110</td>
+        </tr>
+        <tr>
+          <td>46</td>
+          <td>Semanas Cotizadas Sencilla (Premium)</td>
+          <td>10-15 MIN</td>
+          <td>$140</td>
+        </tr>
+        <tr>
+          <td>47</td>
+          <td>SINDO de Pensión (Nómina)</td>
+          <td>10-15 MIN</td>
+          <td>$40</td>
+        </tr>
+        <tr>
+          <td>48</td>
+          <td>SINDO de Pensión (Status)</td>
+          <td>10-15 MIN</td>
+          <td>$60</td>
+        </tr>
+        <tr>
+          <td>49</td>
+          <td>SINDO de Pensión (Viudas)</td>
+          <td>10-15 MIN</td>
+          <td>$60</td>
+        </tr>
+        <tr>
+          <td>50</td>
+          <td>SINDO Fechas Último Retiro</td>
+          <td>10-15 MIN</td>
+          <td>$150</td>
+        </tr>
+        <tr>
+          <td>51</td>
+          <td>SINDO Promedio</td>
+          <td>10-15 MIN</td>
+          <td>$20</td>
+        </tr>
+        <tr>
+          <td>52</td>
+          <td>SINDOS Completos</td>
+          <td>10-15 MIN</td>
+          <td>$340</td>
+        </tr>
+        <tr>
+          <td>53</td>
+          <td>Vigencia (Premium)</td>
+          <td>10-15 MIN</td>
+          <td>$70</td>
+        </tr>
+        <tr>
+          <td>54</td>
+          <td>Cambio Contraseña Mejoravit</td>
+          <td>10-15 MIN</td>
+          <td>$120</td>
+        </tr>
+        <tr>
+          <td>55</td>
+          <td>Eliminación Cuenta Mejoravit</td>
+          <td>Lunes a Viernes</td>
+          <td>$60</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cat-section-title">
+    <span class="cat-emoji">🏦</span>
+    Buró y Crédito
+    <span class="cat-label-count">9 servicios</span>
+  </div>
+  <div class="catalog-table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Servicio</th>
+          <th>Tiempo de Entrega</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>56</td>
+          <td>Buró de Crédito sin Datos Original</td>
+          <td>2-24 Hrs</td>
+          <td>$160</td>
+        </tr>
+        <tr>
+          <td>57</td>
+          <td>CSF con CURP Persona Física Original</td>
+          <td>10-15 MIN</td>
+          <td>$140</td>
+        </tr>
+        <tr>
+          <td>58</td>
+          <td>CSF con CURP Verificable Express</td>
+          <td>10-15 MIN</td>
+          <td>$70</td>
+        </tr>
+        <tr>
+          <td>59</td>
+          <td>CSF con CURP Verificable Lento</td>
+          <td>10-45 MIN</td>
+          <td>$65</td>
+        </tr>
+        <tr>
+          <td>60</td>
+          <td>CSF con RFC e IDCIF</td>
+          <td>10-15 MIN</td>
+          <td>$20</td>
+        </tr>
+        <tr>
+          <td>61</td>
+          <td>CSF Solo con CURP Clon</td>
+          <td>10-15 MIN</td>
+          <td>$30</td>
+        </tr>
+        <tr>
+          <td>62</td>
+          <td>CSF Persona Moral Original</td>
+          <td>10-45 MIN</td>
+          <td>$180</td>
+        </tr>
+        <tr>
+          <td>63</td>
+          <td>Localizar IDCIF Express</td>
+          <td>10-15 MIN</td>
+          <td>$60</td>
+        </tr>
+        <tr>
+          <td>64</td>
+          <td>Localizar IDCIF Lento</td>
+          <td>3 Hrs</td>
+          <td>$500</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cat-section-title">
+    <span class="cat-emoji">🚗</span>
+    Permisos de Conducir
+    <span class="cat-label-count">9 servicios</span>
+  </div>
+  <div class="catalog-table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Servicio</th>
+          <th>Tiempo de Entrega</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>65</td>
+          <td>Permiso Conducir sin Placa CDMX</td>
+          <td>10-45 MIN</td>
+          <td>$25</td>
+        </tr>
+        <tr>
+          <td>66</td>
+          <td>Permiso Conducir sin Placa Edo. México</td>
+          <td>10-45 MIN</td>
+          <td>$25</td>
+        </tr>
+        <tr>
+          <td>67</td>
+          <td>Permiso Conducir sin Placa Jalisco</td>
+          <td>10-45 MIN</td>
+          <td>$25</td>
+        </tr>
+        <tr>
+          <td>68</td>
+          <td>Permiso Conducir sin Placa Oaxaca</td>
+          <td>10-45 MIN</td>
+          <td>$90</td>
+        </tr>
+        <tr>
+          <td>69</td>
+          <td>Permiso Conducir sin Placa Aguas Calientes</td>
+          <td>10-45 MIN</td>
+          <td>$80</td>
+        </tr>
+        <tr>
+          <td>70</td>
+          <td>Permiso Conducir sin Placa San Luis Potosí</td>
+          <td>10-45 MIN</td>
+          <td>$80</td>
+        </tr>
+        <tr>
+          <td>71</td>
+          <td>Permiso Conducir sin Placa Copalillo Guerrero</td>
+          <td>10-45 MIN</td>
+          <td>$60</td>
+        </tr>
+        <tr>
+          <td>72</td>
+          <td>Permiso Conducir sin Placa Tlapa Guerrero</td>
+          <td>10-45 MIN</td>
+          <td>$80</td>
+        </tr>
+        <tr>
+          <td>73</td>
+          <td>Permiso Conducir sin Placa Huitzuco Guerrero</td>
+          <td>10-45 MIN</td>
+          <td>$180</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cat-section-title">
+    <span class="cat-emoji">💿</span>
+    Licencias y Software
+    <span class="cat-label-count">7 servicios</span>
+  </div>
+  <div class="catalog-table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Servicio</th>
+          <th>Tiempo de Entrega</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>74</td>
+          <td>Licencia IBO Player Pro 1 Año</td>
+          <td>24/7 Instant</td>
+          <td>$30</td>
+        </tr>
+        <tr>
+          <td>75</td>
+          <td>Licencia Smart Player 1 Año</td>
+          <td>24/7 Instant</td>
+          <td>$8</td>
+        </tr>
+        <tr>
+          <td>76</td>
+          <td>Licencia Vivo Player 1 Año</td>
+          <td>24/7 Instant</td>
+          <td>$25</td>
+        </tr>
+        <tr>
+          <td>77</td>
+          <td>Eleventa Multicaja 5.20 Permanente</td>
+          <td>10-15 MIN</td>
+          <td>$160</td>
+        </tr>
+        <tr>
+          <td>78</td>
+          <td>Código Japishow Descargas Premium</td>
+          <td>10-15 MIN</td>
+          <td>$100</td>
+        </tr>
+        <tr>
+          <td>79</td>
+          <td>Ibo Multi Player</td>
+          <td>10-15 MIN</td>
+          <td>$100</td>
+        </tr>
+        <tr>
+          <td>80</td>
+          <td>Multi Player</td>
+          <td>10-15 MIN</td>
+          <td>$5</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cat-section-title">
+    <span class="cat-emoji">📺</span>
+    Streaming e IPTV
+    <span class="cat-label-count">18 servicios</span>
+  </div>
+  <div class="catalog-table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Servicio</th>
+          <th>Tiempo de Entrega</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>81</td>
+          <td>Cuenta FlujoTV 1 Mes</td>
+          <td>24/7 Instant</td>
+          <td>$60</td>
+        </tr>
+        <tr>
+          <td>82</td>
+          <td>Cuenta FlujoTV 3 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$140</td>
+        </tr>
+        <tr>
+          <td>83</td>
+          <td>Cuenta FlujoTV 6 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$260</td>
+        </tr>
+        <tr>
+          <td>84</td>
+          <td>Cuenta FlujoTV 12 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$500</td>
+        </tr>
+        <tr>
+          <td>85</td>
+          <td>Cuenta StellaTV 1 Mes</td>
+          <td>24/7 Instant</td>
+          <td>$60</td>
+        </tr>
+        <tr>
+          <td>86</td>
+          <td>Cuenta StellaTV 3 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$140</td>
+        </tr>
+        <tr>
+          <td>87</td>
+          <td>Cuenta StellaTV 6 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$260</td>
+        </tr>
+        <tr>
+          <td>88</td>
+          <td>Cuenta StellaTV 12 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$500</td>
+        </tr>
+        <tr>
+          <td>89</td>
+          <td>Cuenta TeleLatino 1 Mes</td>
+          <td>24/7 Instant</td>
+          <td>$60</td>
+        </tr>
+        <tr>
+          <td>90</td>
+          <td>Cuenta TeleLatino 3 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$140</td>
+        </tr>
+        <tr>
+          <td>91</td>
+          <td>Cuenta TeleLatino 6 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$260</td>
+        </tr>
+        <tr>
+          <td>92</td>
+          <td>Cuenta TeleLatino 12 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$500</td>
+        </tr>
+        <tr>
+          <td>93</td>
+          <td>Cuenta Oleada TV 1 Mes</td>
+          <td>24/7 Instant</td>
+          <td>$60</td>
+        </tr>
+        <tr>
+          <td>94</td>
+          <td>Cuenta Oleada TV 3 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$140</td>
+        </tr>
+        <tr>
+          <td>95</td>
+          <td>Cuenta Oleada TV 6 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$260</td>
+        </tr>
+        <tr>
+          <td>96</td>
+          <td>Cuenta Oleada TV 12 Meses</td>
+          <td>24/7 Instant</td>
+          <td>$500</td>
+        </tr>
+        <tr>
+          <td>97</td>
+          <td>IPTV M327 Cuenta Nueva</td>
+          <td>24/7 Instant</td>
+          <td>$110</td>
+        </tr>
+        <tr>
+          <td>98</td>
+          <td>IPTV M327 Renovación</td>
+          <td>24/7 Instant</td>
+          <td>$55</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cat-section-title">
+    <span class="cat-emoji">🪪</span>
+    Identidad y CURP
+    <span class="cat-label-count">1 servicios</span>
+  </div>
+  <div class="catalog-table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Servicio</th>
+          <th>Tiempo de Entrega</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>99</td>
+          <td>Documento CURP Estado Emergencia</td>
+          <td>10-15 MIN</td>
+          <td>$10</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cat-section-title">
+    <span class="cat-emoji">🎬</span>
+    Plataformas de Streaming
+    <span class="cat-label-count">16 servicios</span>
+  </div>
+  <div class="catalog-table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Servicio</th>
+          <th>Tiempo de Entrega</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>100</td>
+          <td>Netflix Cuenta Individual</td>
+          <td>24/7 Instant</td>
+          <td>$185</td>
+        </tr>
+        <tr>
+          <td>101</td>
+          <td>Netflix Perfil Adicional</td>
+          <td>24/7 Instant</td>
+          <td>$55</td>
+        </tr>
+        <tr>
+          <td>102</td>
+          <td>Disney+ Cuenta Individual</td>
+          <td>24/7 Instant</td>
+          <td>$110</td>
+        </tr>
+        <tr>
+          <td>103</td>
+          <td>Disney+ Perfil Adicional</td>
+          <td>24/7 Instant</td>
+          <td>$50</td>
+        </tr>
+        <tr>
+          <td>104</td>
+          <td>Spotify Cuenta Individual</td>
+          <td>24/7 Instant</td>
+          <td>$40</td>
+        </tr>
+        <tr>
+          <td>105</td>
+          <td>Spotify Cuenta Premium</td>
+          <td>24/7 Instant</td>
+          <td>$110</td>
+        </tr>
+        <tr>
+          <td>106</td>
+          <td>Prime Video Cuenta Individual</td>
+          <td>24/7 Instant</td>
+          <td>$75</td>
+        </tr>
+        <tr>
+          <td>107</td>
+          <td>Prime Video Perfil Adicional</td>
+          <td>24/7 Instant</td>
+          <td>$20</td>
+        </tr>
+        <tr>
+          <td>108</td>
+          <td>ClaroVideo + Fox Premium</td>
+          <td>24/7 Instant</td>
+          <td>$60</td>
+        </tr>
+        <tr>
+          <td>109</td>
+          <td>ClaroVideo + Fox Renovación</td>
+          <td>24/7 Instant</td>
+          <td>$35</td>
+        </tr>
+        <tr>
+          <td>110</td>
+          <td>ClaroVideo + Crunchyroll Premium</td>
+          <td>24/7 Instant</td>
+          <td>$60</td>
+        </tr>
+        <tr>
+          <td>111</td>
+          <td>ClaroVideo + Crunchyroll Renovación</td>
+          <td>24/7 Instant</td>
+          <td>$35</td>
+        </tr>
+        <tr>
+          <td>112</td>
+          <td>HBO Max Cuenta Individual</td>
+          <td>24/7 Instant</td>
+          <td>$80</td>
+        </tr>
+        <tr>
+          <td>113</td>
+          <td>HBO Max Perfil Adicional</td>
+          <td>24/7 Instant</td>
+          <td>$30</td>
+        </tr>
+        <tr>
+          <td>114</td>
+          <td>Amazon Music Individual</td>
+          <td>24/7 Instant</td>
+          <td>$35</td>
+        </tr>
+        <tr>
+          <td>115</td>
+          <td>Amazon Music Anual</td>
+          <td>24/7 Instant</td>
+          <td>$85</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cat-section-title">
+    <span class="cat-emoji">🛠</span>
+    Software y Herramientas
+    <span class="cat-label-count">6 servicios</span>
+  </div>
+  <div class="catalog-table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Servicio</th>
+          <th>Tiempo de Entrega</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>116</td>
+          <td>Canva Pro Mensual</td>
+          <td>24/7 Instant</td>
+          <td>$45</td>
+        </tr>
+        <tr>
+          <td>117</td>
+          <td>Canva Pro Anual</td>
+          <td>24/7 Instant</td>
+          <td>$120</td>
+        </tr>
+        <tr>
+          <td>118</td>
+          <td>Punto de Venta Mensual</td>
+          <td>24/7 Instant</td>
+          <td>$160</td>
+        </tr>
+        <tr>
+          <td>119</td>
+          <td>Punto de Venta Permanente</td>
+          <td>24/7 Instant</td>
+          <td>$200</td>
+        </tr>
+        <tr>
+          <td>120</td>
+          <td>Sistema de Facturación Mensual</td>
+          <td>24/7 Instant</td>
+          <td>$140</td>
+        </tr>
+        <tr>
+          <td>121</td>
+          <td>Sistema de Facturación Renovación</td>
+          <td>24/7 Instant</td>
+          <td>$70</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cat-section-title">
+    <span class="cat-emoji">🔍</span>
+    OSINT e Inteligencia
+    <span class="cat-label-count">6 servicios</span>
+  </div>
+  <div class="catalog-table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Servicio</th>
+          <th>Tiempo de Entrega</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>122</td>
+          <td>Perfilamiento por Nombre Completo</td>
+          <td>15-30 MIN</td>
+          <td>$150</td>
+        </tr>
+        <tr>
+          <td>123</td>
+          <td>Perfilamiento por Número de Teléfono</td>
+          <td>15-30 MIN</td>
+          <td>$120</td>
+        </tr>
+        <tr>
+          <td>124</td>
+          <td>Perfilamiento por Correo Electrónico</td>
+          <td>15-30 MIN</td>
+          <td>$100</td>
+        </tr>
+        <tr>
+          <td>125</td>
+          <td>Enriquecimiento y Búsqueda de Redes Sociales</td>
+          <td>10-20 MIN</td>
+          <td>$80</td>
+        </tr>
+        <tr>
+          <td>126</td>
+          <td>Análisis de Riesgo y Búsqueda en Listas Negras</td>
+          <td>20-45 MIN</td>
+          <td>$200</td>
+        </tr>
+        <tr>
+          <td>127</td>
+          <td>Antecedentes Penales Estatales en Tiempo Real</td>
+          <td>30-60 MIN</td>
+          <td>$250</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="catalog-summary">
+    Total: <strong>127 servicios</strong> disponibles en 11 categorías
   </div>
 </section>
 
@@ -906,7 +1915,7 @@
 <section class="cta-section">
   <div class="cta-box">
     <h2>Comienza a gestionar tus tramites hoy</h2>
-    <p>Crea tu cuenta gratis y accede a mas de 97 servicios digitales disponibles las 24 horas.</p>
+    <p>Crea tu cuenta gratis y accede a mas de 127 servicios digitales disponibles las 24 horas.</p>
     <a href="#" class="btn-white">
       Crear Cuenta Gratis
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
