@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexum - Plataforma de Tramites Digitales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #7c3aed;
+    --primary-light: #a78bfa;
+    --primary-dark: #5b21b6;
+    --accent: #c026d3;
+    --bg: #ffffff;
+    --bg-soft: #f8f7ff;
+    --bg-card: #ffffff;
+    --text: #1e1b4b;
+    --text-secondary: #4b5563;
+    --text-muted: #9ca3af;
+    --border: #e5e7eb;
+    --border-light: #f3f4f6;
+    --shadow-sm: 0 1px 2px rgba(124,58,237,0.04);
+    --shadow-md: 0 4px 16px rgba(124,58,237,0.06);
+    --shadow-lg: 0 8px 32px rgba(124,58,237,0.08);
+    --shadow-xl: 0 16px 48px rgba(124,58,237,0.10);
+    --radius: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ────────────────────────────────────────────── */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-light);
+    padding: 0 24px;
+  }
+  .navbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(124,58,237,0.3);
+  }
+  .logo-icon svg { width: 20px; height: 20px; }
+  .logo-text {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .nav-link:hover {
+    color: var(--primary);
+    background: rgba(124,58,237,0.06);
+  }
+  .nav-link svg { width: 16px; height: 16px; }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-outline {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover {
+    border-color: var(--primary-light);
+    color: var(--primary);
+    background: rgba(124,58,237,0.04);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(124,58,237,0.3);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+    transform: translateY(-1px);
+  }
+
+  /* ── HERO ──────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    padding: 80px 24px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, rgba(192,38,211,0.04) 40%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 100px;
+    background: rgba(124,58,237,0.08);
+    border: 1px solid rgba(124,58,237,0.15);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .hero-badge svg { width: 16px; height: 16px; }
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    color: var(--text);
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+    position: relative;
+  }
+  .hero-search {
+    max-width: 560px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .hero-search input {
+    width: 100%;
+    padding: 18px 20px 18px 52px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 16px;
+    color: var(--text);
+    font-family: inherit;
+    box-shadow: var(--shadow-md);
+    outline: none;
+    transition: all 0.2s;
+  }
+  .hero-search input::placeholder { color: var(--text-muted); }
+  .hero-search input:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.1), var(--shadow-md);
+  }
+  .hero-search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+  }
+  .hero-search-icon svg { width: 20px; height: 20px; }
+  .hero-cta {
+    position: relative;
+  }
+
+  /* ── STATS ─────────────────────────────────────────────── */
+  .stats {
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background: var(--bg-soft);
+    padding: 32px 24px;
+  }
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .stat-item {
+    text-align: center;
+  }
+  .stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* ── CATEGORIES ────────────────────────────────────────── */
+  .categories {
+    padding: 64px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .section-header h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  .section-header p {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .cat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .cat-card:hover {
+    border-color: var(--primary-light);
+    background: rgba(124,58,237,0.03);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+  }
+  .cat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(124,58,237,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .cat-info { min-width: 0; }
+  .cat-name {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cat-count {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ── SERVICES ──────────────────────────────────────────── */
+  .services {
+    padding: 0 24px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .svc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .svc-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .svc-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .svc-filter {
+    padding: 7px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .svc-filter:hover, .svc-filter.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .svc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .svc-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    padding: 22px;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .svc-card:hover {
+    border-color: var(--primary-light);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+  }
+  .svc-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .svc-cat {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    background: rgba(124,58,237,0.08);
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+  .svc-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg-soft);
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--border-light);
+    white-space: nowrap;
+  }
+  .svc-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  .svc-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .svc-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .svc-price span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .svc-btn {
+    padding: 8px 18px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .svc-btn:hover {
+    box-shadow: 0 4px 14px rgba(124,58,237,0.35);
+    transform: translateY(-1px);
+  }
+  .svc-btn svg { width: 14px; height: 14px; }
+
+  /* ── WHY SECTION ───────────────────────────────────────── */
+  .why {
+    padding: 80px 24px;
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border-light);
+  }
+  .why-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 44px;
+  }
+  .why-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .why-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+  .why-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: rgba(124,58,237,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    color: var(--primary);
+  }
+  .why-icon svg { width: 26px; height: 26px; }
+  .why-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .why-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ── CTA SECTION ───────────────────────────────────────── */
+  .cta-section {
+    padding: 80px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-box {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 40px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 24px;
+    position: relative;
+    color: #fff;
+  }
+  .cta-box h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .cta-box p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .btn-white svg { width: 18px; height: 18px; }
+
+  /* ── FOOTER ────────────────────────────────────────────── */
+  .footer {
+    border-top: 1px solid var(--border-light);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-text {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .footer-text a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .footer-brand {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .footer-brand strong {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+
+  /* ── RESPONSIVE ────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .svc-grid { grid-template-columns: 1fr; }
+    .hero { padding: 56px 20px 44px; }
+    .hero h1 { font-size: 32px; letter-spacing: -0.5px; }
+    .hero p { font-size: 15px; }
+    .cta-box { padding: 36px 24px; }
+    .cta-box h2 { font-size: 22px; }
+    .footer-inner { justify-content: center; text-align: center; }
+  }
+
+  /* ── ANIMATIONS ────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate { animation: fadeUp 0.6s ease-out both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ──────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <span class="logo-text">NEXUM</span>
+    </a>
+    <div class="nav-links">
+      <a href="#" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Inicio
+      </a>
+      <a href="#services" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Servicios
+      </a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Iniciar Sesion
+      </a>
+      <a href="#" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Registrarse
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="animate delay-1">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Plataforma #1 de Tramites Digitales
+    </div>
+  </div>
+  <h1 class="animate delay-2">
+    Tu Plataforma de<br><span>Tramites Digitales</span>
+  </h1>
+  <p class="animate delay-3">
+    Gestiona todos tus tramites y servicios en un solo lugar.<br>Rapido, seguro y sin complicaciones.
+  </p>
+  <div class="hero-search animate delay-3">
+    <div class="hero-search-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+    <input type="text" placeholder="Buscar tramites, documentos, certificados...">
+  </div>
+  <div class="hero-cta animate delay-3">
+    <a href="#services" class="btn btn-primary" style="padding: 14px 36px; font-size: 16px;">
+      Ver Servicios
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ── STATS ───────────────────────────────────────────── -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-value">97+</div>
+      <div class="stat-label">Servicios</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">11</div>
+      <div class="stat-label">Categorias</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">24/7</div>
+      <div class="stat-label">Disponibilidad</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">10-45</div>
+      <div class="stat-label">Min. Entrega</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CATEGORIES ──────────────────────────────────────── -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <h2>Categorias</h2>
+    <p>Encuentra el servicio que necesitas por categoria</p>
+  </div>
+  <div class="cat-grid">
+    <a href="#services" class="cat-card">
+      <div class="cat-icon">&#x1F4C4;</div>
+      <div class="cat-info"><div class="cat-name">Actas y Certificados</div><div class="cat-count">18 servicios</div></div>
+    </a>
+    <a href="#services" class="cat-card">
+      <div class="cat-icon">&#x1F4B0;</div>
+      <div class="cat-info"><div class="cat-name">Tramites Fiscales</div><div class="cat-count">10 servicios</div></div>
+    </a>
+    <a href="#services" class="cat-card">
+      <div class="cat-icon">&#x1F3E5;</div>
+      <div class="cat-info"><div class="cat-name">IMSS e Infonavit</div><div class="cat-count">28 servicios</div></div>
+    </a>
+    <a href="#services" class="cat-card">
+      <div class="cat-icon">&#x1F3E6;</div>
+      <div class="cat-info"><div class="cat-name">Buro y Credito</div><div class="cat-count">9 servicios</div></div>
+    </a>
+    <a href="#services" class="cat-card">
+      <div class="cat-icon">&#x1F697;</div>
+      <div class="cat-info"><div class="cat-name">Permisos de Conducir</div><div class="cat-count">9 servicios</div></div>
+    </a>
+    <a href="#services" class="cat-card">
+      <div class="cat-icon">&#x1F4BF;</div>
+      <div class="cat-info"><div class="cat-name">Licencias y Software</div><div class="cat-count">7 servicios</div></div>
+    </a>
+    <a href="#services" class="cat-card">
+      <div class="cat-icon">&#x1F4FA;</div>
+      <div class="cat-info"><div class="cat-name">Streaming e IPTV</div><div class="cat-count">17 servicios</div></div>
+    </a>
+    <a href="#services" class="cat-card">
+      <div class="cat-icon">&#x1FAAA;</div>
+      <div class="cat-info"><div class="cat-name">Identidad y CURP</div><div class="cat-count">1 servicio</div></div>
+    </a>
+    <a href="#services" class="cat-card">
+      <div class="cat-icon">&#x1F3AC;</div>
+      <div class="cat-info"><div class="cat-name">Plataformas</div><div class="cat-count">13 servicios</div></div>
+    </a>
+    <a href="#services" class="cat-card">
+      <div class="cat-icon">&#x1F6E0;</div>
+      <div class="cat-info"><div class="cat-name">Software y Herramientas</div><div class="cat-count">6 servicios</div></div>
+    </a>
+    <a href="#services" class="cat-card">
+      <div class="cat-icon">&#x1F50D;</div>
+      <div class="cat-info"><div class="cat-name">OSINT e Inteligencia</div><div class="cat-count">6 servicios</div></div>
+    </a>
+  </div>
+</section>
+
+<!-- ── SERVICES ────────────────────────────────────────── -->
+<section class="services" id="services">
+  <div class="svc-header">
+    <h2>Servicios Populares</h2>
+    <div class="svc-filters">
+      <button class="svc-filter active">Todos</button>
+      <button class="svc-filter">Actas</button>
+      <button class="svc-filter">Fiscales</button>
+      <button class="svc-filter">IMSS</button>
+      <button class="svc-filter">Streaming</button>
+      <button class="svc-filter">Plataformas</button>
+    </div>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-cat">Actas</span>
+        <span class="svc-time">10-45 MIN</span>
+      </div>
+      <div class="svc-name">Certificado De No Deudor Alimentario</div>
+      <div class="svc-bottom">
+        <div class="svc-price">$80.00 <span>MXN</span></div>
+        <button class="svc-btn">
+          Solicitar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-cat">Fiscales</span>
+        <span class="svc-time">2-3 Hrs</span>
+      </div>
+      <div class="svc-name">Antecedentes No Penales Federal Original</div>
+      <div class="svc-bottom">
+        <div class="svc-price">$280.00 <span>MXN</span></div>
+        <button class="svc-btn">
+          Solicitar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-cat">IMSS</span>
+        <span class="svc-time">10-15 MIN</span>
+      </div>
+      <div class="svc-name">Numero Seguro Social IMSS</div>
+      <div class="svc-bottom">
+        <div class="svc-price">$100.00 <span>MXN</span></div>
+        <button class="svc-btn">
+          Solicitar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-cat">Streaming</span>
+        <span class="svc-time">24/7 Instant</span>
+      </div>
+      <div class="svc-name">Netflix Cuenta Individual</div>
+      <div class="svc-bottom">
+        <div class="svc-price">$185.00 <span>MXN</span></div>
+        <button class="svc-btn">
+          Solicitar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-cat">Plataformas</span>
+        <span class="svc-time">24/7 Instant</span>
+      </div>
+      <div class="svc-name">Disney+ Cuenta Individual</div>
+      <div class="svc-bottom">
+        <div class="svc-price">$110.00 <span>MXN</span></div>
+        <button class="svc-btn">
+          Solicitar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-card-top">
+        <span class="svc-cat">OSINT</span>
+        <span class="svc-time">15-30 MIN</span>
+      </div>
+      <div class="svc-name">Perfilamiento por Numero de Telefono</div>
+      <div class="svc-bottom">
+        <div class="svc-price">$120.00 <span>MXN</span></div>
+        <button class="svc-btn">
+          Solicitar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US ──────────────────────────────────────────── -->
+<section class="why">
+  <div class="why-inner">
+    <div class="section-header">
+      <h2>Por que elegirnos</h2>
+      <p>La forma mas rapida y segura de gestionar tus tramites</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Entrega Rapida</h3>
+        <p>Resultados en minutos, no en dias. La mayoria de nuestros servicios se entregan entre 10 y 45 minutos.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>100% Seguro</h3>
+        <p>Tus datos estan protegidos con encriptacion de punta. Privacidad y seguridad garantizadas.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Soporte 24/7</h3>
+        <p>Atencion personalizada las 24 horas, los 7 dias de la semana. Siempre disponibles para ti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ─────────────────────────────────────────────── -->
+<section class="cta-section">
+  <div class="cta-box">
+    <h2>Comienza a gestionar tus tramites hoy</h2>
+    <p>Crea tu cuenta gratis y accede a mas de 97 servicios digitales disponibles las 24 horas.</p>
+    <a href="#" class="btn-white">
+      Crear Cuenta Gratis
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-text">&copy; 2026 Nexum. Todos los derechos reservados. <a href="#">Aviso de Privacidad</a></div>
+    <div class="footer-brand">Powered by <strong>Synkdata</strong></div>
+  </div>
+</footer>
+
+</body>
+</html>
