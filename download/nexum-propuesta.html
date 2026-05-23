@@ -3,1933 +3,1409 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexum - Plataforma de Tramites Digitales</title>
+<title>Nexum - Plataforma de Trámites Digitales</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--primary:#7c3aed;--primary-light:#a78bfa;--primary-dark:#5b21b6;--primary-rgb:124,58,237;
+--accent:#c026d3;--accent-light:#e879f9;--accent-rgb:192,38,211;
+--bg:#ffffff;--bg-soft:#f8f7ff;--bg-card:#ffffff;
+--text:#1e1b4b;--text-secondary:#4b5563;--text-muted:#9ca3af;
+--border:#e5e7eb;--border-light:#f3f4f6;
+--shadow-sm:0 1px 2px rgba(var(--primary-rgb),0.04);
+--shadow-md:0 4px 16px rgba(var(--primary-rgb),0.06);
+--shadow-lg:0 8px 32px rgba(var(--primary-rgb),0.08);
+--shadow-xl:0 16px 48px rgba(var(--primary-rgb),0.10);
+--radius:12px;--radius-lg:16px;--radius-xl:20px;
+--green:#10b981;--green-bg:#ecfdf5;--green-border:#a7f3d0;
+--red:#ef4444;--red-bg:#fef2f2;--red-border:#fecaca;
+--blue:#3b82f6;--blue-bg:#eff6ff;--blue-border:#bfdbfe;
+--yellow:#f59e0b;--yellow-bg:#fffbeb;--yellow-border:#fde68a;
+--transition:0.2s ease;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+input{font-family:inherit}
 
-  :root {
-    --primary: #7c3aed;
-    --primary-light: #a78bfa;
-    --primary-dark: #5b21b6;
-    --accent: #c026d3;
-    --bg: #ffffff;
-    --bg-soft: #f8f7ff;
-    --bg-card: #ffffff;
-    --text: #1e1b4b;
-    --text-secondary: #4b5563;
-    --text-muted: #9ca3af;
-    --border: #e5e7eb;
-    --border-light: #f3f4f6;
-    --shadow-sm: 0 1px 2px rgba(124,58,237,0.04);
-    --shadow-md: 0 4px 16px rgba(124,58,237,0.06);
-    --shadow-lg: 0 8px 32px rgba(124,58,237,0.08);
-    --shadow-xl: 0 16px 48px rgba(124,58,237,0.10);
-    --radius: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 20px;
-  }
+/* ── PAGE SYSTEM ── */
+.page{display:none;opacity:0;transition:opacity 0.3s ease}
+.page.active{display:block;opacity:1}
 
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
+/* ── NAVBAR ── */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-light);padding:0 24px}
+.navbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(var(--primary-rgb),0.3)}
+.logo-icon svg{width:20px;height:20px}
+.logo-text{font-size:20px;font-weight:800;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;color:var(--text-secondary);font-size:14px;font-weight:500;transition:all var(--transition);cursor:pointer}
+.nav-link:hover{color:var(--primary);background:rgba(var(--primary-rgb),0.06)}
+.nav-link svg{width:16px;height:16px}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.wallet-pill{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;background:var(--green-bg);border:1px solid var(--green-border);font-size:13px;font-weight:700;color:#065f46;cursor:pointer;transition:all var(--transition)}
+.wallet-pill:hover{background:#d1fae5}
+.wallet-pill svg{width:14px;height:14px}
+.user-menu{position:relative}
+.user-btn{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:transparent;border:1px solid var(--border);font-size:14px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:all var(--transition)}
+.user-btn:hover{border-color:var(--primary-light);color:var(--primary)}
+.user-btn svg{width:16px;height:16px}
+.user-dropdown{position:absolute;top:calc(100% + 8px);right:0;width:220px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);padding:8px;display:none;z-index:110}
+.user-dropdown.open{display:block}
+.user-dropdown-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:all var(--transition)}
+.user-dropdown-item:hover{background:rgba(var(--primary-rgb),0.06);color:var(--primary)}
+.user-dropdown-item svg{width:16px;height:16px}
+.user-dropdown-divider{height:1px;background:var(--border-light);margin:6px 8px}
+.user-dropdown-item.danger{color:var(--red)}
+.user-dropdown-item.danger:hover{background:var(--red-bg);color:var(--red)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all var(--transition)}
 
-  /* ── NAVBAR ────────────────────────────────────────────── */
-  .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255,255,255,0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border-light);
-    padding: 0 24px;
-  }
-  .navbar-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
-  }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-  }
-  .logo-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 8px rgba(124,58,237,0.3);
-  }
-  .logo-icon svg { width: 20px; height: 20px; }
-  .logo-text {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .nav-link {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    border-radius: 10px;
-    text-decoration: none;
-    color: var(--text-secondary);
-    font-size: 14px;
-    font-weight: 500;
-    transition: all 0.2s;
-  }
-  .nav-link:hover {
-    color: var(--primary);
-    background: rgba(124,58,237,0.06);
-  }
-  .nav-link svg { width: 16px; height: 16px; }
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-family: inherit;
-  }
-  .btn svg { width: 16px; height: 16px; }
-  .btn-outline {
-    background: transparent;
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
-  }
-  .btn-outline:hover {
-    border-color: var(--primary-light);
-    color: var(--primary);
-    background: rgba(124,58,237,0.04);
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: #fff;
-    box-shadow: 0 2px 12px rgba(124,58,237,0.3);
-  }
-  .btn-primary:hover {
-    box-shadow: 0 4px 20px rgba(124,58,237,0.4);
-    transform: translateY(-1px);
-  }
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:var(--radius);font-size:14px;font-weight:600;border:none;cursor:pointer;transition:all var(--transition)}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;box-shadow:0 2px 12px rgba(var(--primary-rgb),0.3)}
+.btn-primary:hover{box-shadow:0 4px 20px rgba(var(--primary-rgb),0.4);transform:translateY(-1px)}
+.btn-secondary{background:var(--bg);color:var(--text-secondary);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--primary-light);color:var(--primary);background:rgba(var(--primary-rgb),0.04)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 2px 12px rgba(16,185,129,0.3)}
+.btn-green:hover{box-shadow:0 4px 20px rgba(16,185,129,0.4);transform:translateY(-1px)}
+.btn-white{background:#fff;color:var(--primary);font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,0.1)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15)}
+.btn-sm{padding:7px 14px;font-size:13px;border-radius:10px}
+.btn-lg{padding:14px 36px;font-size:16px;border-radius:14px}
+.btn-block{width:100%}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}
 
-  /* ── HERO ──────────────────────────────────────────────── */
-  .hero {
-    position: relative;
-    padding: 80px 24px 60px;
-    text-align: center;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -200px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 800px;
-    height: 800px;
-    background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, rgba(192,38,211,0.04) 40%, transparent 70%);
-    pointer-events: none;
-  }
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 20px;
-    border-radius: 100px;
-    background: rgba(124,58,237,0.08);
-    border: 1px solid rgba(124,58,237,0.15);
-    color: var(--primary);
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 28px;
-    position: relative;
-  }
-  .hero-badge svg { width: 16px; height: 16px; }
-  .hero h1 {
-    font-size: clamp(36px, 5vw, 56px);
-    font-weight: 900;
-    line-height: 1.15;
-    letter-spacing: -1.5px;
-    color: var(--text);
-    margin-bottom: 20px;
-    position: relative;
-  }
-  .hero h1 span {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .hero p {
-    font-size: 18px;
-    color: var(--text-secondary);
-    max-width: 560px;
-    margin: 0 auto 36px;
-    line-height: 1.7;
-    position: relative;
-  }
-  .hero-search {
-    max-width: 560px;
-    margin: 0 auto 20px;
-    position: relative;
-  }
-  .hero-search input {
-    width: 100%;
-    padding: 18px 20px 18px 52px;
-    border-radius: var(--radius-xl);
-    border: 1px solid var(--border);
-    background: var(--bg);
-    font-size: 16px;
-    color: var(--text);
-    font-family: inherit;
-    box-shadow: var(--shadow-md);
-    outline: none;
-    transition: all 0.2s;
-  }
-  .hero-search input::placeholder { color: var(--text-muted); }
-  .hero-search input:focus {
-    border-color: var(--primary-light);
-    box-shadow: 0 0 0 3px rgba(124,58,237,0.1), var(--shadow-md);
-  }
-  .hero-search-icon {
-    position: absolute;
-    left: 18px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-muted);
-  }
-  .hero-search-icon svg { width: 20px; height: 20px; }
-  .hero-cta {
-    position: relative;
-  }
+/* ── HERO ── */
+.hero{position:relative;padding:80px 24px 60px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(var(--primary-rgb),0.08) 0%,rgba(var(--accent-rgb),0.04) 40%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:100px;background:rgba(var(--primary-rgb),0.08);border:1px solid rgba(var(--primary-rgb),0.15);color:var(--primary);font-size:13px;font-weight:600;margin-bottom:28px;position:relative}
+.hero-badge svg{width:16px;height:16px}
+.hero h1{font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.15;letter-spacing:-1.5px;color:var(--text);margin-bottom:20px;position:relative}
+.hero h1 span{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:18px;color:var(--text-secondary);max-width:560px;margin:0 auto 36px;line-height:1.7;position:relative}
+.hero-search{max-width:560px;margin:0 auto 24px;position:relative}
+.hero-search input{width:100%;padding:18px 20px 18px 52px;border-radius:var(--radius-xl);border:1px solid var(--border);background:var(--bg);font-size:16px;color:var(--text);box-shadow:var(--shadow-md);outline:none;transition:all var(--transition)}
+.hero-search input::placeholder{color:var(--text-muted)}
+.hero-search input:focus{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(var(--primary-rgb),0.1),var(--shadow-md)}
+.hero-search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.hero-search-icon svg{width:20px;height:20px}
 
-  /* ── STATS ─────────────────────────────────────────────── */
-  .stats {
-    border-top: 1px solid var(--border-light);
-    border-bottom: 1px solid var(--border-light);
-    background: var(--bg-soft);
-    padding: 32px 24px;
-  }
-  .stats-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-  }
-  .stat-item {
-    text-align: center;
-  }
-  .stat-value {
-    font-size: 28px;
-    font-weight: 800;
-    color: var(--primary);
-    letter-spacing: -0.5px;
-  }
-  .stat-label {
-    font-size: 13px;
-    color: var(--text-muted);
-    font-weight: 500;
-    margin-top: 4px;
-  }
+/* ── STATS ── */
+.stats{border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);background:var(--bg-soft);padding:32px 24px}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat-item{text-align:center}
+.stat-value{font-size:28px;font-weight:800;color:var(--primary);letter-spacing:-0.5px}
+.stat-label{font-size:13px;color:var(--text-muted);font-weight:500;margin-top:4px}
 
-  /* ── CATEGORIES ────────────────────────────────────────── */
-  .categories {
-    padding: 64px 24px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .section-header {
-    text-align: center;
-    margin-bottom: 44px;
-  }
-  .section-header h2 {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    margin-bottom: 10px;
-  }
-  .section-header p {
-    color: var(--text-secondary);
-    font-size: 15px;
-  }
-  .cat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 14px;
-  }
-  .cat-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--bg);
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    color: var(--text);
-  }
-  .cat-card:hover {
-    border-color: var(--primary-light);
-    background: rgba(124,58,237,0.03);
-    box-shadow: var(--shadow-sm);
-    transform: translateY(-2px);
-  }
-  .cat-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: rgba(124,58,237,0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
-  }
-  .cat-info { min-width: 0; }
-  .cat-name {
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .cat-count {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
+/* ── CATEGORIES ── */
+.categories-section{padding:64px 24px;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:44px}
+.section-header h2{font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:10px}
+.section-header p{color:var(--text-secondary);font-size:15px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.cat-card{display:flex;align-items:center;gap:12px;padding:16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);cursor:pointer;transition:all var(--transition)}
+.cat-card:hover{border-color:var(--primary-light);background:rgba(var(--primary-rgb),0.03);box-shadow:var(--shadow-sm);transform:translateY(-2px)}
+.cat-icon{width:44px;height:44px;border-radius:12px;background:rgba(var(--primary-rgb),0.08);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.cat-info{min-width:0}
+.cat-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-count{font-size:11px;color:var(--text-muted)}
 
-  /* ── SERVICES ──────────────────────────────────────────── */
-  .services {
-    padding: 0 24px 80px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .svc-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 28px;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .svc-header h2 {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-  }
-  .svc-filters {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .svc-filter {
-    padding: 7px 16px;
-    border-radius: 100px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text-secondary);
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-family: inherit;
-  }
-  .svc-filter:hover, .svc-filter.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .svc-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
-  }
-  .svc-card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background: var(--bg);
-    padding: 22px;
-    transition: all 0.25s;
-    cursor: pointer;
-  }
-  .svc-card:hover {
-    border-color: var(--primary-light);
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-3px);
-  }
-  .svc-card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    margin-bottom: 14px;
-  }
-  .svc-cat {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--primary);
-    background: rgba(124,58,237,0.08);
-    padding: 4px 10px;
-    border-radius: 100px;
-  }
-  .svc-time {
-    font-size: 11px;
-    color: var(--text-muted);
-    background: var(--bg-soft);
-    padding: 4px 10px;
-    border-radius: 100px;
-    border: 1px solid var(--border-light);
-    white-space: nowrap;
-  }
-  .svc-name {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 16px;
-    line-height: 1.4;
-  }
-  .svc-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .svc-price {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--text);
-  }
-  .svc-price span {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-  }
-  .svc-btn {
-    padding: 8px 18px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: #fff;
-    font-size: 13px;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.2s;
-    font-family: inherit;
-  }
-  .svc-btn:hover {
-    box-shadow: 0 4px 14px rgba(124,58,237,0.35);
-    transform: translateY(-1px);
-  }
-  .svc-btn svg { width: 14px; height: 14px; }
+/* ── FEATURED ── */
+.featured-section{padding:0 24px 80px;max-width:1200px;margin:0 auto}
+.featured-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.svc-card{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg);padding:22px;transition:all 0.25s;cursor:pointer}
+.svc-card:hover{border-color:var(--primary-light);box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+.svc-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:8px}
+.svc-cat-badge{font-size:11px;font-weight:600;color:var(--primary);background:rgba(var(--primary-rgb),0.08);padding:4px 10px;border-radius:100px;white-space:nowrap}
+.svc-time{font-size:11px;color:var(--text-muted);background:var(--bg-soft);padding:4px 10px;border-radius:100px;border:1px solid var(--border-light);white-space:nowrap}
+.svc-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:16px;line-height:1.4}
+.svc-bottom{display:flex;align-items:center;justify-content:space-between}
+.svc-price{font-size:20px;font-weight:800;color:var(--text)}
+.svc-price small{font-size:12px;font-weight:500;color:var(--text-muted)}
 
-  /* ── WHY SECTION ───────────────────────────────────────── */
-  .why {
-    padding: 80px 24px;
-    background: var(--bg-soft);
-    border-top: 1px solid var(--border-light);
-  }
-  .why-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 44px;
-  }
-  .why-card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 32px 28px;
-    text-align: center;
-    transition: all 0.25s;
-  }
-  .why-card:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-4px);
-  }
-  .why-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    background: rgba(124,58,237,0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 18px;
-    color: var(--primary);
-  }
-  .why-icon svg { width: 26px; height: 26px; }
-  .why-card h3 {
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-  .why-card p {
-    font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
+/* ── SERVICES PAGE ── */
+.services-page-content{padding:32px 24px 80px;max-width:1200px;margin:0 auto}
+.svc-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.svc-search{position:relative;flex:1;max-width:400px;min-width:200px}
+.svc-search input{width:100%;padding:12px 16px 12px 44px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);font-size:14px;color:var(--text);outline:none;transition:all var(--transition)}
+.svc-search input:focus{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(var(--primary-rgb),0.1)}
+.svc-search input::placeholder{color:var(--text-muted)}
+.svc-search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.svc-search-icon svg{width:16px;height:16px}
+.filter-pills{display:flex;gap:8px;flex-wrap:wrap}
+.filter-pill{padding:7px 16px;border-radius:100px;border:1px solid var(--border);background:var(--bg);color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer;transition:all var(--transition);font-family:inherit;white-space:nowrap}
+.filter-pill:hover,.filter-pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.svc-results-info{margin-bottom:20px;font-size:14px;color:var(--text-muted);font-weight:500}
+.svc-results-info strong{color:var(--primary)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.no-results{text-align:center;padding:60px 20px;color:var(--text-muted)}
+.no-results svg{width:48px;height:48px;margin-bottom:16px;opacity:0.4}
+.no-results p{font-size:16px;font-weight:500}
 
-  /* ── CTA SECTION ───────────────────────────────────────── */
-  .cta-section {
-    padding: 80px 24px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .cta-section::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .cta-box {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 48px 40px;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    border-radius: 24px;
-    position: relative;
-    color: #fff;
-  }
-  .cta-box h2 {
-    font-size: 28px;
-    font-weight: 800;
-    margin-bottom: 12px;
-  }
-  .cta-box p {
-    font-size: 16px;
-    opacity: 0.9;
-    margin-bottom: 28px;
-    line-height: 1.6;
-  }
-  .btn-white {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 32px;
-    border-radius: 14px;
-    background: #fff;
-    color: var(--primary);
-    font-size: 16px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.2s;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-  }
-  .btn-white:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-  }
-  .btn-white svg { width: 18px; height: 18px; }
+/* ── SERVICE DETAIL ── */
+.detail-page-content{padding:32px 24px 80px;max-width:720px;margin:0 auto}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--text-secondary);font-size:14px;font-weight:500;margin-bottom:28px;cursor:pointer;transition:color var(--transition)}
+.back-link:hover{color:var(--primary)}
+.back-link svg{width:16px;height:16px}
+.detail-card{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--bg);overflow:hidden;box-shadow:var(--shadow-md)}
+.detail-header{padding:32px;border-bottom:1px solid var(--border-light);background:linear-gradient(135deg,rgba(var(--primary-rgb),0.04),rgba(var(--accent-rgb),0.02))}
+.detail-meta{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.detail-category{font-size:12px;font-weight:600;color:var(--primary);background:rgba(var(--primary-rgb),0.08);padding:5px 14px;border-radius:100px}
+.detail-delivery{font-size:12px;color:var(--text-secondary);background:var(--bg-soft);padding:5px 14px;border-radius:100px;border:1px solid var(--border-light);display:flex;align-items:center;gap:5px}
+.detail-delivery svg{width:13px;height:13px}
+.detail-name{font-size:24px;font-weight:800;letter-spacing:-0.5px;margin-bottom:12px;line-height:1.3}
+.detail-price{font-size:32px;font-weight:900;color:var(--primary)}
+.detail-price small{font-size:14px;font-weight:500;color:var(--text-muted)}
+.detail-body{padding:32px}
+.detail-section-title{font-size:16px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.detail-section-title svg{width:18px;height:18px;color:var(--primary)}
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.form-label .required{color:var(--red);margin-left:2px}
+.form-input{width:100%;padding:12px 16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);font-size:14px;color:var(--text);outline:none;transition:all var(--transition)}
+.form-input:focus{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(var(--primary-rgb),0.1)}
+.form-input::placeholder{color:var(--text-muted)}
+.form-input.error{border-color:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,0.1)}
+.info-banner{display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:var(--radius);margin-bottom:24px;font-size:14px;font-weight:500}
+.info-banner.blue{background:var(--blue-bg);border:1px solid var(--blue-border);color:#1e40af}
+.info-banner.blue a{color:var(--primary);font-weight:700;text-decoration:underline;cursor:pointer}
+.info-banner.green{background:var(--green-bg);border:1px solid var(--green-border);color:#065f46}
+.info-banner svg{width:18px;height:18px;flex-shrink:0}
+.order-section{margin-top:28px;padding-top:28px;border-top:1px solid var(--border-light)}
+.order-btn{width:100%;padding:16px;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:all var(--transition);box-shadow:0 4px 16px rgba(var(--primary-rgb),0.3)}
+.order-btn:hover{box-shadow:0 6px 24px rgba(var(--primary-rgb),0.4);transform:translateY(-1px)}
+.order-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}
 
-  /* ── FOOTER ────────────────────────────────────────────── */
-  .footer {
-    border-top: 1px solid var(--border-light);
-    padding: 32px 24px;
-    text-align: center;
-  }
-  .footer-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .footer-text {
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-  .footer-text a {
-    color: var(--primary);
-    text-decoration: none;
-  }
-  .footer-brand {
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .footer-brand strong {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-weight: 700;
-  }
+/* ── AUTH PAGES ── */
+.auth-page-content{min-height:calc(100vh - 64px - 80px);display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.auth-card{width:100%;max-width:440px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--bg);box-shadow:var(--shadow-lg);overflow:hidden}
+.auth-header{padding:36px 36px 0;text-align:center}
+.auth-header .logo-icon{margin:0 auto 16px}
+.auth-header h2{font-size:24px;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px}
+.auth-header p{color:var(--text-secondary);font-size:14px}
+.auth-body{padding:28px 36px 36px}
+.auth-form .form-group{margin-bottom:16px}
+.auth-submit{width:100%;padding:14px;margin-top:8px}
+.auth-footer{text-align:center;margin-top:20px;font-size:14px;color:var(--text-secondary)}
+.auth-footer a{color:var(--primary);font-weight:600;cursor:pointer}
+.auth-footer a:hover{text-decoration:underline}
 
-  /* ── FULL CATALOG ──────────────────────────────────────── */
-  .catalog-section {
-    padding: 0 24px 80px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .catalog-section .section-header {
-    margin-bottom: 48px;
-  }
-  .cat-section-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 40px 0 16px;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--text);
-    letter-spacing: -0.3px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--border-light);
-  }
-  .cat-section-title:first-of-type {
-    margin-top: 0;
-  }
-  .cat-section-title .cat-emoji {
-    font-size: 24px;
-    line-height: 1;
-  }
-  .cat-section-title .cat-label-count {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--primary);
-    background: rgba(124,58,237,0.08);
-    padding: 3px 10px;
-    border-radius: 100px;
-    margin-left: 4px;
-  }
-  .catalog-table-wrap {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    margin-bottom: 8px;
-    box-shadow: var(--shadow-sm);
-  }
-  .catalog-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-  }
-  .catalog-table thead th {
-    background: var(--bg-soft);
-    padding: 12px 16px;
-    text-align: left;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border-bottom: 1px solid var(--border);
-  }
-  .catalog-table thead th:nth-child(1) {
-    width: 48px;
-    text-align: center;
-  }
-  .catalog-table thead th:nth-child(3) {
-    width: 150px;
-  }
-  .catalog-table thead th:nth-child(4) {
-    width: 110px;
-    text-align: right;
-  }
-  .catalog-table tbody td {
-    padding: 11px 16px;
-    border-bottom: 1px solid var(--border-light);
-    vertical-align: middle;
-  }
-  .catalog-table tbody tr:nth-child(odd) {
-    background: #ffffff;
-  }
-  .catalog-table tbody tr:nth-child(even) {
-    background: #faf8ff;
-  }
-  .catalog-table tbody tr:hover {
-    background: rgba(124,58,237,0.04);
-  }
-  .catalog-table tbody tr:last-child td {
-    border-bottom: none;
-  }
-  .catalog-table tbody td:nth-child(1) {
-    text-align: center;
-    font-weight: 600;
-    color: var(--text-muted);
-    font-size: 12px;
-  }
-  .catalog-table tbody td:nth-child(3) {
-    color: var(--text-secondary);
-    font-size: 13px;
-    white-space: nowrap;
-  }
-  .catalog-table tbody td:nth-child(4) {
-    text-align: right;
-    font-weight: 800;
-    color: var(--primary);
-    font-size: 15px;
-    white-space: nowrap;
-  }
-  .catalog-summary {
-    margin-top: 40px;
-    text-align: center;
-    padding: 20px;
-    background: var(--bg-soft);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-lg);
-    color: var(--text-secondary);
-    font-size: 15px;
-    font-weight: 500;
-  }
-  .catalog-summary strong {
-    color: var(--primary);
-    font-weight: 800;
-    font-size: 18px;
-  }
+/* ── DASHBOARD ── */
+.dash-content{padding:32px 24px 80px;max-width:1000px;margin:0 auto}
+.dash-welcome{margin-bottom:32px}
+.dash-welcome h1{font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px}
+.dash-welcome p{color:var(--text-secondary);font-size:15px}
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px}
+.dash-stat-card{padding:24px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--bg)}
+.dash-stat-card h3{font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.dash-stat-card h3 svg{width:14px;height:14px}
+.dash-stat-card .value{font-size:28px;font-weight:800;color:var(--text)}
+.dash-stat-card .value.purple{color:var(--primary)}
+.dash-stat-card .value.green{color:var(--green)}
+.dash-section{margin-bottom:32px}
+.dash-section-title{font-size:18px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.dash-section-title svg{width:18px;height:18px;color:var(--primary)}
 
-  /* ── RESPONSIVE ────────────────────────────────────────── */
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .stats-inner { grid-template-columns: repeat(2, 1fr); }
-    .why-grid { grid-template-columns: 1fr; }
-    .cat-grid { grid-template-columns: repeat(2, 1fr); }
-    .svc-grid { grid-template-columns: 1fr; }
-    .hero { padding: 56px 20px 44px; }
-    .hero h1 { font-size: 32px; letter-spacing: -0.5px; }
-    .hero p { font-size: 15px; }
-    .cta-box { padding: 36px 24px; }
-    .cta-box h2 { font-size: 22px; }
-    .footer-inner { justify-content: center; text-align: center; }
-    .catalog-section { padding: 0 16px 60px; }
-    .cat-section-title { font-size: 17px; margin: 32px 0 12px; }
-    .catalog-table thead th, .catalog-table tbody td { padding: 8px 10px; font-size: 12px; }
-    .catalog-table thead th:nth-child(3), .catalog-table tbody td:nth-child(3) { width: auto; }
-    .catalog-table thead th:nth-child(4), .catalog-table tbody td:nth-child(4) { width: auto; }
-  }
+/* ── ORDERS ── */
+.orders-content{padding:32px 24px 80px;max-width:900px;margin:0 auto}
+.orders-content h1{font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:28px}
+.order-item{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg);margin-bottom:12px;overflow:hidden;transition:all var(--transition)}
+.order-item:hover{box-shadow:var(--shadow-md)}
+.order-item-header{padding:20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.order-item-left{flex:1;min-width:0}
+.order-item-name{font-size:15px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order-item-meta{font-size:13px;color:var(--text-muted);display:flex;gap:16px;flex-wrap:wrap}
+.order-item-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.order-status{font-size:12px;font-weight:600;padding:4px 12px;border-radius:100px;white-space:nowrap}
+.order-status.pendiente{background:var(--yellow-bg);color:#92400e;border:1px solid var(--yellow-border)}
+.order-status.procesando{background:var(--blue-bg);color:#1e40af;border:1px solid var(--blue-border)}
+.order-status.completado{background:var(--green-bg);color:#065f46;border:1px solid var(--green-border)}
+.order-item-price{font-size:16px;font-weight:800;color:var(--primary);white-space:nowrap}
+.order-chevron svg{width:16px;height:16px;color:var(--text-muted);transition:transform var(--transition)}
+.order-item.expanded .order-chevron svg{transform:rotate(180deg)}
+.order-item-body{padding:0 20px 20px;display:none}
+.order-item.expanded .order-item-body{display:block}
+.order-data-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:16px;background:var(--bg-soft);border-radius:var(--radius)}
+.order-data-item{font-size:13px}
+.order-data-item .label{font-weight:600;color:var(--text-secondary);margin-bottom:2px}
+.order-data-item .val{color:var(--text);word-break:break-all}
+.empty-orders{text-align:center;padding:60px 20px;color:var(--text-muted)}
+.empty-orders svg{width:48px;height:48px;margin-bottom:16px;opacity:0.4}
+.empty-orders p{font-size:15px;margin-bottom:20px}
+.empty-orders a{color:var(--primary);font-weight:600;cursor:pointer}
 
-  /* ── ANIMATIONS ────────────────────────────────────────── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .animate { animation: fadeUp 0.6s ease-out both; }
-  .delay-1 { animation-delay: 0.1s; }
-  .delay-2 { animation-delay: 0.2s; }
-  .delay-3 { animation-delay: 0.3s; }
+/* ── WALLET ── */
+.wallet-content{padding:32px 24px 80px;max-width:800px;margin:0 auto}
+.wallet-content h1{font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:28px}
+.wallet-balance-card{padding:36px;border-radius:var(--radius-xl);background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;margin-bottom:28px;position:relative;overflow:hidden}
+.wallet-balance-card::after{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.1)}
+.wallet-balance-label{font-size:14px;font-weight:500;opacity:0.85;margin-bottom:8px}
+.wallet-balance-amount{font-size:42px;font-weight:900;letter-spacing:-1px}
+.wallet-balance-amount small{font-size:18px;font-weight:600;opacity:0.7;margin-right:4px}
+.wallet-section{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg);padding:28px;margin-bottom:20px}
+.wallet-section h3{font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.wallet-section h3 svg{width:18px;height:18px;color:var(--primary)}
+.bank-info{background:var(--bg-soft);border-radius:var(--radius);padding:20px;border:1px solid var(--border-light)}
+.bank-info p{font-size:14px;color:var(--text-secondary);line-height:1.7}
+.bank-info strong{color:var(--text)}
+.upload-area{border:2px dashed var(--border);border-radius:var(--radius);padding:32px;text-align:center;cursor:pointer;transition:all var(--transition)}
+.upload-area:hover{border-color:var(--primary-light);background:rgba(var(--primary-rgb),0.02)}
+.upload-area svg{width:32px;height:32px;color:var(--text-muted);margin-bottom:8px}
+.upload-area p{font-size:14px;color:var(--text-muted)}
+.upload-area span{color:var(--primary);font-weight:600}
+.tx-list{margin-top:12px}
+.tx-item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border-light)}
+.tx-item:last-child{border-bottom:none}
+.tx-left{display:flex;align-items:center;gap:12px}
+.tx-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tx-icon.credit{background:var(--green-bg);color:var(--green)}
+.tx-icon.debit{background:var(--red-bg);color:var(--red)}
+.tx-icon svg{width:16px;height:16px}
+.tx-info .tx-desc{font-size:14px;font-weight:600}
+.tx-info .tx-date{font-size:12px;color:var(--text-muted)}
+.tx-amount{font-size:14px;font-weight:700}
+.tx-amount.credit{color:var(--green)}
+.tx-amount.debit{color:var(--red)}
+
+/* ── CTA SECTION ── */
+.why-section{padding:80px 24px;background:var(--bg-soft);border-top:1px solid var(--border-light)}
+.why-inner{max-width:1200px;margin:0 auto}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.why-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 28px;text-align:center;transition:all 0.25s}
+.why-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.why-icon{width:56px;height:56px;border-radius:16px;background:rgba(var(--primary-rgb),0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:var(--primary)}
+.why-icon svg{width:26px;height:26px}
+.why-card h3{font-size:17px;font-weight:700;margin-bottom:10px}
+.why-card p{font-size:14px;color:var(--text-secondary);line-height:1.7}
+.cta-section{padding:80px 24px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(var(--primary-rgb),0.06) 0%,transparent 70%);pointer-events:none}
+.cta-box{max-width:640px;margin:0 auto;padding:48px 40px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:24px;position:relative;color:#fff}
+.cta-box h2{font-size:28px;font-weight:800;margin-bottom:12px}
+.cta-box p{font-size:16px;opacity:0.9;margin-bottom:28px;line-height:1.6}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid var(--border-light);padding:32px 24px;text-align:center}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-text{font-size:13px;color:var(--text-muted)}
+.footer-text a{color:var(--primary);text-decoration:none}
+.footer-brand{font-size:12px;color:var(--text-muted)}
+.footer-brand strong{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700}
+
+/* ── TOAST ── */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--border);box-shadow:var(--shadow-xl);font-size:14px;font-weight:500;pointer-events:auto;animation:toastIn 0.3s ease-out;min-width:280px;max-width:400px}
+.toast.success{border-left:4px solid var(--green)}
+.toast.success .toast-icon{color:var(--green)}
+.toast.error{border-left:4px solid var(--red)}
+.toast.error .toast-icon{color:var(--red)}
+.toast.info{border-left:4px solid var(--blue)}
+.toast.info .toast-icon{color:var(--blue)}
+.toast-icon{flex-shrink:0}
+.toast-icon svg{width:18px;height:18px}
+.toast.removing{animation:toastOut 0.3s ease-in forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(40px)}}
+
+/* ── MOBILE NAV ── */
+.mobile-nav{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);z-index:99;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.mobile-nav.open{opacity:1;pointer-events:auto}
+.mobile-nav-panel{position:absolute;top:0;right:0;width:280px;height:100%;background:var(--bg);box-shadow:var(--shadow-xl);transform:translateX(100%);transition:transform 0.3s;padding:24px;display:flex;flex-direction:column;gap:4px}
+.mobile-nav.open .mobile-nav-panel{transform:translateX(0)}
+.mobile-nav-link{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--radius);font-size:15px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:all var(--transition)}
+.mobile-nav-link:hover{background:rgba(var(--primary-rgb),0.06);color:var(--primary)}
+.mobile-nav-link svg{width:18px;height:18px}
+.mobile-nav-divider{height:1px;background:var(--border-light);margin:12px 0}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp 0.6s ease-out both}
+.delay-1{animation-delay:0.1s}.delay-2{animation-delay:0.2s}.delay-3{animation-delay:0.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+.nav-links{display:none}
+.nav-actions .btn{display:none}
+.hamburger{display:flex}
+.mobile-nav{display:block}
+.stats-inner{grid-template-columns:repeat(2,1fr)}
+.why-grid{grid-template-columns:1fr}
+.cat-grid{grid-template-columns:repeat(2,1fr)}
+.svc-grid,.featured-grid{grid-template-columns:1fr}
+.hero{padding:56px 20px 44px}
+.hero h1{font-size:32px;letter-spacing:-0.5px}
+.hero p{font-size:15px}
+.cta-box{padding:36px 24px}
+.cta-box h2{font-size:22px}
+.footer-inner{justify-content:center;text-align:center}
+.dash-stats{grid-template-columns:repeat(2,1fr)}
+.svc-controls{flex-direction:column;align-items:stretch}
+.svc-search{max-width:100%}
+.filter-pills{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+.detail-name{font-size:20px}
+.detail-price{font-size:26px}
+.wallet-balance-amount{font-size:32px}
+}
+@media(max-width:480px){
+.cat-grid{grid-template-columns:1fr}
+.stats-inner{grid-template-columns:repeat(2,1fr);gap:16px}
+.stat-value{font-size:22px}
+}
 </style>
 </head>
 <body>
 
-<!-- ── NAVBAR ──────────────────────────────────────────── -->
+<!-- ── NAVBAR ── -->
 <nav class="navbar">
-  <div class="navbar-inner">
-    <a href="#" class="logo">
-      <div class="logo-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      </div>
-      <span class="logo-text">NEXUM</span>
-    </a>
-    <div class="nav-links">
-      <a href="#" class="nav-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Inicio
-      </a>
-      <a href="#services" class="nav-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        Servicios
-      </a>
-    </div>
-    <div class="nav-actions">
-      <a href="#" class="btn btn-outline">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-        Iniciar Sesion
-      </a>
-      <a href="#" class="btn btn-primary">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-        Registrarse
-      </a>
-    </div>
-  </div>
+<div class="navbar-inner">
+<a class="logo" onclick="navigate('home')">
+<div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+<span class="logo-text">NEXUM</span>
+</a>
+<div class="nav-links" id="navLinks">
+<a class="nav-link" onclick="navigate('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Inicio</a>
+<a class="nav-link" onclick="navigate('services')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Servicios</a>
+</div>
+<div class="nav-actions" id="navActions">
+<div id="walletPill" style="display:none" class="wallet-pill" onclick="navigate('wallet')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span id="walletAmount">$0</span></div>
+<div id="authBtns">
+<a class="btn btn-secondary btn-sm" onclick="navigate('login')">Iniciar Sesión</a>
+<a class="btn btn-primary btn-sm" onclick="navigate('register')">Registrarse</a>
+</div>
+<div id="userMenu" class="user-menu" style="display:none">
+<button class="user-btn" onclick="toggleUserMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="navUserName">Usuario</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="user-dropdown" id="userDropdown">
+<div class="user-dropdown-item" onclick="navigate('dashboard');closeUserMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</div>
+<div class="user-dropdown-item" onclick="navigate('orders');closeUserMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Mis Pedidos</div>
+<div class="user-dropdown-item" onclick="navigate('wallet');closeUserMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Monedero</div>
+<div class="user-dropdown-divider"></div>
+<div class="user-dropdown-item danger" onclick="logout();closeUserMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Cerrar Sesión</div>
+</div>
+</div>
+</div>
+<button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+</div>
 </nav>
 
-<!-- ── HERO ────────────────────────────────────────────── -->
+<!-- ── MOBILE NAV ── -->
+<div class="mobile-nav" id="mobileNav" onclick="closeMobileNav(event)">
+<div class="mobile-nav-panel" onclick="event.stopPropagation()">
+<div id="mobileNavContent"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: HOME ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-home">
 <section class="hero">
-  <div class="animate delay-1">
-    <div class="hero-badge">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      Plataforma #1 de Tramites Digitales
-    </div>
-  </div>
-  <h1 class="animate delay-2">
-    Tu Plataforma de<br><span>Tramites Digitales</span>
-  </h1>
-  <p class="animate delay-3">
-    Gestiona todos tus tramites y servicios en un solo lugar.<br>Rapido, seguro y sin complicaciones.
-  </p>
-  <div class="hero-search animate delay-3">
-    <div class="hero-search-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    </div>
-    <input type="text" placeholder="Buscar tramites, documentos, certificados...">
-  </div>
-  <div class="hero-cta animate delay-3">
-    <a href="#services" class="btn btn-primary" style="padding: 14px 36px; font-size: 16px;">
-      Ver Servicios
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
-  </div>
+<div class="animate delay-1">
+<div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Plataforma #1 de Trámites Digitales</div>
+</div>
+<h1 class="animate delay-2">Tu Plataforma de<br><span>Trámites Digitales</span></h1>
+<p class="animate delay-3">Gestiona todos tus trámites y servicios en un solo lugar. Rápido, seguro y sin complicaciones.</p>
+<div class="hero-search animate delay-3">
+<div class="hero-search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+<input type="text" id="heroSearch" placeholder="Buscar trámites, documentos, certificados..." oninput="handleHeroSearch(this.value)">
+</div>
 </section>
-
-<!-- ── STATS ───────────────────────────────────────────── -->
 <section class="stats">
-  <div class="stats-inner">
-    <div class="stat-item">
-      <div class="stat-value">127</div>
-      <div class="stat-label">Servicios</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-value">11</div>
-      <div class="stat-label">Categorias</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-value">24/7</div>
-      <div class="stat-label">Disponibilidad</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-value">10-45</div>
-      <div class="stat-label">Min. Entrega</div>
-    </div>
-  </div>
+<div class="stats-inner">
+<div class="stat-item"><div class="stat-value">127</div><div class="stat-label">Servicios</div></div>
+<div class="stat-item"><div class="stat-value">11</div><div class="stat-label">Categorías</div></div>
+<div class="stat-item"><div class="stat-value">24/7</div><div class="stat-label">Disponibilidad</div></div>
+<div class="stat-item"><div class="stat-value">10-45</div><div class="stat-label">Min. Entrega</div></div>
+</div>
 </section>
-
-<!-- ── CATEGORIES ──────────────────────────────────────── -->
-<section class="categories" id="categories">
-  <div class="section-header">
-    <h2>Categorias</h2>
-    <p>Encuentra el servicio que necesitas por categoria</p>
-  </div>
-  <div class="cat-grid">
-    <a href="#services" class="cat-card">
-      <div class="cat-icon">&#x1F4C4;</div>
-      <div class="cat-info"><div class="cat-name">Actas y Certificados</div><div class="cat-count">18 servicios</div></div>
-    </a>
-    <a href="#services" class="cat-card">
-      <div class="cat-icon">&#x1F4B0;</div>
-      <div class="cat-info"><div class="cat-name">Tramites Fiscales</div><div class="cat-count">10 servicios</div></div>
-    </a>
-    <a href="#services" class="cat-card">
-      <div class="cat-icon">&#x1F3E5;</div>
-      <div class="cat-info"><div class="cat-name">IMSS e Infonavit</div><div class="cat-count">28 servicios</div></div>
-    </a>
-    <a href="#services" class="cat-card">
-      <div class="cat-icon">&#x1F3E6;</div>
-      <div class="cat-info"><div class="cat-name">Buro y Credito</div><div class="cat-count">9 servicios</div></div>
-    </a>
-    <a href="#services" class="cat-card">
-      <div class="cat-icon">&#x1F697;</div>
-      <div class="cat-info"><div class="cat-name">Permisos de Conducir</div><div class="cat-count">9 servicios</div></div>
-    </a>
-    <a href="#services" class="cat-card">
-      <div class="cat-icon">&#x1F4BF;</div>
-      <div class="cat-info"><div class="cat-name">Licencias y Software</div><div class="cat-count">7 servicios</div></div>
-    </a>
-    <a href="#services" class="cat-card">
-      <div class="cat-icon">&#x1F4FA;</div>
-      <div class="cat-info"><div class="cat-name">Streaming e IPTV</div><div class="cat-count">17 servicios</div></div>
-    </a>
-    <a href="#services" class="cat-card">
-      <div class="cat-icon">&#x1FAAA;</div>
-      <div class="cat-info"><div class="cat-name">Identidad y CURP</div><div class="cat-count">1 servicio</div></div>
-    </a>
-    <a href="#services" class="cat-card">
-      <div class="cat-icon">&#x1F3AC;</div>
-      <div class="cat-info"><div class="cat-name">Plataformas</div><div class="cat-count">13 servicios</div></div>
-    </a>
-    <a href="#services" class="cat-card">
-      <div class="cat-icon">&#x1F6E0;</div>
-      <div class="cat-info"><div class="cat-name">Software y Herramientas</div><div class="cat-count">6 servicios</div></div>
-    </a>
-    <a href="#services" class="cat-card">
-      <div class="cat-icon">&#x1F50D;</div>
-      <div class="cat-info"><div class="cat-name">OSINT e Inteligencia</div><div class="cat-count">6 servicios</div></div>
-    </a>
-  </div>
+<section class="categories-section">
+<div class="section-header"><h2>Categorías</h2><p>Encuentra el servicio que necesitas por categoría</p></div>
+<div class="cat-grid" id="homeCatGrid"></div>
 </section>
-
-<!-- ── FULL CATALOG ─────────────────────────────── -->
-<section class="catalog-section" id="services">
-  <div class="section-header">
-    <h2>Catálogo Completo de Servicios</h2>
-    <p>Todos nuestros servicios organizados por categoría con precios y tiempos de entrega</p>
-  </div>
-  <div class="cat-section-title">
-    <span class="cat-emoji">📋</span>
-    Actas y Certificados
-    <span class="cat-label-count">17 servicios</span>
-  </div>
-  <div class="catalog-table-wrap">
-    <table class="catalog-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Servicio</th>
-          <th>Tiempo de Entrega</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1</td>
-          <td>Certificado De No Deudor Alimentario</td>
-          <td>10-45 MIN</td>
-          <td>$80</td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>Acta de Defunción con Nº Cadena</td>
-          <td>10-45 MIN</td>
-          <td>$25</td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>Acta de Defunción Folio</td>
-          <td>10-15 MIN</td>
-          <td>$30</td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>Acta de Defunción México (Lento)</td>
-          <td>15-30 MIN</td>
-          <td>$12</td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>Acta de Defunción México Solo (L-D)</td>
-          <td>10-20 MIN</td>
-          <td>$25</td>
-        </tr>
-        <tr>
-          <td>6</td>
-          <td>Acta de Divorcio con Nº Cadena</td>
-          <td>10-45 MIN</td>
-          <td>$25</td>
-        </tr>
-        <tr>
-          <td>7</td>
-          <td>Acta de Divorcio Folio</td>
-          <td>10-15 MIN</td>
-          <td>$30</td>
-        </tr>
-        <tr>
-          <td>8</td>
-          <td>Acta de Divorcio México (Lento)</td>
-          <td>15-30 MIN</td>
-          <td>$12</td>
-        </tr>
-        <tr>
-          <td>9</td>
-          <td>Acta de Divorcio México Solo (L-D)</td>
-          <td>10-20 MIN</td>
-          <td>$25</td>
-        </tr>
-        <tr>
-          <td>10</td>
-          <td>Acta de Matrimonio con Nº Cadena</td>
-          <td>10-45 MIN</td>
-          <td>$25</td>
-        </tr>
-        <tr>
-          <td>11</td>
-          <td>Acta de Matrimonio Folio</td>
-          <td>10-15 MIN</td>
-          <td>$40</td>
-        </tr>
-        <tr>
-          <td>12</td>
-          <td>Acta de Matrimonio México (Lento)</td>
-          <td>15-30 MIN</td>
-          <td>$12</td>
-        </tr>
-        <tr>
-          <td>13</td>
-          <td>Acta de Matrimonio México Solo (L-D)</td>
-          <td>10-20 MIN</td>
-          <td>$25</td>
-        </tr>
-        <tr>
-          <td>14</td>
-          <td>Acta de Nacimiento con Nº Cadena</td>
-          <td>10-45 MIN</td>
-          <td>$25</td>
-        </tr>
-        <tr>
-          <td>15</td>
-          <td>Acta de Nacimiento Folio</td>
-          <td>10-15 MIN</td>
-          <td>$30</td>
-        </tr>
-        <tr>
-          <td>16</td>
-          <td>Acta de Nacimiento México (Lento)</td>
-          <td>15-30 MIN</td>
-          <td>$12</td>
-        </tr>
-        <tr>
-          <td>17</td>
-          <td>Acta de Nacimiento México Solo (L-D)</td>
-          <td>10-20 MIN</td>
-          <td>$25</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="cat-section-title">
-    <span class="cat-emoji">💰</span>
-    Trámites Fiscales
-    <span class="cat-label-count">9 servicios</span>
-  </div>
-  <div class="catalog-table-wrap">
-    <table class="catalog-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Servicio</th>
-          <th>Tiempo de Entrega</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>18</td>
-          <td>Alta Contribuyente sin Acudir</td>
-          <td>15-25 Días</td>
-          <td>$700</td>
-        </tr>
-        <tr>
-          <td>19</td>
-          <td>Antecedentes No Penales Estatal (Reseteo)</td>
-          <td>24-72 Hrs</td>
-          <td>$110</td>
-        </tr>
-        <tr>
-          <td>20</td>
-          <td>Antecedentes No Penales Estatal (Primera Vez)</td>
-          <td>1-24 Hrs</td>
-          <td>$100</td>
-        </tr>
-        <tr>
-          <td>21</td>
-          <td>Antecedentes No Penales Federal Original</td>
-          <td>2-3 Hrs</td>
-          <td>$280</td>
-        </tr>
-        <tr>
-          <td>22</td>
-          <td>Cédula de Datos Fiscales</td>
-          <td>10-45 MIN</td>
-          <td>$40</td>
-        </tr>
-        <tr>
-          <td>23</td>
-          <td>Constancia de No Afiliación al ISSTE</td>
-          <td>10-15 MIN</td>
-          <td>$15</td>
-        </tr>
-        <tr>
-          <td>24</td>
-          <td>Opinión Cumplimiento Obligaciones Fiscales 32-D</td>
-          <td>10-15 MIN</td>
-          <td>$20</td>
-        </tr>
-        <tr>
-          <td>25</td>
-          <td>Generar CURP a RFC</td>
-          <td>10-15 MIN</td>
-          <td>$6</td>
-        </tr>
-        <tr>
-          <td>26</td>
-          <td>Refacturación Registrada SAT</td>
-          <td>10-15 MIN</td>
-          <td>$90</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="cat-section-title">
-    <span class="cat-emoji">🏥</span>
-    IMSS e Infonavit
-    <span class="cat-label-count">29 servicios</span>
-  </div>
-  <div class="catalog-table-wrap">
-    <table class="catalog-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Servicio</th>
-          <th>Tiempo de Entrega</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>27</td>
-          <td>Asignación NSS IMSS</td>
-          <td>10-15 MIN</td>
-          <td>$20</td>
-        </tr>
-        <tr>
-          <td>28</td>
-          <td>Aviso Retención Infonavit</td>
-          <td>10-45 MIN</td>
-          <td>$200</td>
-        </tr>
-        <tr>
-          <td>29</td>
-          <td>Captura Promedio de Salario</td>
-          <td>10-45 MIN</td>
-          <td>$140</td>
-        </tr>
-        <tr>
-          <td>30</td>
-          <td>Desbloqueo + Cambio Contraseña Infonavit</td>
-          <td>10-15 MIN</td>
-          <td>$100</td>
-        </tr>
-        <tr>
-          <td>31</td>
-          <td>Desbloqueo Buró Infonavit (OCI)</td>
-          <td>10-15 MIN</td>
-          <td>$10</td>
-        </tr>
-        <tr>
-          <td>32</td>
-          <td>Desvinculación Dispositivo Infonavit</td>
-          <td>10-15 MIN</td>
-          <td>$200</td>
-        </tr>
-        <tr>
-          <td>33</td>
-          <td>Estado Cuenta Histórico Infonavit</td>
-          <td>10-15 MIN</td>
-          <td>$120</td>
-        </tr>
-        <tr>
-          <td>34</td>
-          <td>Localizar Afore</td>
-          <td>10-15 MIN</td>
-          <td>$90</td>
-        </tr>
-        <tr>
-          <td>35</td>
-          <td>Número Seguro Social IMSS</td>
-          <td>10-15 MIN</td>
-          <td>$100</td>
-        </tr>
-        <tr>
-          <td>36</td>
-          <td>Precalificación Infonavit Bansefi</td>
-          <td>10-15 MIN</td>
-          <td>$16</td>
-        </tr>
-        <tr>
-          <td>37</td>
-          <td>Precalificación Infonavit + Desbloqueo</td>
-          <td>10-15 MIN</td>
-          <td>$50</td>
-        </tr>
-        <tr>
-          <td>38</td>
-          <td>Precalificación Infonavit Sistema (OCI)</td>
-          <td>10-15 MIN</td>
-          <td>$400</td>
-        </tr>
-        <tr>
-          <td>39</td>
-          <td>Precalificación Mejoravit</td>
-          <td>10-15 MIN</td>
-          <td>$100</td>
-        </tr>
-        <tr>
-          <td>40</td>
-          <td>Recibo CFE Solo Número Servicio</td>
-          <td>10-15 MIN</td>
-          <td>$190</td>
-        </tr>
-        <tr>
-          <td>41</td>
-          <td>Registro Nuevo Infonavit</td>
-          <td>10-15 MIN</td>
-          <td>$120</td>
-        </tr>
-        <tr>
-          <td>42</td>
-          <td>Reporte Personalizado IMSS (RPCI)</td>
-          <td>10-45 MIN</td>
-          <td>$40</td>
-        </tr>
-        <tr>
-          <td>43</td>
-          <td>Reseteo Infonavit</td>
-          <td>10-15 MIN</td>
-          <td>$40</td>
-        </tr>
-        <tr>
-          <td>44</td>
-          <td>Resumen Movimientos Infonavit</td>
-          <td>10-15 MIN</td>
-          <td>$60</td>
-        </tr>
-        <tr>
-          <td>45</td>
-          <td>Semanas Cotizadas Detalladas (Premium)</td>
-          <td>10-15 MIN</td>
-          <td>$110</td>
-        </tr>
-        <tr>
-          <td>46</td>
-          <td>Semanas Cotizadas Sencilla (Premium)</td>
-          <td>10-15 MIN</td>
-          <td>$140</td>
-        </tr>
-        <tr>
-          <td>47</td>
-          <td>SINDO de Pensión (Nómina)</td>
-          <td>10-15 MIN</td>
-          <td>$40</td>
-        </tr>
-        <tr>
-          <td>48</td>
-          <td>SINDO de Pensión (Status)</td>
-          <td>10-15 MIN</td>
-          <td>$60</td>
-        </tr>
-        <tr>
-          <td>49</td>
-          <td>SINDO de Pensión (Viudas)</td>
-          <td>10-15 MIN</td>
-          <td>$60</td>
-        </tr>
-        <tr>
-          <td>50</td>
-          <td>SINDO Fechas Último Retiro</td>
-          <td>10-15 MIN</td>
-          <td>$150</td>
-        </tr>
-        <tr>
-          <td>51</td>
-          <td>SINDO Promedio</td>
-          <td>10-15 MIN</td>
-          <td>$20</td>
-        </tr>
-        <tr>
-          <td>52</td>
-          <td>SINDOS Completos</td>
-          <td>10-15 MIN</td>
-          <td>$340</td>
-        </tr>
-        <tr>
-          <td>53</td>
-          <td>Vigencia (Premium)</td>
-          <td>10-15 MIN</td>
-          <td>$70</td>
-        </tr>
-        <tr>
-          <td>54</td>
-          <td>Cambio Contraseña Mejoravit</td>
-          <td>10-15 MIN</td>
-          <td>$120</td>
-        </tr>
-        <tr>
-          <td>55</td>
-          <td>Eliminación Cuenta Mejoravit</td>
-          <td>Lunes a Viernes</td>
-          <td>$60</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="cat-section-title">
-    <span class="cat-emoji">🏦</span>
-    Buró y Crédito
-    <span class="cat-label-count">9 servicios</span>
-  </div>
-  <div class="catalog-table-wrap">
-    <table class="catalog-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Servicio</th>
-          <th>Tiempo de Entrega</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>56</td>
-          <td>Buró de Crédito sin Datos Original</td>
-          <td>2-24 Hrs</td>
-          <td>$160</td>
-        </tr>
-        <tr>
-          <td>57</td>
-          <td>CSF con CURP Persona Física Original</td>
-          <td>10-15 MIN</td>
-          <td>$140</td>
-        </tr>
-        <tr>
-          <td>58</td>
-          <td>CSF con CURP Verificable Express</td>
-          <td>10-15 MIN</td>
-          <td>$70</td>
-        </tr>
-        <tr>
-          <td>59</td>
-          <td>CSF con CURP Verificable Lento</td>
-          <td>10-45 MIN</td>
-          <td>$65</td>
-        </tr>
-        <tr>
-          <td>60</td>
-          <td>CSF con RFC e IDCIF</td>
-          <td>10-15 MIN</td>
-          <td>$20</td>
-        </tr>
-        <tr>
-          <td>61</td>
-          <td>CSF Solo con CURP Clon</td>
-          <td>10-15 MIN</td>
-          <td>$30</td>
-        </tr>
-        <tr>
-          <td>62</td>
-          <td>CSF Persona Moral Original</td>
-          <td>10-45 MIN</td>
-          <td>$180</td>
-        </tr>
-        <tr>
-          <td>63</td>
-          <td>Localizar IDCIF Express</td>
-          <td>10-15 MIN</td>
-          <td>$60</td>
-        </tr>
-        <tr>
-          <td>64</td>
-          <td>Localizar IDCIF Lento</td>
-          <td>3 Hrs</td>
-          <td>$500</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="cat-section-title">
-    <span class="cat-emoji">🚗</span>
-    Permisos de Conducir
-    <span class="cat-label-count">9 servicios</span>
-  </div>
-  <div class="catalog-table-wrap">
-    <table class="catalog-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Servicio</th>
-          <th>Tiempo de Entrega</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>65</td>
-          <td>Permiso Conducir sin Placa CDMX</td>
-          <td>10-45 MIN</td>
-          <td>$25</td>
-        </tr>
-        <tr>
-          <td>66</td>
-          <td>Permiso Conducir sin Placa Edo. México</td>
-          <td>10-45 MIN</td>
-          <td>$25</td>
-        </tr>
-        <tr>
-          <td>67</td>
-          <td>Permiso Conducir sin Placa Jalisco</td>
-          <td>10-45 MIN</td>
-          <td>$25</td>
-        </tr>
-        <tr>
-          <td>68</td>
-          <td>Permiso Conducir sin Placa Oaxaca</td>
-          <td>10-45 MIN</td>
-          <td>$90</td>
-        </tr>
-        <tr>
-          <td>69</td>
-          <td>Permiso Conducir sin Placa Aguas Calientes</td>
-          <td>10-45 MIN</td>
-          <td>$80</td>
-        </tr>
-        <tr>
-          <td>70</td>
-          <td>Permiso Conducir sin Placa San Luis Potosí</td>
-          <td>10-45 MIN</td>
-          <td>$80</td>
-        </tr>
-        <tr>
-          <td>71</td>
-          <td>Permiso Conducir sin Placa Copalillo Guerrero</td>
-          <td>10-45 MIN</td>
-          <td>$60</td>
-        </tr>
-        <tr>
-          <td>72</td>
-          <td>Permiso Conducir sin Placa Tlapa Guerrero</td>
-          <td>10-45 MIN</td>
-          <td>$80</td>
-        </tr>
-        <tr>
-          <td>73</td>
-          <td>Permiso Conducir sin Placa Huitzuco Guerrero</td>
-          <td>10-45 MIN</td>
-          <td>$180</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="cat-section-title">
-    <span class="cat-emoji">💿</span>
-    Licencias y Software
-    <span class="cat-label-count">7 servicios</span>
-  </div>
-  <div class="catalog-table-wrap">
-    <table class="catalog-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Servicio</th>
-          <th>Tiempo de Entrega</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>74</td>
-          <td>Licencia IBO Player Pro 1 Año</td>
-          <td>24/7 Instant</td>
-          <td>$30</td>
-        </tr>
-        <tr>
-          <td>75</td>
-          <td>Licencia Smart Player 1 Año</td>
-          <td>24/7 Instant</td>
-          <td>$8</td>
-        </tr>
-        <tr>
-          <td>76</td>
-          <td>Licencia Vivo Player 1 Año</td>
-          <td>24/7 Instant</td>
-          <td>$25</td>
-        </tr>
-        <tr>
-          <td>77</td>
-          <td>Eleventa Multicaja 5.20 Permanente</td>
-          <td>10-15 MIN</td>
-          <td>$160</td>
-        </tr>
-        <tr>
-          <td>78</td>
-          <td>Código Japishow Descargas Premium</td>
-          <td>10-15 MIN</td>
-          <td>$100</td>
-        </tr>
-        <tr>
-          <td>79</td>
-          <td>Ibo Multi Player</td>
-          <td>10-15 MIN</td>
-          <td>$100</td>
-        </tr>
-        <tr>
-          <td>80</td>
-          <td>Multi Player</td>
-          <td>10-15 MIN</td>
-          <td>$5</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="cat-section-title">
-    <span class="cat-emoji">📺</span>
-    Streaming e IPTV
-    <span class="cat-label-count">18 servicios</span>
-  </div>
-  <div class="catalog-table-wrap">
-    <table class="catalog-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Servicio</th>
-          <th>Tiempo de Entrega</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>81</td>
-          <td>Cuenta FlujoTV 1 Mes</td>
-          <td>24/7 Instant</td>
-          <td>$60</td>
-        </tr>
-        <tr>
-          <td>82</td>
-          <td>Cuenta FlujoTV 3 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$140</td>
-        </tr>
-        <tr>
-          <td>83</td>
-          <td>Cuenta FlujoTV 6 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$260</td>
-        </tr>
-        <tr>
-          <td>84</td>
-          <td>Cuenta FlujoTV 12 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$500</td>
-        </tr>
-        <tr>
-          <td>85</td>
-          <td>Cuenta StellaTV 1 Mes</td>
-          <td>24/7 Instant</td>
-          <td>$60</td>
-        </tr>
-        <tr>
-          <td>86</td>
-          <td>Cuenta StellaTV 3 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$140</td>
-        </tr>
-        <tr>
-          <td>87</td>
-          <td>Cuenta StellaTV 6 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$260</td>
-        </tr>
-        <tr>
-          <td>88</td>
-          <td>Cuenta StellaTV 12 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$500</td>
-        </tr>
-        <tr>
-          <td>89</td>
-          <td>Cuenta TeleLatino 1 Mes</td>
-          <td>24/7 Instant</td>
-          <td>$60</td>
-        </tr>
-        <tr>
-          <td>90</td>
-          <td>Cuenta TeleLatino 3 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$140</td>
-        </tr>
-        <tr>
-          <td>91</td>
-          <td>Cuenta TeleLatino 6 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$260</td>
-        </tr>
-        <tr>
-          <td>92</td>
-          <td>Cuenta TeleLatino 12 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$500</td>
-        </tr>
-        <tr>
-          <td>93</td>
-          <td>Cuenta Oleada TV 1 Mes</td>
-          <td>24/7 Instant</td>
-          <td>$60</td>
-        </tr>
-        <tr>
-          <td>94</td>
-          <td>Cuenta Oleada TV 3 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$140</td>
-        </tr>
-        <tr>
-          <td>95</td>
-          <td>Cuenta Oleada TV 6 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$260</td>
-        </tr>
-        <tr>
-          <td>96</td>
-          <td>Cuenta Oleada TV 12 Meses</td>
-          <td>24/7 Instant</td>
-          <td>$500</td>
-        </tr>
-        <tr>
-          <td>97</td>
-          <td>IPTV M327 Cuenta Nueva</td>
-          <td>24/7 Instant</td>
-          <td>$110</td>
-        </tr>
-        <tr>
-          <td>98</td>
-          <td>IPTV M327 Renovación</td>
-          <td>24/7 Instant</td>
-          <td>$55</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="cat-section-title">
-    <span class="cat-emoji">🪪</span>
-    Identidad y CURP
-    <span class="cat-label-count">1 servicios</span>
-  </div>
-  <div class="catalog-table-wrap">
-    <table class="catalog-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Servicio</th>
-          <th>Tiempo de Entrega</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>99</td>
-          <td>Documento CURP Estado Emergencia</td>
-          <td>10-15 MIN</td>
-          <td>$10</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="cat-section-title">
-    <span class="cat-emoji">🎬</span>
-    Plataformas de Streaming
-    <span class="cat-label-count">16 servicios</span>
-  </div>
-  <div class="catalog-table-wrap">
-    <table class="catalog-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Servicio</th>
-          <th>Tiempo de Entrega</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>100</td>
-          <td>Netflix Cuenta Individual</td>
-          <td>24/7 Instant</td>
-          <td>$185</td>
-        </tr>
-        <tr>
-          <td>101</td>
-          <td>Netflix Perfil Adicional</td>
-          <td>24/7 Instant</td>
-          <td>$55</td>
-        </tr>
-        <tr>
-          <td>102</td>
-          <td>Disney+ Cuenta Individual</td>
-          <td>24/7 Instant</td>
-          <td>$110</td>
-        </tr>
-        <tr>
-          <td>103</td>
-          <td>Disney+ Perfil Adicional</td>
-          <td>24/7 Instant</td>
-          <td>$50</td>
-        </tr>
-        <tr>
-          <td>104</td>
-          <td>Spotify Cuenta Individual</td>
-          <td>24/7 Instant</td>
-          <td>$40</td>
-        </tr>
-        <tr>
-          <td>105</td>
-          <td>Spotify Cuenta Premium</td>
-          <td>24/7 Instant</td>
-          <td>$110</td>
-        </tr>
-        <tr>
-          <td>106</td>
-          <td>Prime Video Cuenta Individual</td>
-          <td>24/7 Instant</td>
-          <td>$75</td>
-        </tr>
-        <tr>
-          <td>107</td>
-          <td>Prime Video Perfil Adicional</td>
-          <td>24/7 Instant</td>
-          <td>$20</td>
-        </tr>
-        <tr>
-          <td>108</td>
-          <td>ClaroVideo + Fox Premium</td>
-          <td>24/7 Instant</td>
-          <td>$60</td>
-        </tr>
-        <tr>
-          <td>109</td>
-          <td>ClaroVideo + Fox Renovación</td>
-          <td>24/7 Instant</td>
-          <td>$35</td>
-        </tr>
-        <tr>
-          <td>110</td>
-          <td>ClaroVideo + Crunchyroll Premium</td>
-          <td>24/7 Instant</td>
-          <td>$60</td>
-        </tr>
-        <tr>
-          <td>111</td>
-          <td>ClaroVideo + Crunchyroll Renovación</td>
-          <td>24/7 Instant</td>
-          <td>$35</td>
-        </tr>
-        <tr>
-          <td>112</td>
-          <td>HBO Max Cuenta Individual</td>
-          <td>24/7 Instant</td>
-          <td>$80</td>
-        </tr>
-        <tr>
-          <td>113</td>
-          <td>HBO Max Perfil Adicional</td>
-          <td>24/7 Instant</td>
-          <td>$30</td>
-        </tr>
-        <tr>
-          <td>114</td>
-          <td>Amazon Music Individual</td>
-          <td>24/7 Instant</td>
-          <td>$35</td>
-        </tr>
-        <tr>
-          <td>115</td>
-          <td>Amazon Music Anual</td>
-          <td>24/7 Instant</td>
-          <td>$85</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="cat-section-title">
-    <span class="cat-emoji">🛠</span>
-    Software y Herramientas
-    <span class="cat-label-count">6 servicios</span>
-  </div>
-  <div class="catalog-table-wrap">
-    <table class="catalog-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Servicio</th>
-          <th>Tiempo de Entrega</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>116</td>
-          <td>Canva Pro Mensual</td>
-          <td>24/7 Instant</td>
-          <td>$45</td>
-        </tr>
-        <tr>
-          <td>117</td>
-          <td>Canva Pro Anual</td>
-          <td>24/7 Instant</td>
-          <td>$120</td>
-        </tr>
-        <tr>
-          <td>118</td>
-          <td>Punto de Venta Mensual</td>
-          <td>24/7 Instant</td>
-          <td>$160</td>
-        </tr>
-        <tr>
-          <td>119</td>
-          <td>Punto de Venta Permanente</td>
-          <td>24/7 Instant</td>
-          <td>$200</td>
-        </tr>
-        <tr>
-          <td>120</td>
-          <td>Sistema de Facturación Mensual</td>
-          <td>24/7 Instant</td>
-          <td>$140</td>
-        </tr>
-        <tr>
-          <td>121</td>
-          <td>Sistema de Facturación Renovación</td>
-          <td>24/7 Instant</td>
-          <td>$70</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="cat-section-title">
-    <span class="cat-emoji">🔍</span>
-    OSINT e Inteligencia
-    <span class="cat-label-count">6 servicios</span>
-  </div>
-  <div class="catalog-table-wrap">
-    <table class="catalog-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Servicio</th>
-          <th>Tiempo de Entrega</th>
-          <th>Precio</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>122</td>
-          <td>Perfilamiento por Nombre Completo</td>
-          <td>15-30 MIN</td>
-          <td>$150</td>
-        </tr>
-        <tr>
-          <td>123</td>
-          <td>Perfilamiento por Número de Teléfono</td>
-          <td>15-30 MIN</td>
-          <td>$120</td>
-        </tr>
-        <tr>
-          <td>124</td>
-          <td>Perfilamiento por Correo Electrónico</td>
-          <td>15-30 MIN</td>
-          <td>$100</td>
-        </tr>
-        <tr>
-          <td>125</td>
-          <td>Enriquecimiento y Búsqueda de Redes Sociales</td>
-          <td>10-20 MIN</td>
-          <td>$80</td>
-        </tr>
-        <tr>
-          <td>126</td>
-          <td>Análisis de Riesgo y Búsqueda en Listas Negras</td>
-          <td>20-45 MIN</td>
-          <td>$200</td>
-        </tr>
-        <tr>
-          <td>127</td>
-          <td>Antecedentes Penales Estatales en Tiempo Real</td>
-          <td>30-60 MIN</td>
-          <td>$250</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="catalog-summary">
-    Total: <strong>127 servicios</strong> disponibles en 11 categorías
-  </div>
+<section class="featured-section">
+<div class="section-header"><h2>Servicios Destacados</h2><p>Los trámites más solicitados por nuestros usuarios</p></div>
+<div class="featured-grid" id="featuredGrid"></div>
 </section>
-
-<!-- ── WHY US ──────────────────────────────────────────── -->
-<section class="why">
-  <div class="why-inner">
-    <div class="section-header">
-      <h2>Por que elegirnos</h2>
-      <p>La forma mas rapida y segura de gestionar tus tramites</p>
-    </div>
-    <div class="why-grid">
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <h3>Entrega Rapida</h3>
-        <p>Resultados en minutos, no en dias. La mayoria de nuestros servicios se entregan entre 10 y 45 minutos.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <h3>100% Seguro</h3>
-        <p>Tus datos estan protegidos con encriptacion de punta. Privacidad y seguridad garantizadas.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <h3>Soporte 24/7</h3>
-        <p>Atencion personalizada las 24 horas, los 7 dias de la semana. Siempre disponibles para ti.</p>
-      </div>
-    </div>
-  </div>
+<section class="why-section">
+<div class="why-inner">
+<div class="section-header"><h2>¿Por qué elegir Nexum?</h2><p>Nos destacamos por nuestra eficiencia y calidad de servicio</p></div>
+<div class="why-grid">
+<div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Entrega Rápida</h3><p>La mayoría de trámites se entregan en 10-45 minutos. Los más complejos en máximo 3 días.</p></div>
+<div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>100% Seguro</h3><p>Tus datos están protegidos con encriptación de extremo a extremo. Privacidad garantizada.</p></div>
+<div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Soporte 24/7</h3><p>Atención personalizada las 24 horas del día, los 7 días de la semana.</p></div>
+</div>
+</div>
 </section>
-
-<!-- ── CTA ─────────────────────────────────────────────── -->
 <section class="cta-section">
-  <div class="cta-box">
-    <h2>Comienza a gestionar tus tramites hoy</h2>
-    <p>Crea tu cuenta gratis y accede a mas de 127 servicios digitales disponibles las 24 horas.</p>
-    <a href="#" class="btn-white">
-      Crear Cuenta Gratis
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
-  </div>
+<div class="cta-box">
+<h2>Comienza Ahora</h2>
+<p>Crea tu cuenta y accede a más de 127 servicios digitales disponibles al instante.</p>
+<a class="btn btn-white btn-lg" onclick="navigate('register')">Crear Cuenta Gratis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</div>
 </section>
+</div>
 
-<!-- ── FOOTER ─────────────────────────────────────────── -->
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: SERVICES ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-services">
+<div class="services-page-content">
+<div class="svc-controls">
+<div class="svc-search">
+<div class="svc-search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+<input type="text" id="svcSearchInput" placeholder="Buscar servicios..." oninput="filterServices()">
+</div>
+<div class="filter-pills" id="filterPills"></div>
+</div>
+<div class="svc-results-info" id="svcResultsInfo"></div>
+<div class="svc-grid" id="svcGrid"></div>
+<div class="no-results" id="noResults" style="display:none">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+<p>No se encontraron servicios con ese filtro.</p>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: SERVICE DETAIL ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-detail">
+<div class="detail-page-content">
+<a class="back-link" onclick="navigate('services')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Volver a servicios</a>
+<div class="detail-card" id="detailCard"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: LOGIN ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-login">
+<div class="auth-page-content">
+<div class="auth-card">
+<div class="auth-header">
+<div class="logo-icon" style="margin:0 auto 16px;width:48px;height:48px;border-radius:14px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+<h2>Iniciar Sesión</h2>
+<p>Accede a tu cuenta Nexum</p>
+</div>
+<div class="auth-body">
+<form class="auth-form" onsubmit="handleLogin(event)">
+<div class="form-group">
+<label class="form-label">Correo Electrónico</label>
+<input type="email" class="form-input" id="loginEmail" placeholder="tu@correo.com" required>
+</div>
+<div class="form-group">
+<label class="form-label">Contraseña</label>
+<input type="password" class="form-input" id="loginPassword" placeholder="Tu contraseña" required>
+</div>
+<button type="submit" class="btn btn-primary auth-submit">Iniciar Sesión</button>
+</form>
+<div class="auth-footer">¿No tienes cuenta? <a onclick="navigate('register')">Regístrate</a></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: REGISTER ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-register">
+<div class="auth-page-content">
+<div class="auth-card">
+<div class="auth-header">
+<div class="logo-icon" style="margin:0 auto 16px;width:48px;height:48px;border-radius:14px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+<h2>Crear Cuenta</h2>
+<p>Únete a la plataforma Nexum</p>
+</div>
+<div class="auth-body">
+<form class="auth-form" onsubmit="handleRegister(event)">
+<div class="form-group">
+<label class="form-label">Nombre Completo</label>
+<input type="text" class="form-input" id="regName" placeholder="Tu nombre completo" required>
+</div>
+<div class="form-group">
+<label class="form-label">Correo Electrónico</label>
+<input type="email" class="form-input" id="regEmail" placeholder="tu@correo.com" required>
+</div>
+<div class="form-group">
+<label class="form-label">Teléfono</label>
+<input type="tel" class="form-input" id="regPhone" placeholder="+52 55 1234 5678">
+</div>
+<div class="form-group">
+<label class="form-label">Contraseña</label>
+<input type="password" class="form-input" id="regPassword" placeholder="Mínimo 6 caracteres" required minlength="6">
+</div>
+<button type="submit" class="btn btn-primary auth-submit">Crear Cuenta</button>
+</form>
+<div class="auth-footer">¿Ya tienes cuenta? <a onclick="navigate('login')">Inicia sesión</a></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: DASHBOARD ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+<div class="dash-content" id="dashboardContent"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: ORDERS ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-orders">
+<div class="orders-content" id="ordersContent"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: WALLET ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-wallet">
+<div class="wallet-content" id="walletContent"></div>
+</div>
+
+<!-- ── FOOTER ── -->
 <footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-text">&copy; 2026 Nexum. Todos los derechos reservados. <a href="#">Aviso de Privacidad</a></div>
-    <div class="footer-brand">Powered by <strong>Synkdata</strong></div>
-  </div>
+<div class="footer-inner">
+<div class="footer-text">© 2026 Nexum. Todos los derechos reservados.</div>
+<div class="footer-brand">Powered by <strong>Synkdata</strong></div>
+</div>
 </footer>
 
+<!-- ── TOAST CONTAINER ── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const categories = [
+  { name: 'Actas y Certificados', slug: 'actas', icon: '📋' },
+  { name: 'Trámites Fiscales', slug: 'fiscales', icon: '💰' },
+  { name: 'IMSS e Infonavit', slug: 'imss', icon: '🏥' },
+  { name: 'Buró y Crédito', slug: 'creditos', icon: '🏦' },
+  { name: 'Permisos de Conducir', slug: 'conducir', icon: '🚗' },
+  { name: 'Licencias y Software', slug: 'licencias', icon: '💿' },
+  { name: 'Streaming e IPTV', slug: 'streaming', icon: '📺' },
+  { name: 'Identidad y CURP', slug: 'identidad', icon: '🪪' },
+  { name: 'Plataformas de Streaming', slug: 'plataformas', icon: '🎬' },
+  { name: 'Software y Herramientas', slug: 'software', icon: '🛠️' },
+  { name: 'OSINT e Inteligencia', slug: 'osint', icon: '🔍' }
+];
+
+const services = [
+  // Actas y Certificados (17)
+  { name: 'Certificado De No Deudor Alimentario', price: 80, deliveryTime: '10-45 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','curp'] },
+  { name: 'Acta de Defunción con Nº Cadena', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'actas', requiresData: ['folio_cadena'] },
+  { name: 'Acta de Defunción Folio', price: 30, deliveryTime: '10-15 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','fecha_defuncion'] },
+  { name: 'Acta de Defunción México (Lento)', price: 12, deliveryTime: '15-30 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','fecha_defuncion'] },
+  { name: 'Acta de Defunción México Solo (L-D)', price: 25, deliveryTime: '10-20 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Divorcio con Nº Cadena', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'actas', requiresData: ['folio_cadena'] },
+  { name: 'Acta de Divorcio Folio', price: 30, deliveryTime: '10-15 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','fecha'] },
+  { name: 'Acta de Divorcio México (Lento)', price: 12, deliveryTime: '15-30 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Divorcio México Solo (L-D)', price: 25, deliveryTime: '10-20 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Matrimonio con Nº Cadena', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'actas', requiresData: ['folio_cadena'] },
+  { name: 'Acta de Matrimonio Folio', price: 40, deliveryTime: '10-15 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','fecha'] },
+  { name: 'Acta de Matrimonio México (Lento)', price: 12, deliveryTime: '15-30 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Matrimonio México Solo (L-D)', price: 25, deliveryTime: '10-20 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Nacimiento con Nº Cadena', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'actas', requiresData: ['folio_cadena'] },
+  { name: 'Acta de Nacimiento Folio', price: 30, deliveryTime: '10-15 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Acta de Nacimiento México (Lento)', price: 12, deliveryTime: '15-30 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Nacimiento México Solo (L-D)', price: 25, deliveryTime: '10-20 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  // Trámites Fiscales (9)
+  { name: 'Alta Contribuyente sin Acudir', price: 700, deliveryTime: '15-25 Días', categorySlug: 'fiscales', requiresData: ['nombre','curp','rfc'] },
+  { name: 'Antecedentes No Penales Estatal (Reseteo)', price: 110, deliveryTime: '24-72 Hrs', categorySlug: 'fiscales', requiresData: ['nombre_completo','curp'] },
+  { name: 'Antecedentes No Penales Estatal (Primera Vez)', price: 100, deliveryTime: '1-24 Hrs', categorySlug: 'fiscales', requiresData: ['nombre_completo','curp'] },
+  { name: 'Antecedentes No Penales Federal Original', price: 280, deliveryTime: '2-3 Hrs', categorySlug: 'fiscales', requiresData: ['nombre_completo','curp'] },
+  { name: 'Cédula de Datos Fiscales', price: 40, deliveryTime: '10-45 MIN', categorySlug: 'fiscales', requiresData: ['rfc','curp'] },
+  { name: 'Constancia de No Afiliación al ISSTE', price: 15, deliveryTime: '10-15 MIN', categorySlug: 'fiscales', requiresData: ['nombre','curp'] },
+  { name: 'Opinión Cumplimiento Obligaciones Fiscales 32-D', price: 20, deliveryTime: '10-15 MIN', categorySlug: 'fiscales', requiresData: ['rfc'] },
+  { name: 'Generar CURP a RFC', price: 6, deliveryTime: '10-15 MIN', categorySlug: 'fiscales', requiresData: ['curp'] },
+  { name: 'Refacturación Registrada SAT', price: 90, deliveryTime: '10-15 MIN', categorySlug: 'fiscales', requiresData: ['rfc','uuid'] },
+  // IMSS e Infonavit (29)
+  { name: 'Asignación NSS IMSS', price: 20, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nombre_completo','curp'] },
+  { name: 'Aviso Retención Infonavit', price: 200, deliveryTime: '10-45 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Captura Promedio de Salario', price: 140, deliveryTime: '10-45 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Desbloqueo + Cambio Contraseña Infonavit', price: 100, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Desbloqueo Buró Infonavit (OCI)', price: 10, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Desvinculación Dispositivo Infonavit', price: 200, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Estado Cuenta Histórico Infonavit', price: 120, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Localizar Afore', price: 90, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nombre_completo','curp'] },
+  { name: 'Número Seguro Social IMSS', price: 100, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nombre_completo','curp'] },
+  { name: 'Precalificación Infonavit Bansefi', price: 16, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Precalificación Infonavit + Desbloqueo', price: 50, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Precalificación Infonavit Sistema (OCI)', price: 400, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Precalificación Mejoravit', price: 100, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Recibo CFE Solo Número Servicio', price: 190, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['numero_servicio'] },
+  { name: 'Registro Nuevo Infonavit', price: 120, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nombre_completo','curp','nss'] },
+  { name: 'Reporte Personalizado IMSS (RPCI)', price: 40, deliveryTime: '10-45 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Reseteo Infonavit', price: 40, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Resumen Movimientos Infonavit', price: 60, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Semanas Cotizadas Detalladas (Premium)', price: 110, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Semanas Cotizadas Sencilla (Premium)', price: 140, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDO de Pensión (Nómina)', price: 40, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDO de Pensión (Status)', price: 60, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDO de Pensión (Viudas)', price: 60, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDO Fechas Último Retiro', price: 150, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDO Promedio', price: 20, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDOS Completos', price: 340, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Vigencia (Premium)', price: 70, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Cambio Contraseña Mejoravit', price: 120, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Eliminación Cuenta Mejoravit', price: 60, deliveryTime: 'Lunes a Viernes', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  // Buró y Crédito (9)
+  { name: 'Buró de Crédito sin Datos Original', price: 160, deliveryTime: '2-24 Hrs', categorySlug: 'creditos', requiresData: ['nombre_completo','curp'] },
+  { name: 'CSF con CURP Persona Física Original', price: 140, deliveryTime: '10-15 MIN', categorySlug: 'creditos', requiresData: ['curp'] },
+  { name: 'CSF con CURP Verificable Express', price: 70, deliveryTime: '10-15 MIN', categorySlug: 'creditos', requiresData: ['curp'] },
+  { name: 'CSF con CURP Verificable Lento', price: 65, deliveryTime: '10-45 MIN', categorySlug: 'creditos', requiresData: ['curp'] },
+  { name: 'CSF con RFC e IDCIF', price: 20, deliveryTime: '10-15 MIN', categorySlug: 'creditos', requiresData: ['rfc'] },
+  { name: 'CSF Solo con CURP Clon', price: 30, deliveryTime: '10-15 MIN', categorySlug: 'creditos', requiresData: ['curp'] },
+  { name: 'CSF Persona Moral Original', price: 180, deliveryTime: '10-45 MIN', categorySlug: 'creditos', requiresData: ['rfc','idcif'] },
+  { name: 'Localizar IDCIF Express', price: 60, deliveryTime: '10-15 MIN', categorySlug: 'creditos', requiresData: ['nombre_completo'] },
+  { name: 'Localizar IDCIF Lento', price: 500, deliveryTime: '3 Hrs', categorySlug: 'creditos', requiresData: ['nombre_completo'] },
+  // Permisos de Conducir (9)
+  { name: 'Permiso Conducir sin Placa CDMX', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Edo. México', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Jalisco', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Oaxaca', price: 90, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Aguas Calientes', price: 80, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa San Luis Potosí', price: 80, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Copalillo Guerrero', price: 60, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Tlapa Guerrero', price: 80, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Huitzuco Guerrero', price: 180, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  // Licencias y Software (7)
+  { name: 'Licencia IBO Player Pro 1 Año', price: 30, deliveryTime: '24/7 Instant', categorySlug: 'licencias', requiresData: ['email','mac_dispositivo'] },
+  { name: 'Licencia Smart Player 1 Año', price: 8, deliveryTime: '24/7 Instant', categorySlug: 'licencias', requiresData: ['email','mac_dispositivo'] },
+  { name: 'Licencia Vivo Player 1 Año', price: 25, deliveryTime: '24/7 Instant', categorySlug: 'licencias', requiresData: ['email','mac_dispositivo'] },
+  { name: 'Eleventa Multicaja 5.20 Permanente', price: 160, deliveryTime: '10-15 MIN', categorySlug: 'licencias', requiresData: ['nombre','email','serie_equipo'] },
+  { name: 'Código Japishow Descargas Premium', price: 100, deliveryTime: '10-15 MIN', categorySlug: 'licencias', requiresData: ['email'] },
+  { name: 'Ibo Multi Player', price: 100, deliveryTime: '10-15 MIN', categorySlug: 'licencias', requiresData: ['email','mac_dispositivo'] },
+  { name: 'Multi Player', price: 5, deliveryTime: '10-15 MIN', categorySlug: 'licencias', requiresData: ['email','mac_dispositivo'] },
+  // Streaming e IPTV (18)
+  { name: 'Cuenta FlujoTV 1 Mes', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta FlujoTV 3 Meses', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta FlujoTV 6 Meses', price: 260, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta FlujoTV 12 Meses', price: 500, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta StellaTV 1 Mes', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta StellaTV 3 Meses', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta StellaTV 6 Meses', price: 260, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta StellaTV 12 Meses', price: 500, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta TeleLatino 1 Mes', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta TeleLatino 3 Meses', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta TeleLatino 6 Meses', price: 260, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta TeleLatino 12 Meses', price: 500, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta Oleada TV 1 Mes', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta Oleada TV 3 Meses', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta Oleada TV 6 Meses', price: 260, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta Oleada TV 12 Meses', price: 500, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'IPTV M327 Cuenta Nueva', price: 110, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'IPTV M327 Renovación', price: 55, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  // Identidad y CURP (1)
+  { name: 'Documento CURP Estado Emergencia', price: 10, deliveryTime: '10-15 MIN', categorySlug: 'identidad', requiresData: ['nombre_completo','fecha_nacimiento','entidad'] },
+  // Plataformas de Streaming (16)
+  { name: 'Netflix Cuenta Individual', price: 185, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Netflix Perfil Adicional', price: 55, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Disney+ Cuenta Individual', price: 110, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Disney+ Perfil Adicional', price: 50, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Spotify Cuenta Individual', price: 40, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Spotify Cuenta Premium', price: 110, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Prime Video Cuenta Individual', price: 75, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Prime Video Perfil Adicional', price: 20, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'ClaroVideo + Fox Premium', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'ClaroVideo + Fox Renovación', price: 35, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'ClaroVideo + Crunchyroll Premium', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'ClaroVideo + Crunchyroll Renovación', price: 35, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'HBO Max Cuenta Individual', price: 80, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'HBO Max Perfil Adicional', price: 30, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Amazon Music Individual', price: 35, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Amazon Music Anual', price: 85, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  // Software y Herramientas (6)
+  { name: 'Canva Pro Mensual', price: 45, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email'] },
+  { name: 'Canva Pro Anual', price: 120, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email'] },
+  { name: 'Punto de Venta Mensual', price: 160, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email','nombre'] },
+  { name: 'Punto de Venta Permanente', price: 200, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email','nombre'] },
+  { name: 'Sistema de Facturación Mensual', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email','nombre','rfc'] },
+  { name: 'Sistema de Facturación Renovación', price: 70, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email','rfc'] },
+  // OSINT e Inteligencia (6)
+  { name: 'Perfilamiento por Nombre Completo', price: 150, deliveryTime: '15-30 MIN', categorySlug: 'osint', requiresData: ['nombre_completo'] },
+  { name: 'Perfilamiento por Número de Teléfono', price: 120, deliveryTime: '15-30 MIN', categorySlug: 'osint', requiresData: ['telefono'] },
+  { name: 'Perfilamiento por Correo Electrónico', price: 100, deliveryTime: '15-30 MIN', categorySlug: 'osint', requiresData: ['email'] },
+  { name: 'Enriquecimiento y Búsqueda de Redes Sociales', price: 80, deliveryTime: '10-20 MIN', categorySlug: 'osint', requiresData: ['nombre_completo','telefono'] },
+  { name: 'Análisis de Riesgo y Búsqueda en Listas Negras', price: 200, deliveryTime: '20-45 MIN', categorySlug: 'osint', requiresData: ['nombre_completo','curp'] },
+  { name: 'Antecedentes Penales Estatales en Tiempo Real', price: 250, deliveryTime: '30-60 MIN', categorySlug: 'osint', requiresData: ['nombre_completo','curp','entidad'] }
+];
+
+const fieldLabels = {
+  nombre_completo: 'Nombre Completo',
+  curp: 'CURP',
+  folio_cadena: 'Folio Cadena',
+  fecha_defuncion: 'Fecha de Defunción',
+  fecha: 'Fecha',
+  fecha_nacimiento: 'Fecha de Nacimiento',
+  nombre: 'Nombre',
+  rfc: 'RFC',
+  uuid: 'UUID / Folio Fiscal',
+  nss: 'Número de Seguro Social (NSS)',
+  numero_servicio: 'Número de Servicio CFE',
+  idcif: 'IDCIF',
+  email: 'Correo Electrónico',
+  mac_dispositivo: 'MAC del Dispositivo',
+  serie_equipo: 'Serie del Equipo',
+  telefono: 'Número de Teléfono',
+  entidad: 'Entidad Federativa'
+};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let currentPage = 'home';
+let activeFilter = 'todos';
+let currentDetailService = null;
+
+// ═══════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════
+function getCategory(slug) {
+  return categories.find(c => c.slug === slug) || { name: slug, icon: '📄', slug };
+}
+function getServiceCount(slug) {
+  return services.filter(s => s.categorySlug === slug).length;
+}
+function getUser() {
+  try { return JSON.parse(localStorage.getItem('nexum_user')); } catch { return null; }
+}
+function setUser(u) { localStorage.setItem('nexum_user', JSON.stringify(u)); }
+function clearUser() { localStorage.removeItem('nexum_user'); }
+function getOrders() {
+  try { return JSON.parse(localStorage.getItem('nexum_orders')) || []; } catch { return []; }
+}
+function saveOrders(o) { localStorage.setItem('nexum_orders', JSON.stringify(o)); }
+function getTransactions() {
+  try { return JSON.parse(localStorage.getItem('nexum_transactions')) || []; } catch { return []; }
+}
+function saveTransactions(t) { localStorage.setItem('nexum_transactions', JSON.stringify(t)); }
+
+function getInputType(field) {
+  if (field.startsWith('fecha')) return 'date';
+  if (field === 'email') return 'email';
+  if (field === 'telefono') return 'tel';
+  return 'text';
+}
+
+function getPlaceholder(field) {
+  const p = {
+    nombre_completo: 'Ej: Juan Pérez García',
+    curp: 'Ej: PEGJ800101HDFRGA09',
+    folio_cadena: 'Ingresa el folio cadena',
+    fecha_defuncion: '', fecha: '', fecha_nacimiento: '',
+    nombre: 'Ej: Juan Pérez',
+    rfc: 'Ej: PEGJ800101XXX',
+    uuid: 'Ej: 12345678-1234-1234-1234-123456789012',
+    nss: 'Ej: 12345678901',
+    numero_servicio: 'Ej: 123456789012',
+    idcif: 'Ingresa el IDCIF',
+    email: 'Ej: tu@correo.com',
+    mac_dispositivo: 'Ej: AA:BB:CC:DD:EE:FF',
+    serie_equipo: 'Ingresa la serie del equipo',
+    telefono: 'Ej: +52 55 1234 5678',
+    entidad: 'Ej: Ciudad de México'
+  };
+  return p[field] || '';
+}
+
+function formatDate(d) {
+  return new Date(d).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const icons = {
+    success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+  };
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span class="toast-icon">${icons[type]}</span><span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add('removing');
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function navigate(page, data) {
+  document.querySelectorAll('.page').forEach(p => { p.classList.remove('active'); });
+  currentPage = page;
+
+  if (page === 'detail' && data) {
+    currentDetailService = data;
+    renderDetail(data);
+  }
+  if (page === 'services') {
+    renderServicesPage();
+  }
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'orders') renderOrders();
+  if (page === 'wallet') renderWallet();
+
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeMobileNavForce();
+  closeUserMenu();
+}
+
+// ═══════════════════════════════════════════
+// NAVBAR UI
+// ═══════════════════════════════════════════
+function updateNav() {
+  const user = getUser();
+  const authBtns = document.getElementById('authBtns');
+  const userMenu = document.getElementById('userMenu');
+  const walletPill = document.getElementById('walletPill');
+  const walletAmount = document.getElementById('walletAmount');
+
+  if (user) {
+    authBtns.style.display = 'none';
+    userMenu.style.display = 'block';
+    walletPill.style.display = 'flex';
+    walletAmount.textContent = '$' + user.balance;
+    document.getElementById('navUserName').textContent = user.name.split(' ')[0];
+  } else {
+    authBtns.style.display = 'flex';
+    userMenu.style.display = 'none';
+    walletPill.style.display = 'none';
+  }
+  updateMobileNav();
+}
+
+function toggleUserMenu() {
+  document.getElementById('userDropdown').classList.toggle('open');
+}
+function closeUserMenu() {
+  document.getElementById('userDropdown').classList.remove('open');
+}
+
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+function closeMobileNav(e) {
+  if (e.target === document.getElementById('mobileNav')) {
+    document.getElementById('mobileNav').classList.remove('open');
+  }
+}
+function closeMobileNavForce() {
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+function updateMobileNav() {
+  const user = getUser();
+  const c = document.getElementById('mobileNavContent');
+  let html = `<div class="mobile-nav-link" onclick="navigate('home');closeMobileNavForce()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Inicio</div>`;
+  html += `<div class="mobile-nav-link" onclick="navigate('services');closeMobileNavForce()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Servicios</div>`;
+  if (user) {
+    html += `<div class="mobile-nav-divider"></div>`;
+    html += `<div class="mobile-nav-link" onclick="navigate('dashboard');closeMobileNavForce()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</div>`;
+    html += `<div class="mobile-nav-link" onclick="navigate('orders');closeMobileNavForce()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Mis Pedidos</div>`;
+    html += `<div class="mobile-nav-link" onclick="navigate('wallet');closeMobileNavForce()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Monedero</div>`;
+    html += `<div class="mobile-nav-divider"></div>`;
+    html += `<div class="mobile-nav-link" onclick="logout();closeMobileNavForce()" style="color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Cerrar Sesión</div>`;
+  } else {
+    html += `<div class="mobile-nav-divider"></div>`;
+    html += `<div class="mobile-nav-link" onclick="navigate('login');closeMobileNavForce()">Iniciar Sesión</div>`;
+    html += `<div class="mobile-nav-link" onclick="navigate('register');closeMobileNavForce()">Registrarse</div>`;
+  }
+  c.innerHTML = html;
+}
+
+// Close dropdown on outside click
+document.addEventListener('click', function(e) {
+  const um = document.getElementById('userMenu');
+  if (um.style.display !== 'none' && !um.contains(e.target)) {
+    closeUserMenu();
+  }
+});
+
+// ═══════════════════════════════════════════
+// HOME PAGE
+// ═══════════════════════════════════════════
+function renderHome() {
+  // Categories grid
+  const grid = document.getElementById('homeCatGrid');
+  grid.innerHTML = categories.map(c => `
+    <div class="cat-card" onclick="navigate('services');setTimeout(()=>setCategoryFilter('${c.slug}'),100)">
+      <div class="cat-icon">${c.icon}</div>
+      <div class="cat-info"><div class="cat-name">${c.name}</div><div class="cat-count">${getServiceCount(c.slug)} servicios</div></div>
+    </div>
+  `).join('');
+
+  // Featured (6 diverse services)
+  const featured = [services[0], services[27], services[57], services[75], services[95], services[121]];
+  const fGrid = document.getElementById('featuredGrid');
+  fGrid.innerHTML = featured.map(s => renderServiceCard(s)).join('');
+}
+
+function renderServiceCard(s) {
+  const cat = getCategory(s.categorySlug);
+  return `<div class="svc-card" onclick="navigate('detail',${services.indexOf(s)})">
+    <div class="svc-card-top">
+      <span class="svc-cat-badge">${cat.icon} ${cat.name}</span>
+      <span class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;display:inline;vertical-align:-1px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${s.deliveryTime}</span>
+    </div>
+    <div class="svc-name">${s.name}</div>
+    <div class="svc-bottom">
+      <div class="svc-price">$${s.price} <small>MXN</small></div>
+      <button class="btn btn-primary btn-sm">Ver Detalle</button>
+    </div>
+  </div>`;
+}
+
+function handleHeroSearch(val) {
+  if (val.trim().length >= 2) {
+    navigate('services');
+    setTimeout(() => {
+      document.getElementById('svcSearchInput').value = val;
+      filterServices();
+    }, 100);
+  }
+}
+
+// ═══════════════════════════════════════════
+// SERVICES PAGE
+// ═══════════════════════════════════════════
+function renderServicesPage() {
+  // Filter pills
+  const pills = document.getElementById('filterPills');
+  let pillsHtml = `<button class="filter-pill ${activeFilter==='todos'?'active':''}" onclick="setCategoryFilter('todos')">Todos</button>`;
+  categories.forEach(c => {
+    pillsHtml += `<button class="filter-pill ${activeFilter===c.slug?'active':''}" onclick="setCategoryFilter('${c.slug}')">${c.icon} ${c.name}</button>`;
+  });
+  pills.innerHTML = pillsHtml;
+  filterServices();
+}
+
+function setCategoryFilter(slug) {
+  activeFilter = slug;
+  renderServicesPage();
+}
+
+function filterServices() {
+  const search = (document.getElementById('svcSearchInput').value || '').toLowerCase();
+  let filtered = services;
+  if (activeFilter !== 'todos') {
+    filtered = filtered.filter(s => s.categorySlug === activeFilter);
+  }
+  if (search) {
+    filtered = filtered.filter(s => s.name.toLowerCase().includes(search));
+  }
+  const grid = document.getElementById('svcGrid');
+  const info = document.getElementById('svcResultsInfo');
+  const noResults = document.getElementById('noResults');
+
+  info.innerHTML = `Mostrando <strong>${filtered.length}</strong> de <strong>${services.length}</strong> servicios`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    noResults.style.display = 'block';
+  } else {
+    noResults.style.display = 'none';
+    grid.innerHTML = filtered.map(s => renderServiceCard(s)).join('');
+  }
+
+  // Update pills
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  const allPills = document.querySelectorAll('.filter-pill');
+  if (activeFilter === 'todos') {
+    allPills[0].classList.add('active');
+  } else {
+    allPills.forEach(p => {
+      if (p.textContent.includes(getCategory(activeFilter).name)) p.classList.add('active');
+    });
+  }
+}
+
+// ═══════════════════════════════════════════
+// SERVICE DETAIL
+// ═══════════════════════════════════════════
+function renderDetail(idx) {
+  const s = services[idx];
+  if (!s) return;
+  const cat = getCategory(s.categorySlug);
+  const user = getUser();
+  const card = document.getElementById('detailCard');
+
+  let html = `
+    <div class="detail-header">
+      <div class="detail-meta">
+        <span class="detail-category">${cat.icon} ${cat.name}</span>
+        <span class="detail-delivery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${s.deliveryTime}</span>
+      </div>
+      <h1 class="detail-name">${s.name}</h1>
+      <div class="detail-price"><small>$</small>${s.price} <small>MXN</small></div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Datos Requeridos</div>`;
+
+  if (!user) {
+    html += `<div class="info-banner blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Debes <a onclick="navigate('login')">iniciar sesión</a> para solicitar este trámite.</span></div>`;
+  } else {
+    html += `<div class="info-banner green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Saldo disponible: <strong>$${user.balance} MXN</strong></span></div>`;
+  }
+
+  html += `<form id="orderForm" onsubmit="return handleOrder(event, ${idx})">`;
+  s.requiresData.forEach(f => {
+    const label = fieldLabels[f] || f;
+    const type = getInputType(f);
+    const ph = getPlaceholder(f);
+    html += `<div class="form-group">
+      <label class="form-label">${label}<span class="required">*</span></label>
+      <input type="${type}" class="form-input" id="field_${f}" placeholder="${ph}" ${type==='date'?'required':''}>
+    </div>`;
+  });
+
+  if (user) {
+    html += `<div class="order-section">
+      <button type="submit" class="order-btn">Solicitar Trámite — $${s.price} MXN</button>
+    </div>`;
+  } else {
+    html += `<div class="order-section">
+      <button type="button" class="order-btn" disabled>Inicia sesión para solicitar</button>
+    </div>`;
+  }
+  html += `</form></div>`;
+  card.innerHTML = html;
+}
+
+function handleOrder(e, idx) {
+  e.preventDefault();
+  const user = getUser();
+  if (!user) { showToast('Debes iniciar sesión', 'error'); return false; }
+  const s = services[idx];
+  let valid = true;
+  let data = {};
+  s.requiresData.forEach(f => {
+    const input = document.getElementById('field_' + f);
+    const val = input.value.trim();
+    if (!val) {
+      input.classList.add('error');
+      valid = false;
+    } else {
+      input.classList.remove('error');
+      data[f] = val;
+    }
+  });
+  if (!valid) { showToast('Por favor completa todos los campos requeridos', 'error'); return false; }
+  if (user.balance < s.price) { showToast('Saldo insuficiente. Recarga tu monedero.', 'error'); return false; }
+
+  // Create order
+  const order = {
+    id: 'NXM-' + Date.now().toString(36).toUpperCase(),
+    serviceName: s.name,
+    price: s.price,
+    status: 'pendiente',
+    date: new Date().toISOString(),
+    data: data
+  };
+  const orders = getOrders();
+  orders.unshift(order);
+  saveOrders(orders);
+
+  // Deduct balance
+  user.balance -= s.price;
+  setUser(user);
+
+  // Transaction
+  const txns = getTransactions();
+  txns.unshift({ type: 'debit', desc: s.name, amount: s.price, date: new Date().toISOString() });
+  saveTransactions(txns);
+
+  updateNav();
+  showToast('¡Pedido realizado con éxito! Tu trámite está en proceso.', 'success');
+
+  // Reset form
+  document.getElementById('orderForm').reset();
+  return false;
+}
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  // Check stored users
+  try {
+    const users = JSON.parse(localStorage.getItem('nexum_users')) || [];
+    const found = users.find(u => u.email === email && u.password === password);
+    if (found) {
+      setUser({ name: found.name, email: found.email, phone: found.phone, balance: found.balance });
+      updateNav();
+      showToast('Bienvenido de vuelta, ' + found.name.split(' ')[0] + '!', 'success');
+      navigate('home');
+      return;
+    }
+  } catch {}
+
+  // Demo account
+  if (email === 'demo@nexum.io' && password === 'demo123') {
+    setUser({ name: 'Usuario Demo', email: 'demo@nexum.io', phone: '+52 55 1234 5678', balance: 500 });
+    updateNav();
+    showToast('Bienvenido al modo demo. Tienes $500 de saldo.', 'success');
+    navigate('home');
+    return;
+  }
+
+  showToast('Credenciales incorrectas. Verifica tu correo y contraseña.', 'error');
+}
+
+function handleRegister(e) {
+  e.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const password = document.getElementById('regPassword').value;
+
+  // Store user
+  const users = JSON.parse(localStorage.getItem('nexum_users') || '[]');
+  if (users.find(u => u.email === email)) {
+    showToast('Ya existe una cuenta con ese correo.', 'error');
+    return;
+  }
+  const newUser = { name, email, phone, password, balance: 0 };
+  users.push(newUser);
+  localStorage.setItem('nexum_users', JSON.stringify(users));
+
+  // Auto-login
+  setUser({ name, email, phone, balance: 0 });
+  updateNav();
+  showToast('Cuenta creada exitosamente. Recarga tu saldo para comenzar.', 'success');
+  navigate('home');
+}
+
+function logout() {
+  clearUser();
+  updateNav();
+  showToast('Sesión cerrada correctamente.', 'info');
+  navigate('home');
+}
+
+// ═══════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════
+function renderDashboard() {
+  const user = getUser();
+  if (!user) { navigate('login'); return; }
+  const orders = getOrders();
+  const c = document.getElementById('dashboardContent');
+
+  const recentOrders = orders.slice(0, 5);
+  let ordersHtml = '';
+  if (recentOrders.length === 0) {
+    ordersHtml = '<div class="empty-orders"><p>Aún no tienes pedidos</p><a onclick="navigate(\'services\')">Explorar servicios</a></div>';
+  } else {
+    ordersHtml = recentOrders.map(o => {
+      const statusClass = o.status === 'completado' ? 'completado' : o.status === 'procesando' ? 'procesando' : 'pendiente';
+      const statusLabel = o.status.charAt(0).toUpperCase() + o.status.slice(1);
+      return `<div class="order-item">
+        <div class="order-item-header">
+          <div class="order-item-left">
+            <div class="order-item-name">${o.serviceName}</div>
+            <div class="order-item-meta"><span>${o.id}</span><span>${formatDate(o.date)}</span></div>
+          </div>
+          <div class="order-item-right">
+            <span class="order-status ${statusClass}">${statusLabel}</span>
+            <span class="order-item-price">$${o.price}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  c.innerHTML = `
+    <div class="dash-welcome"><h1>Hola, ${user.name.split(' ')[0]} 👋</h1><p>Resumen de tu actividad en Nexum</p></div>
+    <div class="dash-stats">
+      <div class="dash-stat-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Saldo</h3><div class="value purple">$${user.balance}</div></div>
+      <div class="dash-stat-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Pedidos</h3><div class="value">${orders.length}</div></div>
+      <div class="dash-stat-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Total Gastado</h3><div class="value green">$${orders.reduce((a,b)=>a+b.price,0)}</div></div>
+    </div>
+    <div class="dash-section">
+      <div class="dash-section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Pedidos Recientes</div>
+      ${ordersHtml}
+      ${orders.length > 5 ? `<div style="text-align:center;margin-top:16px"><a class="btn btn-secondary" onclick="navigate('orders')">Ver todos los pedidos</a></div>` : ''}
+    </div>
+    <div class="dash-section">
+      <div class="dash-section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Acciones Rápidas</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" onclick="navigate('services')">Explorar Servicios</a>
+        <a class="btn btn-green" onclick="navigate('wallet')">Recargar Saldo</a>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════
+// ORDERS PAGE
+// ═══════════════════════════════════════════
+function renderOrders() {
+  const user = getUser();
+  if (!user) { navigate('login'); return; }
+  const orders = getOrders();
+  const c = document.getElementById('ordersContent');
+
+  let html = '<h1>Mis Pedidos</h1>';
+  if (orders.length === 0) {
+    html += '<div class="empty-orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><p>Aún no has realizado ningún pedido.</p><a onclick="navigate(\'services\')">Explorar servicios →</a></div>';
+  } else {
+    orders.forEach((o, i) => {
+      const statusClass = o.status === 'completado' ? 'completado' : o.status === 'procesando' ? 'procesando' : 'pendiente';
+      const statusLabel = o.status.charAt(0).toUpperCase() + o.status.slice(1);
+      let dataHtml = '';
+      if (o.data) {
+        dataHtml = '<div class="order-data-grid">';
+        Object.entries(o.data).forEach(([k,v]) => {
+          dataHtml += `<div class="order-data-item"><div class="label">${fieldLabels[k] || k}</div><div class="val">${v}</div></div>`;
+        });
+        dataHtml += '</div>';
+      }
+      html += `<div class="order-item" id="order-${i}">
+        <div class="order-item-header" onclick="toggleOrder(${i})">
+          <div class="order-item-left">
+            <div class="order-item-name">${o.serviceName}</div>
+            <div class="order-item-meta"><span>${o.id}</span><span>${formatDate(o.date)}</span></div>
+          </div>
+          <div class="order-item-right">
+            <span class="order-status ${statusClass}">${statusLabel}</span>
+            <span class="order-item-price">$${o.price}</span>
+            <span class="order-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </div>
+        </div>
+        <div class="order-item-body">${dataHtml}</div>
+      </div>`;
+    });
+  }
+  c.innerHTML = html;
+}
+
+function toggleOrder(i) {
+  const el = document.getElementById('order-' + i);
+  el.classList.toggle('expanded');
+}
+
+// ═══════════════════════════════════════════
+// WALLET
+// ═══════════════════════════════════════════
+function renderWallet() {
+  const user = getUser();
+  if (!user) { navigate('login'); return; }
+  const txns = getTransactions();
+  const c = document.getElementById('walletContent');
+
+  let txHtml = '';
+  if (txns.length === 0) {
+    txHtml = '<p style="font-size:14px;color:var(--text-muted);text-align:center;padding:20px">No hay transacciones aún.</p>';
+  } else {
+    txns.forEach(t => {
+      const isCredit = t.type === 'credit';
+      txHtml += `<div class="tx-item">
+        <div class="tx-left">
+          <div class="tx-icon ${isCredit?'credit':'debit'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${isCredit?'<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>':'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 5 12 12 19"/>'}</svg></div>
+          <div class="tx-info"><div class="tx-desc">${t.desc}</div><div class="tx-date">${formatDate(t.date)}</div></div>
+        </div>
+        <div class="tx-amount ${isCredit?'credit':'debit'}">${isCredit?'+':'-'}$${t.amount}</div>
+      </div>`;
+    });
+  }
+
+  c.innerHTML = `
+    <h1>Monedero</h1>
+    <div class="wallet-balance-card">
+      <div class="wallet-balance-label">Saldo Disponible</div>
+      <div class="wallet-balance-amount"><small>$</small>${user.balance}</div>
+    </div>
+    <div class="wallet-section">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>Recargar Saldo</h3>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px">Realiza tu depósito bancario y sube tu comprobante para recargar tu saldo.</p>
+      <div class="bank-info">
+        <p><strong>Banco:</strong> Banco Nacional de México</p>
+        <p><strong>CLABE:</strong> •••• •••• •••• ••••</p>
+        <p><strong>Beneficiario:</strong> Nexum Digital S.A. de C.V.</p>
+        <p><strong>Referencia:</strong> Tu correo de registro</p>
+        <p><strong>Concepto:</strong> Recarga de saldo Nexum</p>
+      </div>
+    </div>
+    <div class="wallet-section">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Subir Comprobante</h3>
+      <div class="upload-area" onclick="simulateUpload()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <p>Arrastra tu comprobante aquí o <span>haz clic para seleccionar</span></p>
+        <p style="font-size:12px;margin-top:4px;color:var(--text-muted)">PDF, JPG, PNG (Máx. 5MB)</p>
+      </div>
+    </div>
+    <div class="wallet-section">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Historial de Transacciones</h3>
+      <div class="tx-list">${txHtml}</div>
+    </div>
+  `;
+}
+
+function simulateUpload() {
+  const user = getUser();
+  const amounts = [100, 200, 300, 500, 1000];
+  const amount = amounts[Math.floor(Math.random() * amounts.length)];
+  user.balance += amount;
+  setUser(user);
+  const txns = getTransactions();
+  txns.unshift({ type: 'credit', desc: 'Recarga de saldo', amount: amount, date: new Date().toISOString() });
+  saveTransactions(txns);
+  updateNav();
+  showToast(`Comprobante recibido. Se agregaron $${amount} a tu saldo.`, 'success');
+  renderWallet();
+}
+
+// ═══════════════════════════════════════════
+// SIMULATE ORDER STATUS CHANGES
+// ═══════════════════════════════════════════
+function simulateStatusUpdate() {
+  const orders = getOrders();
+  let changed = false;
+  orders.forEach(o => {
+    if (o.status === 'pendiente' && Math.random() > 0.6) {
+      o.status = 'procesando';
+      changed = true;
+    } else if (o.status === 'procesando' && Math.random() > 0.7) {
+      o.status = 'completado';
+      changed = true;
+    }
+  });
+  if (changed) {
+    saveOrders(orders);
+  }
+}
+setInterval(simulateStatusUpdate, 15000);
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+function init() {
+  renderHome();
+  updateNav();
+  navigate('home');
+}
+init();
+</script>
 </body>
 </html>
