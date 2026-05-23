@@ -763,6 +763,7 @@ const fieldLabels = {
 let currentPage = 'home';
 let activeFilter = 'todos';
 let currentDetailService = null;
+let selectedRechargeAmount = null;
 
 // ═══════════════════════════════════════════
 // HELPERS
@@ -881,7 +882,7 @@ function updateNav() {
     authBtns.style.display = 'none';
     userMenu.style.display = 'block';
     walletPill.style.display = 'flex';
-    walletAmount.textContent = '$' + user.balance;
+    walletAmount.textContent = '$' + user.balance.toLocaleString() + ' MXN';
     document.getElementById('navUserName').textContent = user.name.split(' ')[0];
   } else {
     authBtns.style.display = 'flex';
@@ -1061,7 +1062,7 @@ function renderDetail(idx) {
   if (!user) {
     html += `<div class="info-banner blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Debes <a onclick="navigate('login')">iniciar sesión</a> para solicitar este trámite.</span></div>`;
   } else {
-    html += `<div class="info-banner green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Saldo disponible: <strong>$${user.balance} MXN</strong></span></div>`;
+    html += `<div class="info-banner green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Saldo disponible: <strong>$${user.balance.toLocaleString()} MXN</strong></span></div>`;
   }
 
   html += `<form id="orderForm" onsubmit="return handleOrder(event, ${idx})">`;
@@ -1107,7 +1108,7 @@ function handleOrder(e, idx) {
     }
   });
   if (!valid) { showToast('Por favor completa todos los campos requeridos', 'error'); return false; }
-  if (user.balance < s.price) { showToast('Saldo insuficiente. Recarga tu monedero.', 'error'); return false; }
+  if (user.balance < s.price) { showToast('Saldo insuficiente. Recarga tu monedero (monto mínimo: $250 MXN).', 'error'); return false; }
 
   // Create order
   const order = {
@@ -1238,9 +1239,9 @@ function renderDashboard() {
   c.innerHTML = `
     <div class="dash-welcome"><h1>Hola, ${user.name.split(' ')[0]} 👋</h1><p>Resumen de tu actividad en Nexum</p></div>
     <div class="dash-stats">
-      <div class="dash-stat-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Saldo</h3><div class="value purple">$${user.balance}</div></div>
+      <div class="dash-stat-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Saldo</h3><div class="value purple">$${user.balance.toLocaleString()} MXN</div></div>
       <div class="dash-stat-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Pedidos</h3><div class="value">${orders.length}</div></div>
-      <div class="dash-stat-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Total Gastado</h3><div class="value green">$${orders.reduce((a,b)=>a+b.price,0)}</div></div>
+      <div class="dash-stat-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Total Gastado</h3><div class="value green">$${orders.reduce((a,b)=>a+b.price,0).toLocaleString()} MXN</div></div>
     </div>
     <div class="dash-section">
       <div class="dash-section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Pedidos Recientes</div>
@@ -1325,7 +1326,7 @@ function renderWallet() {
           <div class="tx-icon ${isCredit?'credit':'debit'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${isCredit?'<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>':'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 5 12 12 19"/>'}</svg></div>
           <div class="tx-info"><div class="tx-desc">${t.desc}</div><div class="tx-date">${formatDate(t.date)}</div></div>
         </div>
-        <div class="tx-amount ${isCredit?'credit':'debit'}">${isCredit?'+':'-'}$${t.amount}</div>
+        <div class="tx-amount ${isCredit?'credit':'debit'}">${isCredit?'+':'-'}$${t.amount.toLocaleString()} MXN</div>
       </div>`;
     });
   }
@@ -1334,17 +1335,24 @@ function renderWallet() {
     <h1>Monedero</h1>
     <div class="wallet-balance-card">
       <div class="wallet-balance-label">Saldo Disponible</div>
-      <div class="wallet-balance-amount"><small>$</small>${user.balance}</div>
+      <div class="wallet-balance-amount"><small>$</small>${user.balance.toLocaleString()} <small>MXN</small></div>
     </div>
     <div class="wallet-section">
       <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>Recargar Saldo</h3>
-      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px">Realiza tu depósito bancario y sube tu comprobante para recargar tu saldo.</p>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px">Realiza tu transferencia a la siguiente cuenta:</p>
       <div class="bank-info">
-        <p><strong>Banco:</strong> Banco Nacional de México</p>
-        <p><strong>CLABE:</strong> •••• •••• •••• ••••</p>
-        <p><strong>Beneficiario:</strong> Nexum Digital S.A. de C.V.</p>
-        <p><strong>Referencia:</strong> Tu correo de registro</p>
-        <p><strong>Concepto:</strong> Recarga de saldo Nexum</p>
+        <p><strong>Banco:</strong> SANTANDER</p>
+        <p><strong>CLABE:</strong> 0146 1014 0229 4278 94</p>
+        <p><strong>Titular:</strong> EVANGELINA GARCIA</p>
+        <p><strong>Concepto:</strong> PANELTRAMITES</p>
+        <p style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light)"><strong style="color:var(--primary)">Monto mínimo de recarga: $250.00 MXN</strong></p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:16px">
+        <button class="btn btn-secondary btn-sm recharge-opt" onclick="selectRechargeAmount(250,this)">$250</button>
+        <button class="btn btn-secondary btn-sm recharge-opt" onclick="selectRechargeAmount(500,this)">$500</button>
+        <button class="btn btn-secondary btn-sm recharge-opt" onclick="selectRechargeAmount(1000,this)">$1,000</button>
+        <button class="btn btn-secondary btn-sm recharge-opt" onclick="selectRechargeAmount(2000,this)">$2,000</button>
+        <button class="btn btn-secondary btn-sm recharge-opt" onclick="selectRechargeAmount(5000,this)">$5,000</button>
       </div>
     </div>
     <div class="wallet-section">
@@ -1362,17 +1370,29 @@ function renderWallet() {
   `;
 }
 
+function selectRechargeAmount(amount, btn) {
+  selectedRechargeAmount = amount;
+  document.querySelectorAll('.recharge-opt').forEach(b => {
+    b.classList.remove('btn-primary');
+    b.classList.add('btn-secondary');
+  });
+  btn.classList.remove('btn-secondary');
+  btn.classList.add('btn-primary');
+  showToast(`Monto seleccionado: $${amount.toLocaleString()} MXN`, 'info');
+}
+
 function simulateUpload() {
   const user = getUser();
-  const amounts = [100, 200, 300, 500, 1000];
-  const amount = amounts[Math.floor(Math.random() * amounts.length)];
+  const amounts = [250, 500, 1000, 2000, 5000];
+  const amount = selectedRechargeAmount || amounts[Math.floor(Math.random() * amounts.length)];
   user.balance += amount;
   setUser(user);
   const txns = getTransactions();
   txns.unshift({ type: 'credit', desc: 'Recarga de saldo', amount: amount, date: new Date().toISOString() });
   saveTransactions(txns);
   updateNav();
-  showToast(`Comprobante recibido. Se agregaron $${amount} a tu saldo.`, 'success');
+  selectedRechargeAmount = null;
+  showToast(`Comprobante recibido. Se agregaron $${amount.toLocaleString()} MXN a tu saldo.`, 'success');
   renderWallet();
 }
 
