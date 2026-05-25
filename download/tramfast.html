@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TramFast - Plataforma de Trámites Digitales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--primary:#7c3aed;--primary-light:#a78bfa;--primary-dark:#5b21b6;--primary-rgb:124,58,237;
+--accent:#c026d3;--accent-light:#e879f9;--accent-rgb:192,38,211;
+--bg:#ffffff;--bg-soft:#f8f7ff;--bg-card:#ffffff;
+--text:#1e1b4b;--text-secondary:#4b5563;--text-muted:#9ca3af;
+--border:#e5e7eb;--border-light:#f3f4f6;
+--shadow-sm:0 1px 2px rgba(var(--primary-rgb),0.04);
+--shadow-md:0 4px 16px rgba(var(--primary-rgb),0.06);
+--shadow-lg:0 8px 32px rgba(var(--primary-rgb),0.08);
+--shadow-xl:0 16px 48px rgba(var(--primary-rgb),0.10);
+--radius:12px;--radius-lg:16px;--radius-xl:20px;
+--green:#10b981;--green-bg:#ecfdf5;--green-border:#a7f3d0;
+--red:#ef4444;--red-bg:#fef2f2;--red-border:#fecaca;
+--blue:#3b82f6;--blue-bg:#eff6ff;--blue-border:#bfdbfe;
+--yellow:#f59e0b;--yellow-bg:#fffbeb;--yellow-border:#fde68a;
+--transition:0.2s ease;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+input{font-family:inherit}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;opacity:0;transition:opacity 0.3s ease}
+.page.active{display:block;opacity:1}
+
+/* ── NAVBAR ── */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-light);padding:0 24px}
+.navbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(var(--primary-rgb),0.3)}
+.logo-icon svg{width:20px;height:20px}
+.logo-text{font-size:20px;font-weight:800;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;color:var(--text-secondary);font-size:14px;font-weight:500;transition:all var(--transition);cursor:pointer}
+.nav-link:hover{color:var(--primary);background:rgba(var(--primary-rgb),0.06)}
+.nav-link svg{width:16px;height:16px}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.wallet-pill{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;background:var(--green-bg);border:1px solid var(--green-border);font-size:13px;font-weight:700;color:#065f46;cursor:pointer;transition:all var(--transition)}
+.wallet-pill:hover{background:#d1fae5}
+.wallet-pill svg{width:14px;height:14px}
+.user-menu{position:relative}
+.user-btn{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:transparent;border:1px solid var(--border);font-size:14px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:all var(--transition)}
+.user-btn:hover{border-color:var(--primary-light);color:var(--primary)}
+.user-btn svg{width:16px;height:16px}
+.user-dropdown{position:absolute;top:calc(100% + 8px);right:0;width:220px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);padding:8px;display:none;z-index:110}
+.user-dropdown.open{display:block}
+.user-dropdown-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:all var(--transition)}
+.user-dropdown-item:hover{background:rgba(var(--primary-rgb),0.06);color:var(--primary)}
+.user-dropdown-item svg{width:16px;height:16px}
+.user-dropdown-divider{height:1px;background:var(--border-light);margin:6px 8px}
+.user-dropdown-item.danger{color:var(--red)}
+.user-dropdown-item.danger:hover{background:var(--red-bg);color:var(--red)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all var(--transition)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:var(--radius);font-size:14px;font-weight:600;border:none;cursor:pointer;transition:all var(--transition)}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;box-shadow:0 2px 12px rgba(var(--primary-rgb),0.3)}
+.btn-primary:hover{box-shadow:0 4px 20px rgba(var(--primary-rgb),0.4);transform:translateY(-1px)}
+.btn-secondary{background:var(--bg);color:var(--text-secondary);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--primary-light);color:var(--primary);background:rgba(var(--primary-rgb),0.04)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 2px 12px rgba(16,185,129,0.3)}
+.btn-green:hover{box-shadow:0 4px 20px rgba(16,185,129,0.4);transform:translateY(-1px)}
+.btn-white{background:#fff;color:var(--primary);font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,0.1)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15)}
+.btn-sm{padding:7px 14px;font-size:13px;border-radius:10px}
+.btn-lg{padding:14px 36px;font-size:16px;border-radius:14px}
+.btn-block{width:100%}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+/* ── HERO ── */
+.hero{position:relative;padding:80px 24px 60px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(var(--primary-rgb),0.08) 0%,rgba(var(--accent-rgb),0.04) 40%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:100px;background:rgba(var(--primary-rgb),0.08);border:1px solid rgba(var(--primary-rgb),0.15);color:var(--primary);font-size:13px;font-weight:600;margin-bottom:28px;position:relative}
+.hero-badge svg{width:16px;height:16px}
+.hero h1{font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.15;letter-spacing:-1.5px;color:var(--text);margin-bottom:20px;position:relative}
+.hero h1 span{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:18px;color:var(--text-secondary);max-width:560px;margin:0 auto 36px;line-height:1.7;position:relative}
+.hero-search{max-width:560px;margin:0 auto 24px;position:relative}
+.hero-search input{width:100%;padding:18px 20px 18px 52px;border-radius:var(--radius-xl);border:1px solid var(--border);background:var(--bg);font-size:16px;color:var(--text);box-shadow:var(--shadow-md);outline:none;transition:all var(--transition)}
+.hero-search input::placeholder{color:var(--text-muted)}
+.hero-search input:focus{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(var(--primary-rgb),0.1),var(--shadow-md)}
+.hero-search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.hero-search-icon svg{width:20px;height:20px}
+
+/* ── STATS ── */
+.stats{border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);background:var(--bg-soft);padding:32px 24px}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat-item{text-align:center}
+.stat-value{font-size:28px;font-weight:800;color:var(--primary);letter-spacing:-0.5px}
+.stat-label{font-size:13px;color:var(--text-muted);font-weight:500;margin-top:4px}
+
+/* ── CATEGORIES ── */
+.categories-section{padding:64px 24px;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:44px}
+.section-header h2{font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:10px}
+.section-header p{color:var(--text-secondary);font-size:15px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.cat-card{display:flex;align-items:center;gap:12px;padding:16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);cursor:pointer;transition:all var(--transition)}
+.cat-card:hover{border-color:var(--primary-light);background:rgba(var(--primary-rgb),0.03);box-shadow:var(--shadow-sm);transform:translateY(-2px)}
+.cat-icon{width:44px;height:44px;border-radius:12px;background:rgba(var(--primary-rgb),0.08);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.cat-info{min-width:0}
+.cat-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-count{font-size:11px;color:var(--text-muted)}
+
+/* ── FEATURED ── */
+.featured-section{padding:0 24px 80px;max-width:1200px;margin:0 auto}
+.featured-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.svc-card{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg);padding:22px;transition:all 0.25s;cursor:pointer}
+.svc-card:hover{border-color:var(--primary-light);box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+.svc-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:8px}
+.svc-cat-badge{font-size:11px;font-weight:600;color:var(--primary);background:rgba(var(--primary-rgb),0.08);padding:4px 10px;border-radius:100px;white-space:nowrap}
+.svc-time{font-size:11px;color:var(--text-muted);background:var(--bg-soft);padding:4px 10px;border-radius:100px;border:1px solid var(--border-light);white-space:nowrap}
+.svc-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:16px;line-height:1.4}
+.svc-bottom{display:flex;align-items:center;justify-content:space-between}
+.svc-price{font-size:20px;font-weight:800;color:var(--text)}
+.svc-price small{font-size:12px;font-weight:500;color:var(--text-muted)}
+
+/* ── SERVICES PAGE ── */
+.services-page-content{padding:32px 24px 80px;max-width:1200px;margin:0 auto}
+.svc-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.svc-search{position:relative;flex:1;max-width:400px;min-width:200px}
+.svc-search input{width:100%;padding:12px 16px 12px 44px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);font-size:14px;color:var(--text);outline:none;transition:all var(--transition)}
+.svc-search input:focus{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(var(--primary-rgb),0.1)}
+.svc-search input::placeholder{color:var(--text-muted)}
+.svc-search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.svc-search-icon svg{width:16px;height:16px}
+.filter-pills{display:flex;gap:8px;flex-wrap:wrap}
+.filter-pill{padding:7px 16px;border-radius:100px;border:1px solid var(--border);background:var(--bg);color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer;transition:all var(--transition);font-family:inherit;white-space:nowrap}
+.filter-pill:hover,.filter-pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.svc-results-info{margin-bottom:20px;font-size:14px;color:var(--text-muted);font-weight:500}
+.svc-results-info strong{color:var(--primary)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.no-results{text-align:center;padding:60px 20px;color:var(--text-muted)}
+.no-results svg{width:48px;height:48px;margin-bottom:16px;opacity:0.4}
+.no-results p{font-size:16px;font-weight:500}
+
+/* ── SERVICE DETAIL ── */
+.detail-page-content{padding:32px 24px 80px;max-width:720px;margin:0 auto}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--text-secondary);font-size:14px;font-weight:500;margin-bottom:28px;cursor:pointer;transition:color var(--transition)}
+.back-link:hover{color:var(--primary)}
+.back-link svg{width:16px;height:16px}
+.detail-card{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--bg);overflow:hidden;box-shadow:var(--shadow-md)}
+.detail-header{padding:32px;border-bottom:1px solid var(--border-light);background:linear-gradient(135deg,rgba(var(--primary-rgb),0.04),rgba(var(--accent-rgb),0.02))}
+.detail-meta{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.detail-category{font-size:12px;font-weight:600;color:var(--primary);background:rgba(var(--primary-rgb),0.08);padding:5px 14px;border-radius:100px}
+.detail-delivery{font-size:12px;color:var(--text-secondary);background:var(--bg-soft);padding:5px 14px;border-radius:100px;border:1px solid var(--border-light);display:flex;align-items:center;gap:5px}
+.detail-delivery svg{width:13px;height:13px}
+.detail-name{font-size:24px;font-weight:800;letter-spacing:-0.5px;margin-bottom:12px;line-height:1.3}
+.detail-price{font-size:32px;font-weight:900;color:var(--primary)}
+.detail-price small{font-size:14px;font-weight:500;color:var(--text-muted)}
+.detail-body{padding:32px}
+.detail-section-title{font-size:16px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.detail-section-title svg{width:18px;height:18px;color:var(--primary)}
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.form-label .required{color:var(--red);margin-left:2px}
+.form-input{width:100%;padding:12px 16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);font-size:14px;color:var(--text);outline:none;transition:all var(--transition)}
+.form-input:focus{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(var(--primary-rgb),0.1)}
+.form-input::placeholder{color:var(--text-muted)}
+.form-input.error{border-color:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,0.1)}
+.info-banner{display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:var(--radius);margin-bottom:24px;font-size:14px;font-weight:500}
+.info-banner.blue{background:var(--blue-bg);border:1px solid var(--blue-border);color:#1e40af}
+.info-banner.blue a{color:var(--primary);font-weight:700;text-decoration:underline;cursor:pointer}
+.info-banner.green{background:var(--green-bg);border:1px solid var(--green-border);color:#065f46}
+.info-banner svg{width:18px;height:18px;flex-shrink:0}
+.order-section{margin-top:28px;padding-top:28px;border-top:1px solid var(--border-light)}
+.order-btn{width:100%;padding:16px;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:all var(--transition);box-shadow:0 4px 16px rgba(var(--primary-rgb),0.3)}
+.order-btn:hover{box-shadow:0 6px 24px rgba(var(--primary-rgb),0.4);transform:translateY(-1px)}
+.order-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+/* ── AUTH PAGES ── */
+.auth-page-content{min-height:calc(100vh - 64px - 80px);display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.auth-card{width:100%;max-width:440px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--bg);box-shadow:var(--shadow-lg);overflow:hidden}
+.auth-header{padding:36px 36px 0;text-align:center}
+.auth-header .logo-icon{margin:0 auto 16px}
+.auth-header h2{font-size:24px;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px}
+.auth-header p{color:var(--text-secondary);font-size:14px}
+.auth-body{padding:28px 36px 36px}
+.auth-form .form-group{margin-bottom:16px}
+.auth-submit{width:100%;padding:14px;margin-top:8px}
+.auth-footer{text-align:center;margin-top:20px;font-size:14px;color:var(--text-secondary)}
+.auth-footer a{color:var(--primary);font-weight:600;cursor:pointer}
+.auth-footer a:hover{text-decoration:underline}
+
+/* ── DASHBOARD ── */
+.dash-content{padding:32px 24px 80px;max-width:1000px;margin:0 auto}
+.dash-welcome{margin-bottom:32px}
+.dash-welcome h1{font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px}
+.dash-welcome p{color:var(--text-secondary);font-size:15px}
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px}
+.dash-stat-card{padding:24px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--bg)}
+.dash-stat-card h3{font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.dash-stat-card h3 svg{width:14px;height:14px}
+.dash-stat-card .value{font-size:28px;font-weight:800;color:var(--text)}
+.dash-stat-card .value.purple{color:var(--primary)}
+.dash-stat-card .value.green{color:var(--green)}
+.dash-section{margin-bottom:32px}
+.dash-section-title{font-size:18px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.dash-section-title svg{width:18px;height:18px;color:var(--primary)}
+
+/* ── ORDERS ── */
+.orders-content{padding:32px 24px 80px;max-width:900px;margin:0 auto}
+.orders-content h1{font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:28px}
+.order-item{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg);margin-bottom:12px;overflow:hidden;transition:all var(--transition)}
+.order-item:hover{box-shadow:var(--shadow-md)}
+.order-item-header{padding:20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.order-item-left{flex:1;min-width:0}
+.order-item-name{font-size:15px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order-item-meta{font-size:13px;color:var(--text-muted);display:flex;gap:16px;flex-wrap:wrap}
+.order-item-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.order-status{font-size:12px;font-weight:600;padding:4px 12px;border-radius:100px;white-space:nowrap}
+.order-status.pendiente{background:var(--yellow-bg);color:#92400e;border:1px solid var(--yellow-border)}
+.order-status.procesando{background:var(--blue-bg);color:#1e40af;border:1px solid var(--blue-border)}
+.order-status.completado{background:var(--green-bg);color:#065f46;border:1px solid var(--green-border)}
+.order-item-price{font-size:16px;font-weight:800;color:var(--primary);white-space:nowrap}
+.order-chevron svg{width:16px;height:16px;color:var(--text-muted);transition:transform var(--transition)}
+.order-item.expanded .order-chevron svg{transform:rotate(180deg)}
+.order-item-body{padding:0 20px 20px;display:none}
+.order-item.expanded .order-item-body{display:block}
+.order-data-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:16px;background:var(--bg-soft);border-radius:var(--radius)}
+.order-data-item{font-size:13px}
+.order-data-item .label{font-weight:600;color:var(--text-secondary);margin-bottom:2px}
+.order-data-item .val{color:var(--text);word-break:break-all}
+.empty-orders{text-align:center;padding:60px 20px;color:var(--text-muted)}
+.empty-orders svg{width:48px;height:48px;margin-bottom:16px;opacity:0.4}
+.empty-orders p{font-size:15px;margin-bottom:20px}
+.empty-orders a{color:var(--primary);font-weight:600;cursor:pointer}
+
+/* ── WALLET ── */
+.wallet-content{padding:32px 24px 80px;max-width:800px;margin:0 auto}
+.wallet-content h1{font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:28px}
+.wallet-balance-card{padding:36px;border-radius:var(--radius-xl);background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;margin-bottom:28px;position:relative;overflow:hidden}
+.wallet-balance-card::after{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.1)}
+.wallet-balance-label{font-size:14px;font-weight:500;opacity:0.85;margin-bottom:8px}
+.wallet-balance-amount{font-size:42px;font-weight:900;letter-spacing:-1px}
+.wallet-balance-amount small{font-size:18px;font-weight:600;opacity:0.7;margin-right:4px}
+.wallet-section{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg);padding:28px;margin-bottom:20px}
+.wallet-section h3{font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.wallet-section h3 svg{width:18px;height:18px;color:var(--primary)}
+.bank-info{background:var(--bg-soft);border-radius:var(--radius);padding:20px;border:1px solid var(--border-light)}
+.bank-info p{font-size:14px;color:var(--text-secondary);line-height:1.7}
+.bank-info strong{color:var(--text)}
+.upload-area{border:2px dashed var(--border);border-radius:var(--radius);padding:32px;text-align:center;cursor:pointer;transition:all var(--transition)}
+.upload-area:hover{border-color:var(--primary-light);background:rgba(var(--primary-rgb),0.02)}
+.upload-area svg{width:32px;height:32px;color:var(--text-muted);margin-bottom:8px}
+.upload-area p{font-size:14px;color:var(--text-muted)}
+.upload-area span{color:var(--primary);font-weight:600}
+.tx-list{margin-top:12px}
+.tx-item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border-light)}
+.tx-item:last-child{border-bottom:none}
+.tx-left{display:flex;align-items:center;gap:12px}
+.tx-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tx-icon.credit{background:var(--green-bg);color:var(--green)}
+.tx-icon.debit{background:var(--red-bg);color:var(--red)}
+.tx-icon svg{width:16px;height:16px}
+.tx-info .tx-desc{font-size:14px;font-weight:600}
+.tx-info .tx-date{font-size:12px;color:var(--text-muted)}
+.tx-amount{font-size:14px;font-weight:700}
+.tx-amount.credit{color:var(--green)}
+.tx-amount.debit{color:var(--red)}
+
+/* ── CTA SECTION ── */
+.why-section{padding:80px 24px;background:var(--bg-soft);border-top:1px solid var(--border-light)}
+.why-inner{max-width:1200px;margin:0 auto}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.why-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 28px;text-align:center;transition:all 0.25s}
+.why-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.why-icon{width:56px;height:56px;border-radius:16px;background:rgba(var(--primary-rgb),0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:var(--primary)}
+.why-icon svg{width:26px;height:26px}
+.why-card h3{font-size:17px;font-weight:700;margin-bottom:10px}
+.why-card p{font-size:14px;color:var(--text-secondary);line-height:1.7}
+.cta-section{padding:80px 24px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(var(--primary-rgb),0.06) 0%,transparent 70%);pointer-events:none}
+.cta-box{max-width:640px;margin:0 auto;padding:48px 40px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:24px;position:relative;color:#fff}
+.cta-box h2{font-size:28px;font-weight:800;margin-bottom:12px}
+.cta-box p{font-size:16px;opacity:0.9;margin-bottom:28px;line-height:1.6}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid var(--border-light);padding:32px 24px;text-align:center}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-text{font-size:13px;color:var(--text-muted)}
+.footer-text a{color:var(--primary);text-decoration:none}
+.footer-brand{font-size:12px;color:var(--text-muted)}
+.footer-brand strong{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700}
+
+/* ── TOAST ── */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--border);box-shadow:var(--shadow-xl);font-size:14px;font-weight:500;pointer-events:auto;animation:toastIn 0.3s ease-out;min-width:280px;max-width:400px}
+.toast.success{border-left:4px solid var(--green)}
+.toast.success .toast-icon{color:var(--green)}
+.toast.error{border-left:4px solid var(--red)}
+.toast.error .toast-icon{color:var(--red)}
+.toast.info{border-left:4px solid var(--blue)}
+.toast.info .toast-icon{color:var(--blue)}
+.toast-icon{flex-shrink:0}
+.toast-icon svg{width:18px;height:18px}
+.toast.removing{animation:toastOut 0.3s ease-in forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(40px)}}
+
+/* ── MOBILE NAV ── */
+.mobile-nav{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);z-index:99;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.mobile-nav.open{opacity:1;pointer-events:auto}
+.mobile-nav-panel{position:absolute;top:0;right:0;width:280px;height:100%;background:var(--bg);box-shadow:var(--shadow-xl);transform:translateX(100%);transition:transform 0.3s;padding:24px;display:flex;flex-direction:column;gap:4px}
+.mobile-nav.open .mobile-nav-panel{transform:translateX(0)}
+.mobile-nav-link{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--radius);font-size:15px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:all var(--transition)}
+.mobile-nav-link:hover{background:rgba(var(--primary-rgb),0.06);color:var(--primary)}
+.mobile-nav-link svg{width:18px;height:18px}
+.mobile-nav-divider{height:1px;background:var(--border-light);margin:12px 0}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp 0.6s ease-out both}
+.delay-1{animation-delay:0.1s}.delay-2{animation-delay:0.2s}.delay-3{animation-delay:0.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+.nav-links{display:none}
+.nav-actions .btn{display:none}
+.hamburger{display:flex}
+.mobile-nav{display:block}
+.stats-inner{grid-template-columns:repeat(2,1fr)}
+.why-grid{grid-template-columns:1fr}
+.cat-grid{grid-template-columns:repeat(2,1fr)}
+.svc-grid,.featured-grid{grid-template-columns:1fr}
+.hero{padding:56px 20px 44px}
+.hero h1{font-size:32px;letter-spacing:-0.5px}
+.hero p{font-size:15px}
+.cta-box{padding:36px 24px}
+.cta-box h2{font-size:22px}
+.footer-inner{justify-content:center;text-align:center}
+.dash-stats{grid-template-columns:repeat(2,1fr)}
+.svc-controls{flex-direction:column;align-items:stretch}
+.svc-search{max-width:100%}
+.filter-pills{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+.detail-name{font-size:20px}
+.detail-price{font-size:26px}
+.wallet-balance-amount{font-size:32px}
+}
+@media(max-width:480px){
+.cat-grid{grid-template-columns:1fr}
+.stats-inner{grid-template-columns:repeat(2,1fr);gap:16px}
+.stat-value{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+<div class="navbar-inner">
+<a class="logo" onclick="navigate('home')">
+<div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+<span class="logo-text">TRAMFAST</span>
+</a>
+<div class="nav-links" id="navLinks">
+<a class="nav-link" onclick="navigate('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Inicio</a>
+<a class="nav-link" onclick="navigate('services')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Servicios</a>
+</div>
+<div class="nav-actions" id="navActions">
+<div id="walletPill" style="display:none" class="wallet-pill" onclick="navigate('wallet')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span id="walletAmount">$0</span></div>
+<div id="authBtns">
+<a class="btn btn-secondary btn-sm" onclick="navigate('login')">Iniciar Sesión</a>
+<a class="btn btn-primary btn-sm" onclick="navigate('register')">Registrarse</a>
+</div>
+<div id="userMenu" class="user-menu" style="display:none">
+<button class="user-btn" onclick="toggleUserMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="navUserName">Usuario</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="user-dropdown" id="userDropdown">
+<div class="user-dropdown-item" onclick="navigate('dashboard');closeUserMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</div>
+<div class="user-dropdown-item" onclick="navigate('orders');closeUserMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Mis Pedidos</div>
+<div class="user-dropdown-item" onclick="navigate('wallet');closeUserMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Monedero</div>
+<div class="user-dropdown-item" onclick="navigate('admin');closeUserMenu()" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Admin Servicios</div>
+<div class="user-dropdown-divider"></div>
+<div class="user-dropdown-item danger" onclick="logout();closeUserMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Cerrar Sesión</div>
+</div>
+</div>
+</div>
+<button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+</div>
+</nav>
+
+<!-- ── MOBILE NAV ── -->
+<div class="mobile-nav" id="mobileNav" onclick="closeMobileNav(event)">
+<div class="mobile-nav-panel" onclick="event.stopPropagation()">
+<div id="mobileNavContent"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: HOME ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-home">
+<section class="hero">
+<div class="animate delay-1">
+<div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Plataforma #1 de Trámites Digitales</div>
+</div>
+<h1 class="animate delay-2">Tu Plataforma de<br><span>Trámites Digitales</span></h1>
+<p class="animate delay-3">Gestiona todos tus trámites y servicios en un solo lugar. Rápido, seguro y sin complicaciones.</p>
+<div class="hero-search animate delay-3">
+<div class="hero-search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+<input type="text" id="heroSearch" placeholder="Buscar trámites, documentos, certificados..." oninput="handleHeroSearch(this.value)">
+</div>
+</section>
+<section class="stats">
+<div class="stats-inner">
+<div class="stat-item"><div class="stat-value">127</div><div class="stat-label">Servicios</div></div>
+<div class="stat-item"><div class="stat-value">11</div><div class="stat-label">Categorías</div></div>
+<div class="stat-item"><div class="stat-value">24/7</div><div class="stat-label">Disponibilidad</div></div>
+<div class="stat-item"><div class="stat-value">10-45</div><div class="stat-label">Min. Entrega</div></div>
+</div>
+</section>
+<section class="categories-section">
+<div class="section-header"><h2>Categorías</h2><p>Encuentra el servicio que necesitas por categoría</p></div>
+<div class="cat-grid" id="homeCatGrid"></div>
+</section>
+<section class="featured-section">
+<div class="section-header"><h2>Servicios Destacados</h2><p>Los trámites más solicitados por nuestros usuarios</p></div>
+<div class="featured-grid" id="featuredGrid"></div>
+</section>
+<section class="why-section">
+<div class="why-inner">
+<div class="section-header"><h2>¿Por qué elegir TramFast?</h2><p>Nos destacamos por nuestra eficiencia y calidad de servicio</p></div>
+<div class="why-grid">
+<div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Entrega Rápida</h3><p>La mayoría de trámites se entregan en 10-45 minutos. Los más complejos en máximo 3 días.</p></div>
+<div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>100% Seguro</h3><p>Tus datos están protegidos con encriptación de extremo a extremo. Privacidad garantizada.</p></div>
+<div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Soporte 24/7</h3><p>Atención personalizada las 24 horas del día, los 7 días de la semana.</p></div>
+</div>
+</div>
+</section>
+<section class="cta-section">
+<div class="cta-box">
+<h2>Comienza Ahora</h2>
+<p>Crea tu cuenta y accede a más de 127 servicios digitales disponibles al instante.</p>
+<a class="btn btn-white btn-lg" onclick="navigate('register')">Crear Cuenta Gratis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</div>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: SERVICES ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-services">
+<div class="services-page-content">
+<div class="svc-controls">
+<div class="svc-search">
+<div class="svc-search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+<input type="text" id="svcSearchInput" placeholder="Buscar servicios..." oninput="filterServices()">
+</div>
+<div class="filter-pills" id="filterPills"></div>
+</div>
+<div class="svc-results-info" id="svcResultsInfo"></div>
+<div class="svc-grid" id="svcGrid"></div>
+<div class="no-results" id="noResults" style="display:none">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+<p>No se encontraron servicios con ese filtro.</p>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: SERVICE DETAIL ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-detail">
+<div class="detail-page-content">
+<a class="back-link" onclick="navigate('services')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Volver a servicios</a>
+<div class="detail-card" id="detailCard"></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: LOGIN ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-login">
+<div class="auth-page-content">
+<div class="auth-card">
+<div class="auth-header">
+<div class="logo-icon" style="margin:0 auto 16px;width:48px;height:48px;border-radius:14px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+<h2>Iniciar Sesión</h2>
+<p>Accede a tu cuenta TramFast</p>
+</div>
+<div class="auth-body">
+<form class="auth-form" onsubmit="handleLogin(event)">
+<div class="form-group">
+<label class="form-label">Correo Electrónico</label>
+<input type="email" class="form-input" id="loginEmail" placeholder="tu@correo.com" required>
+</div>
+<div class="form-group">
+<label class="form-label">Contraseña</label>
+<input type="password" class="form-input" id="loginPassword" placeholder="Tu contraseña" required>
+</div>
+<button type="submit" class="btn btn-primary auth-submit">Iniciar Sesión</button>
+</form>
+<div class="auth-footer">¿No tienes cuenta? <a onclick="navigate('register')">Regístrate</a></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: REGISTER ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-register">
+<div class="auth-page-content">
+<div class="auth-card">
+<div class="auth-header">
+<div class="logo-icon" style="margin:0 auto 16px;width:48px;height:48px;border-radius:14px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+<h2>Crear Cuenta</h2>
+<p>Únete a la plataforma TramFast</p>
+</div>
+<div class="auth-body">
+<form class="auth-form" onsubmit="handleRegister(event)">
+<div class="form-group">
+<label class="form-label">Nombre Completo</label>
+<input type="text" class="form-input" id="regName" placeholder="Tu nombre completo" required>
+</div>
+<div class="form-group">
+<label class="form-label">Correo Electrónico</label>
+<input type="email" class="form-input" id="regEmail" placeholder="tu@correo.com" required>
+</div>
+<div class="form-group">
+<label class="form-label">Teléfono</label>
+<input type="tel" class="form-input" id="regPhone" placeholder="+52 55 1234 5678">
+</div>
+<div class="form-group">
+<label class="form-label">Contraseña</label>
+<input type="password" class="form-input" id="regPassword" placeholder="Mínimo 6 caracteres" required minlength="6">
+</div>
+<button type="submit" class="btn btn-primary auth-submit">Crear Cuenta</button>
+</form>
+<div class="auth-footer">¿Ya tienes cuenta? <a onclick="navigate('login')">Inicia sesión</a></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: DASHBOARD ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+<div class="dash-content" id="dashboardContent"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: ORDERS ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-orders">
+<div class="orders-content" id="ordersContent"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: WALLET ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-wallet">
+<div class="wallet-content" id="walletContent"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ── PAGE: ADMIN ── -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-admin">
+<div class="services-page-content">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:16px">
+    <div><h1 style="font-size:28px;font-weight:800;letter-spacing:-0.5px">Administrar Servicios</h1><p style="color:var(--text-secondary);font-size:14px;margin-top:4px">Agrega, edita o elimina servicios del catálogo</p></div>
+    <button class="btn btn-primary" onclick="openAdminForm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Nuevo Servicio</button>
+  </div>
+  <div id="adminFormContainer" style="display:none;margin-bottom:24px">
+    <div style="border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--bg);padding:28px;box-shadow:var(--shadow-md)">
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:20px" id="adminFormTitle">Nuevo Servicio</h3>
+      <input type="hidden" id="adminEditIdx" value="-1">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="form-group"><label class="form-label">Nombre del Servicio</label><input type="text" class="form-input" id="adminName" placeholder="Nombre del servicio"></div>
+        <div class="form-group"><label class="form-label">Categoría</label><select class="form-input" id="adminCategory"></select></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="form-group"><label class="form-label">Precio (MXN)</label><input type="number" class="form-input" id="adminPrice" placeholder="0" min="0"></div>
+        <div class="form-group"><label class="form-label">Tiempo de Entrega</label><input type="text" class="form-input" id="adminDelivery" placeholder="10-45 MIN"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Campos Requeridos <span style="color:var(--text-muted);font-weight:400">(separados por coma)</span></label><input type="text" class="form-input" id="adminFields" placeholder="nombre_completo, curp, rfc"></div>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <button class="btn btn-primary" onclick="saveAdminService()">Guardar</button>
+        <button class="btn btn-secondary" onclick="closeAdminForm()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <div class="svc-controls">
+    <div class="svc-search">
+      <div class="svc-search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <input type="text" id="adminSearchInput" placeholder="Buscar servicios..." oninput="renderAdminList()">
+    </div>
+    <div class="filter-pills" id="adminFilterPills"></div>
+  </div>
+  <div class="svc-results-info" id="adminResultsInfo"></div>
+  <div id="adminList"></div>
+</div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+<div class="footer-inner">
+<div class="footer-text">© 2026 TramFast. Todos los derechos reservados.</div>
+<div class="footer-brand">Powered by <strong>Synkdata</strong></div>
+</div>
+</footer>
+
+<!-- ── TOAST CONTAINER ── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const categories = [
+  { name: 'Actas y Certificados', slug: 'actas', icon: '📋' },
+  { name: 'Trámites Fiscales', slug: 'fiscales', icon: '💰' },
+  { name: 'IMSS e Infonavit', slug: 'imss', icon: '🏥' },
+  { name: 'Buró y Crédito', slug: 'creditos', icon: '🏦' },
+  { name: 'Permisos de Conducir', slug: 'conducir', icon: '🚗' },
+  { name: 'Licencias y Software', slug: 'licencias', icon: '💿' },
+  { name: 'Streaming e IPTV', slug: 'streaming', icon: '📺' },
+  { name: 'Identidad y CURP', slug: 'identidad', icon: '🪪' },
+  { name: 'Plataformas de Streaming', slug: 'plataformas', icon: '🎬' },
+  { name: 'Software y Herramientas', slug: 'software', icon: '🛠️' },
+  { name: 'OSINT e Inteligencia', slug: 'osint', icon: '🔍' }
+];
+
+const services = [
+  // Actas y Certificados (17)
+  { name: 'Certificado De No Deudor Alimentario', price: 80, deliveryTime: '10-45 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','curp'] },
+  { name: 'Acta de Defunción con Nº Cadena', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'actas', requiresData: ['folio_cadena'] },
+  { name: 'Acta de Defunción Folio', price: 30, deliveryTime: '10-15 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','fecha_defuncion'] },
+  { name: 'Acta de Defunción México (Lento)', price: 12, deliveryTime: '15-30 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','fecha_defuncion'] },
+  { name: 'Acta de Defunción México Solo (L-D)', price: 25, deliveryTime: '10-20 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Divorcio con Nº Cadena', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'actas', requiresData: ['folio_cadena'] },
+  { name: 'Acta de Divorcio Folio', price: 30, deliveryTime: '10-15 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','fecha'] },
+  { name: 'Acta de Divorcio México (Lento)', price: 12, deliveryTime: '15-30 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Divorcio México Solo (L-D)', price: 25, deliveryTime: '10-20 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Matrimonio con Nº Cadena', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'actas', requiresData: ['folio_cadena'] },
+  { name: 'Acta de Matrimonio Folio', price: 40, deliveryTime: '10-15 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','fecha'] },
+  { name: 'Acta de Matrimonio México (Lento)', price: 12, deliveryTime: '15-30 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Matrimonio México Solo (L-D)', price: 25, deliveryTime: '10-20 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Nacimiento con Nº Cadena', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'actas', requiresData: ['folio_cadena'] },
+  { name: 'Acta de Nacimiento Folio', price: 30, deliveryTime: '10-15 MIN', categorySlug: 'actas', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Acta de Nacimiento México (Lento)', price: 12, deliveryTime: '15-30 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  { name: 'Acta de Nacimiento México Solo (L-D)', price: 25, deliveryTime: '10-20 MIN', categorySlug: 'actas', requiresData: ['nombre_completo'] },
+  // Trámites Fiscales (9)
+  { name: 'Alta Contribuyente sin Acudir', price: 700, deliveryTime: '15-25 Días', categorySlug: 'fiscales', requiresData: ['nombre','curp','rfc'] },
+  { name: 'Antecedentes No Penales Estatal (Reseteo)', price: 110, deliveryTime: '24-72 Hrs', categorySlug: 'fiscales', requiresData: ['nombre_completo','curp'] },
+  { name: 'Antecedentes No Penales Estatal (Primera Vez)', price: 100, deliveryTime: '1-24 Hrs', categorySlug: 'fiscales', requiresData: ['nombre_completo','curp'] },
+  { name: 'Antecedentes No Penales Federal Original', price: 280, deliveryTime: '2-3 Hrs', categorySlug: 'fiscales', requiresData: ['nombre_completo','curp'] },
+  { name: 'Cédula de Datos Fiscales', price: 40, deliveryTime: '10-45 MIN', categorySlug: 'fiscales', requiresData: ['rfc','curp'] },
+  { name: 'Constancia de No Afiliación al ISSTE', price: 15, deliveryTime: '10-15 MIN', categorySlug: 'fiscales', requiresData: ['nombre','curp'] },
+  { name: 'Opinión Cumplimiento Obligaciones Fiscales 32-D', price: 20, deliveryTime: '10-15 MIN', categorySlug: 'fiscales', requiresData: ['rfc'] },
+  { name: 'Generar CURP a RFC', price: 6, deliveryTime: '10-15 MIN', categorySlug: 'fiscales', requiresData: ['curp'] },
+  { name: 'Refacturación Registrada SAT', price: 90, deliveryTime: '10-15 MIN', categorySlug: 'fiscales', requiresData: ['rfc','uuid'] },
+  // IMSS e Infonavit (29)
+  { name: 'Asignación NSS IMSS', price: 20, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nombre_completo','curp'] },
+  { name: 'Aviso Retención Infonavit', price: 200, deliveryTime: '10-45 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Captura Promedio de Salario', price: 140, deliveryTime: '10-45 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Desbloqueo + Cambio Contraseña Infonavit', price: 100, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Desbloqueo Buró Infonavit (OCI)', price: 10, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Desvinculación Dispositivo Infonavit', price: 200, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Estado Cuenta Histórico Infonavit', price: 120, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Localizar Afore', price: 90, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nombre_completo','curp'] },
+  { name: 'Número Seguro Social IMSS', price: 100, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nombre_completo','curp'] },
+  { name: 'Precalificación Infonavit Bansefi', price: 16, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Precalificación Infonavit + Desbloqueo', price: 50, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Precalificación Infonavit Sistema (OCI)', price: 400, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Precalificación Mejoravit', price: 100, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Recibo CFE Solo Número Servicio', price: 190, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['numero_servicio'] },
+  { name: 'Registro Nuevo Infonavit', price: 120, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nombre_completo','curp','nss'] },
+  { name: 'Reporte Personalizado IMSS (RPCI)', price: 40, deliveryTime: '10-45 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Reseteo Infonavit', price: 40, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Resumen Movimientos Infonavit', price: 60, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Semanas Cotizadas Detalladas (Premium)', price: 110, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Semanas Cotizadas Sencilla (Premium)', price: 140, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDO de Pensión (Nómina)', price: 40, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDO de Pensión (Status)', price: 60, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDO de Pensión (Viudas)', price: 60, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDO Fechas Último Retiro', price: 150, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDO Promedio', price: 20, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'SINDOS Completos', price: 340, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Vigencia (Premium)', price: 70, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss'] },
+  { name: 'Cambio Contraseña Mejoravit', price: 120, deliveryTime: '10-15 MIN', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  { name: 'Eliminación Cuenta Mejoravit', price: 60, deliveryTime: 'Lunes a Viernes', categorySlug: 'imss', requiresData: ['nss','nombre'] },
+  // Buró y Crédito (9)
+  { name: 'Buró de Crédito sin Datos Original', price: 160, deliveryTime: '2-24 Hrs', categorySlug: 'creditos', requiresData: ['nombre_completo','curp'] },
+  { name: 'CSF con CURP Persona Física Original', price: 140, deliveryTime: '10-15 MIN', categorySlug: 'creditos', requiresData: ['curp'] },
+  { name: 'CSF con CURP Verificable Express', price: 70, deliveryTime: '10-15 MIN', categorySlug: 'creditos', requiresData: ['curp'] },
+  { name: 'CSF con CURP Verificable Lento', price: 65, deliveryTime: '10-45 MIN', categorySlug: 'creditos', requiresData: ['curp'] },
+  { name: 'CSF con RFC e IDCIF', price: 20, deliveryTime: '10-15 MIN', categorySlug: 'creditos', requiresData: ['rfc'] },
+  { name: 'CSF Solo con CURP Clon', price: 30, deliveryTime: '10-15 MIN', categorySlug: 'creditos', requiresData: ['curp'] },
+  { name: 'CSF Persona Moral Original', price: 180, deliveryTime: '10-45 MIN', categorySlug: 'creditos', requiresData: ['rfc','idcif'] },
+  { name: 'Localizar IDCIF Express', price: 60, deliveryTime: '10-15 MIN', categorySlug: 'creditos', requiresData: ['nombre_completo'] },
+  { name: 'Localizar IDCIF Lento', price: 500, deliveryTime: '3 Hrs', categorySlug: 'creditos', requiresData: ['nombre_completo'] },
+  // Permisos de Conducir (9)
+  { name: 'Permiso Conducir sin Placa CDMX', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Edo. México', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Jalisco', price: 25, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Oaxaca', price: 90, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Aguas Calientes', price: 80, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa San Luis Potosí', price: 80, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Copalillo Guerrero', price: 60, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Tlapa Guerrero', price: 80, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  { name: 'Permiso Conducir sin Placa Huitzuco Guerrero', price: 180, deliveryTime: '10-45 MIN', categorySlug: 'conducir', requiresData: ['nombre_completo','fecha_nacimiento'] },
+  // Licencias y Software (7)
+  { name: 'Licencia IBO Player Pro 1 Año', price: 30, deliveryTime: '24/7 Instant', categorySlug: 'licencias', requiresData: ['email','mac_dispositivo'] },
+  { name: 'Licencia Smart Player 1 Año', price: 8, deliveryTime: '24/7 Instant', categorySlug: 'licencias', requiresData: ['email','mac_dispositivo'] },
+  { name: 'Licencia Vivo Player 1 Año', price: 25, deliveryTime: '24/7 Instant', categorySlug: 'licencias', requiresData: ['email','mac_dispositivo'] },
+  { name: 'Eleventa Multicaja 5.20 Permanente', price: 160, deliveryTime: '10-15 MIN', categorySlug: 'licencias', requiresData: ['nombre','email','serie_equipo'] },
+  { name: 'Código Japishow Descargas Premium', price: 100, deliveryTime: '10-15 MIN', categorySlug: 'licencias', requiresData: ['email'] },
+  { name: 'Ibo Multi Player', price: 100, deliveryTime: '10-15 MIN', categorySlug: 'licencias', requiresData: ['email','mac_dispositivo'] },
+  { name: 'Multi Player', price: 5, deliveryTime: '10-15 MIN', categorySlug: 'licencias', requiresData: ['email','mac_dispositivo'] },
+  // Streaming e IPTV (18)
+  { name: 'Cuenta FlujoTV 1 Mes', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta FlujoTV 3 Meses', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta FlujoTV 6 Meses', price: 260, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta FlujoTV 12 Meses', price: 500, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta StellaTV 1 Mes', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta StellaTV 3 Meses', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta StellaTV 6 Meses', price: 260, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta StellaTV 12 Meses', price: 500, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta TeleLatino 1 Mes', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta TeleLatino 3 Meses', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta TeleLatino 6 Meses', price: 260, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta TeleLatino 12 Meses', price: 500, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta Oleada TV 1 Mes', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta Oleada TV 3 Meses', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta Oleada TV 6 Meses', price: 260, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'Cuenta Oleada TV 12 Meses', price: 500, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'IPTV M327 Cuenta Nueva', price: 110, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  { name: 'IPTV M327 Renovación', price: 55, deliveryTime: '24/7 Instant', categorySlug: 'streaming', requiresData: ['email'] },
+  // Identidad y CURP (1)
+  { name: 'Documento CURP Estado Emergencia', price: 10, deliveryTime: '10-15 MIN', categorySlug: 'identidad', requiresData: ['nombre_completo','fecha_nacimiento','entidad'] },
+  // Plataformas de Streaming (16)
+  { name: 'Netflix Cuenta Individual', price: 185, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Netflix Perfil Adicional', price: 55, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Disney+ Cuenta Individual', price: 110, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Disney+ Perfil Adicional', price: 50, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Spotify Cuenta Individual', price: 40, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Spotify Cuenta Premium', price: 110, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Prime Video Cuenta Individual', price: 75, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Prime Video Perfil Adicional', price: 20, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'ClaroVideo + Fox Premium', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'ClaroVideo + Fox Renovación', price: 35, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'ClaroVideo + Crunchyroll Premium', price: 60, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'ClaroVideo + Crunchyroll Renovación', price: 35, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'HBO Max Cuenta Individual', price: 80, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'HBO Max Perfil Adicional', price: 30, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Amazon Music Individual', price: 35, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  { name: 'Amazon Music Anual', price: 85, deliveryTime: '24/7 Instant', categorySlug: 'plataformas', requiresData: ['email'] },
+  // Software y Herramientas (6)
+  { name: 'Canva Pro Mensual', price: 45, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email'] },
+  { name: 'Canva Pro Anual', price: 120, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email'] },
+  { name: 'Punto de Venta Mensual', price: 160, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email','nombre'] },
+  { name: 'Punto de Venta Permanente', price: 200, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email','nombre'] },
+  { name: 'Sistema de Facturación Mensual', price: 140, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email','nombre','rfc'] },
+  { name: 'Sistema de Facturación Renovación', price: 70, deliveryTime: '24/7 Instant', categorySlug: 'software', requiresData: ['email','rfc'] },
+  // OSINT e Inteligencia (6)
+  { name: 'Perfilamiento por Nombre Completo', price: 150, deliveryTime: '15-30 MIN', categorySlug: 'osint', requiresData: ['nombre_completo'] },
+  { name: 'Perfilamiento por Número de Teléfono', price: 120, deliveryTime: '15-30 MIN', categorySlug: 'osint', requiresData: ['telefono'] },
+  { name: 'Perfilamiento por Correo Electrónico', price: 100, deliveryTime: '15-30 MIN', categorySlug: 'osint', requiresData: ['email'] },
+  { name: 'Enriquecimiento y Búsqueda de Redes Sociales', price: 80, deliveryTime: '10-20 MIN', categorySlug: 'osint', requiresData: ['nombre_completo','telefono'] },
+  { name: 'Análisis de Riesgo y Búsqueda en Listas Negras', price: 200, deliveryTime: '20-45 MIN', categorySlug: 'osint', requiresData: ['nombre_completo','curp'] },
+  { name: 'Antecedentes Penales Estatales en Tiempo Real', price: 250, deliveryTime: '30-60 MIN', categorySlug: 'osint', requiresData: ['nombre_completo','curp','entidad'] }
+];
+
+const fieldLabels = {
+  nombre_completo: 'Nombre Completo',
+  curp: 'CURP',
+  folio_cadena: 'Folio Cadena',
+  fecha_defuncion: 'Fecha de Defunción',
+  fecha: 'Fecha',
+  fecha_nacimiento: 'Fecha de Nacimiento',
+  nombre: 'Nombre',
+  rfc: 'RFC',
+  uuid: 'UUID / Folio Fiscal',
+  nss: 'Número de Seguro Social (NSS)',
+  numero_servicio: 'Número de Servicio CFE',
+  idcif: 'IDCIF',
+  email: 'Correo Electrónico',
+  mac_dispositivo: 'MAC del Dispositivo',
+  serie_equipo: 'Serie del Equipo',
+  telefono: 'Número de Teléfono',
+  entidad: 'Entidad Federativa'
+};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let currentPage = 'home';
+let activeFilter = 'todos';
+let adminFilter = 'todos';
+let currentDetailService = null;
+let selectedRechargeAmount = null;
+
+// ═══════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════
+function getCategory(slug) {
+  return categories.find(c => c.slug === slug) || { name: slug, icon: '📄', slug };
+}
+function getServiceCount(slug) {
+  return getAllServices().filter(s => s.categorySlug === slug).length;
+}
+function getUser() {
+  try { return JSON.parse(localStorage.getItem('tramfast_user')); } catch { return null; }
+}
+function setUser(u) { localStorage.setItem('tramfast_user', JSON.stringify(u)); }
+function clearUser() { localStorage.removeItem('tramfast_user'); }
+function getOrders() {
+  try { return JSON.parse(localStorage.getItem('tramfast_orders')) || []; } catch { return []; }
+}
+function saveOrders(o) { localStorage.setItem('tramfast_orders', JSON.stringify(o)); }
+function getTransactions() {
+  try { return JSON.parse(localStorage.getItem('tramfast_transactions')) || []; } catch { return []; }
+}
+function saveTransactions(t) { localStorage.setItem('tramfast_transactions', JSON.stringify(t)); }
+
+function getInputType(field) {
+  if (field.startsWith('fecha')) return 'date';
+  if (field === 'email') return 'email';
+  if (field === 'telefono') return 'tel';
+  return 'text';
+}
+
+function getPlaceholder(field) {
+  const p = {
+    nombre_completo: 'Ej: Juan Pérez García',
+    curp: 'Ej: PEGJ800101HDFRGA09',
+    folio_cadena: 'Ingresa el folio cadena',
+    fecha_defuncion: '', fecha: '', fecha_nacimiento: '',
+    nombre: 'Ej: Juan Pérez',
+    rfc: 'Ej: PEGJ800101XXX',
+    uuid: 'Ej: 12345678-1234-1234-1234-123456789012',
+    nss: 'Ej: 12345678901',
+    numero_servicio: 'Ej: 123456789012',
+    idcif: 'Ingresa el IDCIF',
+    email: 'Ej: tu@correo.com',
+    mac_dispositivo: 'Ej: AA:BB:CC:DD:EE:FF',
+    serie_equipo: 'Ingresa la serie del equipo',
+    telefono: 'Ej: +52 55 1234 5678',
+    entidad: 'Ej: Ciudad de México'
+  };
+  return p[field] || '';
+}
+
+function formatDate(d) {
+  return new Date(d).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const icons = {
+    success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+  };
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span class="toast-icon">${icons[type]}</span><span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add('removing');
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function navigate(page, data) {
+  document.querySelectorAll('.page').forEach(p => { p.classList.remove('active'); });
+  currentPage = page;
+
+  if (page === 'detail' && data) {
+    currentDetailService = data;
+    renderDetail(data);
+  }
+  if (page === 'services') {
+    renderServicesPage();
+  }
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'orders') renderOrders();
+  if (page === 'wallet') renderWallet();
+  if (page === 'admin') renderAdminPage();
+
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeMobileNavForce();
+  closeUserMenu();
+}
+
+// ═══════════════════════════════════════════
+// NAVBAR UI
+// ═══════════════════════════════════════════
+function updateNav() {
+  const user = getUser();
+  const authBtns = document.getElementById('authBtns');
+  const userMenu = document.getElementById('userMenu');
+  const walletPill = document.getElementById('walletPill');
+  const walletAmount = document.getElementById('walletAmount');
+
+  if (user) {
+    authBtns.style.display = 'none';
+    userMenu.style.display = 'block';
+    walletPill.style.display = 'flex';
+    walletAmount.textContent = '$' + user.balance.toLocaleString() + ' MXN';
+    document.getElementById('navUserName').textContent = user.name.split(' ')[0];
+  } else {
+    authBtns.style.display = 'flex';
+    userMenu.style.display = 'none';
+    walletPill.style.display = 'none';
+  }
+  updateMobileNav();
+}
+
+function toggleUserMenu() {
+  document.getElementById('userDropdown').classList.toggle('open');
+}
+function closeUserMenu() {
+  document.getElementById('userDropdown').classList.remove('open');
+}
+
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+function closeMobileNav(e) {
+  if (e.target === document.getElementById('mobileNav')) {
+    document.getElementById('mobileNav').classList.remove('open');
+  }
+}
+function closeMobileNavForce() {
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+function updateMobileNav() {
+  const user = getUser();
+  const c = document.getElementById('mobileNavContent');
+  let html = `<div class="mobile-nav-link" onclick="navigate('home');closeMobileNavForce()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Inicio</div>`;
+  html += `<div class="mobile-nav-link" onclick="navigate('services');closeMobileNavForce()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Servicios</div>`;
+  if (user) {
+    html += `<div class="mobile-nav-divider"></div>`;
+    html += `<div class="mobile-nav-link" onclick="navigate('dashboard');closeMobileNavForce()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</div>`;
+    html += `<div class="mobile-nav-link" onclick="navigate('orders');closeMobileNavForce()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Mis Pedidos</div>`;
+    html += `<div class="mobile-nav-link" onclick="navigate('wallet');closeMobileNavForce()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Monedero</div>`;
+    html += `<div class="mobile-nav-divider"></div>`;
+    html += `<div class="mobile-nav-link" onclick="navigate('admin');closeMobileNavForce()" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Admin Servicios</div>`;
+    html += `<div class="mobile-nav-divider"></div>`;
+    html += `<div class="mobile-nav-link" onclick="logout();closeMobileNavForce()" style="color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Cerrar Sesión</div>`;
+  } else {
+    html += `<div class="mobile-nav-divider"></div>`;
+    html += `<div class="mobile-nav-link" onclick="navigate('login');closeMobileNavForce()">Iniciar Sesión</div>`;
+    html += `<div class="mobile-nav-link" onclick="navigate('register');closeMobileNavForce()">Registrarse</div>`;
+  }
+  c.innerHTML = html;
+}
+
+// Close dropdown on outside click
+document.addEventListener('click', function(e) {
+  const um = document.getElementById('userMenu');
+  if (um.style.display !== 'none' && !um.contains(e.target)) {
+    closeUserMenu();
+  }
+});
+
+// ═══════════════════════════════════════════
+// HOME PAGE
+// ═══════════════════════════════════════════
+function renderHome() {
+  const allSvcs = getAllServices();
+  // Categories grid
+  const grid = document.getElementById('homeCatGrid');
+  grid.innerHTML = categories.map(c => `
+    <div class="cat-card" onclick="navigate('services');setTimeout(()=>setCategoryFilter('${c.slug}'),100)">
+      <div class="cat-icon">${c.icon}</div>
+      <div class="cat-info"><div class="cat-name">${c.name}</div><div class="cat-count">${getServiceCount(c.slug)} servicios</div></div>
+    </div>
+  `).join('');
+
+  // Featured (6 diverse services)
+  const indices = [0, 27, 57, 75, 95, 121].filter(i => i < allSvcs.length);
+  const featured = indices.map(i => allSvcs[i]);
+  const fGrid = document.getElementById('featuredGrid');
+  fGrid.innerHTML = featured.map(s => renderServiceCard(s)).join('');
+}
+
+function renderServiceCard(s) {
+  const cat = getCategory(s.categorySlug);
+  return `<div class="svc-card" onclick="navigate('detail',${getAllServices().indexOf(s)})">
+    <div class="svc-card-top">
+      <span class="svc-cat-badge">${cat.icon} ${cat.name}</span>
+      <span class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;display:inline;vertical-align:-1px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${s.deliveryTime}</span>
+    </div>
+    <div class="svc-name">${s.name}</div>
+    <div class="svc-bottom">
+      <div class="svc-price">$${s.price.toLocaleString()} <small>MXN</small></div>
+      <button class="btn btn-primary btn-sm">Ver Detalle</button>
+    </div>
+  </div>`;
+}
+
+function handleHeroSearch(val) {
+  if (val.trim().length >= 2) {
+    navigate('services');
+    setTimeout(() => {
+      document.getElementById('svcSearchInput').value = val;
+      filterServices();
+    }, 100);
+  }
+}
+
+// ═══════════════════════════════════════════
+// SERVICES PAGE
+// ═══════════════════════════════════════════
+function renderServicesPage() {
+  // Filter pills
+  const pills = document.getElementById('filterPills');
+  let pillsHtml = `<button class="filter-pill ${activeFilter==='todos'?'active':''}" onclick="setCategoryFilter('todos')">Todos</button>`;
+  categories.forEach(c => {
+    pillsHtml += `<button class="filter-pill ${activeFilter===c.slug?'active':''}" onclick="setCategoryFilter('${c.slug}')">${c.icon} ${c.name}</button>`;
+  });
+  pills.innerHTML = pillsHtml;
+  filterServices();
+}
+
+function setCategoryFilter(slug) {
+  activeFilter = slug;
+  renderServicesPage();
+}
+
+function filterServices() {
+  const allSvcs = getAllServices();
+  const search = (document.getElementById('svcSearchInput').value || '').toLowerCase();
+  let filtered = allSvcs;
+  if (activeFilter !== 'todos') {
+    filtered = filtered.filter(s => s.categorySlug === activeFilter);
+  }
+  if (search) {
+    filtered = filtered.filter(s => s.name.toLowerCase().includes(search));
+  }
+  const grid = document.getElementById('svcGrid');
+  const info = document.getElementById('svcResultsInfo');
+  const noResults = document.getElementById('noResults');
+
+  info.innerHTML = `Mostrando <strong>${filtered.length}</strong> de <strong>${allSvcs.length}</strong> servicios`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    noResults.style.display = 'block';
+  } else {
+    noResults.style.display = 'none';
+    grid.innerHTML = filtered.map(s => renderServiceCard(s)).join('');
+  }
+
+  // Update pills
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  const allPills = document.querySelectorAll('.filter-pill');
+  if (activeFilter === 'todos') {
+    allPills[0].classList.add('active');
+  } else {
+    allPills.forEach(p => {
+      if (p.textContent.includes(getCategory(activeFilter).name)) p.classList.add('active');
+    });
+  }
+}
+
+// ═══════════════════════════════════════════
+// SERVICE DETAIL
+// ═══════════════════════════════════════════
+function renderDetail(idx) {
+  const allSvcs = getAllServices();
+  const s = allSvcs[idx];
+  if (!s) return;
+  const cat = getCategory(s.categorySlug);
+  const user = getUser();
+  const card = document.getElementById('detailCard');
+
+  let html = `
+    <div class="detail-header">
+      <div class="detail-meta">
+        <span class="detail-category">${cat.icon} ${cat.name}</span>
+        <span class="detail-delivery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${s.deliveryTime}</span>
+      </div>
+      <h1 class="detail-name">${s.name}</h1>
+      <div class="detail-price"><small>$</small>${s.price.toLocaleString()} <small>MXN</small></div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Datos Requeridos</div>`;
+
+  if (!user) {
+    html += `<div class="info-banner blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Debes <a onclick="navigate('login')">iniciar sesión</a> para solicitar este trámite.</span></div>`;
+  } else {
+    html += `<div class="info-banner green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Saldo disponible: <strong>$${user.balance.toLocaleString()} MXN</strong></span></div>`;
+  }
+
+  html += `<form id="orderForm" onsubmit="return handleOrder(event, ${idx})">`;
+  s.requiresData.forEach(f => {
+    const label = fieldLabels[f] || f;
+    const type = getInputType(f);
+    const ph = getPlaceholder(f);
+    html += `<div class="form-group">
+      <label class="form-label">${label}<span class="required">*</span></label>
+      <input type="${type}" class="form-input" id="field_${f}" placeholder="${ph}" ${type==='date'?'required':''}>
+    </div>`;
+  });
+
+  if (user) {
+    html += `<div class="order-section">
+      <button type="submit" class="order-btn">Solicitar Trámite — $${s.price} MXN</button>
+    </div>`;
+  } else {
+    html += `<div class="order-section">
+      <button type="button" class="order-btn" disabled>Inicia sesión para solicitar</button>
+    </div>`;
+  }
+  html += `</form></div>`;
+  card.innerHTML = html;
+}
+
+function handleOrder(e, idx) {
+  e.preventDefault();
+  const user = getUser();
+  if (!user) { showToast('Debes iniciar sesión', 'error'); return false; }
+  const s = getAllServices()[idx];
+  let valid = true;
+  let data = {};
+  s.requiresData.forEach(f => {
+    const input = document.getElementById('field_' + f);
+    const val = input.value.trim();
+    if (!val) {
+      input.classList.add('error');
+      valid = false;
+    } else {
+      input.classList.remove('error');
+      data[f] = val;
+    }
+  });
+  if (!valid) { showToast('Por favor completa todos los campos requeridos', 'error'); return false; }
+  if (user.balance < s.price) { showToast('Saldo insuficiente. Recarga tu monedero (monto mínimo: $250 MXN).', 'error'); return false; }
+
+  // Create order
+  const order = {
+    id: 'NXM-' + Date.now().toString(36).toUpperCase(),
+    serviceName: s.name,
+    price: s.price,
+    status: 'pendiente',
+    date: new Date().toISOString(),
+    data: data
+  };
+  const orders = getOrders();
+  orders.unshift(order);
+  saveOrders(orders);
+
+  // Deduct balance
+  user.balance -= s.price;
+  setUser(user);
+
+  // Transaction
+  const txns = getTransactions();
+  txns.unshift({ type: 'debit', desc: s.name, amount: s.price, date: new Date().toISOString() });
+  saveTransactions(txns);
+
+  updateNav();
+  showToast('¡Pedido realizado con éxito! Tu trámite está en proceso.', 'success');
+
+  // Reset form
+  document.getElementById('orderForm').reset();
+  return false;
+}
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  // Check stored users
+  try {
+    const users = JSON.parse(localStorage.getItem('tramfast_users')) || [];
+    const found = users.find(u => u.email === email && u.password === password);
+    if (found) {
+      setUser({ name: found.name, email: found.email, phone: found.phone, balance: found.balance });
+      updateNav();
+      showToast('Bienvenido de vuelta, ' + found.name.split(' ')[0] + '!', 'success');
+      navigate('home');
+      return;
+    }
+  } catch {}
+
+  // Demo account
+  if (email === 'demo@tramfast.io' && password === 'demo123') {
+    setUser({ name: 'Usuario Demo', email: 'demo@tramfast.io', phone: '+52 55 1234 5678', balance: 500 });
+    updateNav();
+    showToast('Bienvenido al modo demo. Tienes $500 de saldo.', 'success');
+    navigate('home');
+    return;
+  }
+
+  showToast('Credenciales incorrectas. Verifica tu correo y contraseña.', 'error');
+}
+
+function handleRegister(e) {
+  e.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const password = document.getElementById('regPassword').value;
+
+  // Store user
+  const users = JSON.parse(localStorage.getItem('tramfast_users') || '[]');
+  if (users.find(u => u.email === email)) {
+    showToast('Ya existe una cuenta con ese correo.', 'error');
+    return;
+  }
+  const newUser = { name, email, phone, password, balance: 0 };
+  users.push(newUser);
+  localStorage.setItem('tramfast_users', JSON.stringify(users));
+
+  // Auto-login
+  setUser({ name, email, phone, balance: 0 });
+  updateNav();
+  showToast('Cuenta creada exitosamente. Recarga tu saldo para comenzar.', 'success');
+  navigate('home');
+}
+
+function logout() {
+  clearUser();
+  updateNav();
+  showToast('Sesión cerrada correctamente.', 'info');
+  navigate('home');
+}
+
+// ═══════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════
+function renderDashboard() {
+  const user = getUser();
+  if (!user) { navigate('login'); return; }
+  const orders = getOrders();
+  const c = document.getElementById('dashboardContent');
+
+  const recentOrders = orders.slice(0, 5);
+  let ordersHtml = '';
+  if (recentOrders.length === 0) {
+    ordersHtml = '<div class="empty-orders"><p>Aún no tienes pedidos</p><a onclick="navigate(\'services\')">Explorar servicios</a></div>';
+  } else {
+    ordersHtml = recentOrders.map(o => {
+      const statusClass = o.status === 'completado' ? 'completado' : o.status === 'procesando' ? 'procesando' : 'pendiente';
+      const statusLabel = o.status.charAt(0).toUpperCase() + o.status.slice(1);
+      return `<div class="order-item">
+        <div class="order-item-header">
+          <div class="order-item-left">
+            <div class="order-item-name">${o.serviceName}</div>
+            <div class="order-item-meta"><span>${o.id}</span><span>${formatDate(o.date)}</span></div>
+          </div>
+          <div class="order-item-right">
+            <span class="order-status ${statusClass}">${statusLabel}</span>
+            <span class="order-item-price">$${o.price.toLocaleString()} MXN</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  c.innerHTML = `
+    <div class="dash-welcome"><h1>Hola, ${user.name.split(' ')[0]} 👋</h1><p>Resumen de tu actividad en TramFast</p></div>
+    <div class="dash-stats">
+      <div class="dash-stat-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Saldo</h3><div class="value purple">$${user.balance.toLocaleString()} MXN</div></div>
+      <div class="dash-stat-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Pedidos</h3><div class="value">${orders.length}</div></div>
+      <div class="dash-stat-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Total Gastado</h3><div class="value green">$${orders.reduce((a,b)=>a+b.price,0).toLocaleString()} MXN</div></div>
+    </div>
+    <div class="dash-section">
+      <div class="dash-section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Pedidos Recientes</div>
+      ${ordersHtml}
+      ${orders.length > 5 ? `<div style="text-align:center;margin-top:16px"><a class="btn btn-secondary" onclick="navigate('orders')">Ver todos los pedidos</a></div>` : ''}
+    </div>
+    <div class="dash-section">
+      <div class="dash-section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Acciones Rápidas</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" onclick="navigate('services')">Explorar Servicios</a>
+        <a class="btn btn-green" onclick="navigate('wallet')">Recargar Saldo</a>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════
+// ORDERS PAGE
+// ═══════════════════════════════════════════
+function renderOrders() {
+  const user = getUser();
+  if (!user) { navigate('login'); return; }
+  const orders = getOrders();
+  const c = document.getElementById('ordersContent');
+
+  let html = '<h1>Mis Pedidos</h1>';
+  if (orders.length === 0) {
+    html += '<div class="empty-orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><p>Aún no has realizado ningún pedido.</p><a onclick="navigate(\'services\')">Explorar servicios →</a></div>';
+  } else {
+    orders.forEach((o, i) => {
+      const statusClass = o.status === 'completado' ? 'completado' : o.status === 'procesando' ? 'procesando' : 'pendiente';
+      const statusLabel = o.status.charAt(0).toUpperCase() + o.status.slice(1);
+      let dataHtml = '';
+      if (o.data) {
+        dataHtml = '<div class="order-data-grid">';
+        Object.entries(o.data).forEach(([k,v]) => {
+          dataHtml += `<div class="order-data-item"><div class="label">${fieldLabels[k] || k}</div><div class="val">${v}</div></div>`;
+        });
+        dataHtml += '</div>';
+      }
+      html += `<div class="order-item" id="order-${i}">
+        <div class="order-item-header" onclick="toggleOrder(${i})">
+          <div class="order-item-left">
+            <div class="order-item-name">${o.serviceName}</div>
+            <div class="order-item-meta"><span>${o.id}</span><span>${formatDate(o.date)}</span></div>
+          </div>
+          <div class="order-item-right">
+            <span class="order-status ${statusClass}">${statusLabel}</span>
+            <span class="order-item-price">$${o.price.toLocaleString()} MXN</span>
+            <span class="order-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </div>
+        </div>
+        <div class="order-item-body">${dataHtml}</div>
+      </div>`;
+    });
+  }
+  c.innerHTML = html;
+}
+
+function toggleOrder(i) {
+  const el = document.getElementById('order-' + i);
+  el.classList.toggle('expanded');
+}
+
+// ═══════════════════════════════════════════
+// WALLET
+// ═══════════════════════════════════════════
+function renderWallet() {
+  const user = getUser();
+  if (!user) { navigate('login'); return; }
+  const txns = getTransactions();
+  const c = document.getElementById('walletContent');
+
+  let txHtml = '';
+  if (txns.length === 0) {
+    txHtml = '<p style="font-size:14px;color:var(--text-muted);text-align:center;padding:20px">No hay transacciones aún.</p>';
+  } else {
+    txns.forEach(t => {
+      const isCredit = t.type === 'credit';
+      txHtml += `<div class="tx-item">
+        <div class="tx-left">
+          <div class="tx-icon ${isCredit?'credit':'debit'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${isCredit?'<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>':'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 5 12 12 19"/>'}</svg></div>
+          <div class="tx-info"><div class="tx-desc">${t.desc}</div><div class="tx-date">${formatDate(t.date)}</div></div>
+        </div>
+        <div class="tx-amount ${isCredit?'credit':'debit'}">${isCredit?'+':'-'}$${t.amount.toLocaleString()} MXN</div>
+      </div>`;
+    });
+  }
+
+  c.innerHTML = `
+    <h1>Monedero</h1>
+    <div class="wallet-balance-card">
+      <div class="wallet-balance-label">Saldo Disponible</div>
+      <div class="wallet-balance-amount"><small>$</small>${user.balance.toLocaleString()} <small>MXN</small></div>
+    </div>
+    <div class="wallet-section">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>Recargar Saldo</h3>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px">Realiza tu transferencia a la siguiente cuenta:</p>
+      <div class="bank-info">
+        <p><strong>Banco:</strong> SANTANDER</p>
+        <p><strong>CLABE:</strong> 0146 1014 0229 4278 94</p>
+        <p><strong>Titular:</strong> EVANGELINA GARCIA</p>
+        <p><strong>Concepto:</strong> PANELTRAMITES</p>
+        <p style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light)"><strong style="color:var(--primary)">Monto mínimo de recarga: $250.00 MXN</strong></p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:16px">
+        <button class="btn btn-secondary btn-sm recharge-opt" onclick="selectRechargeAmount(250,this)">$250</button>
+        <button class="btn btn-secondary btn-sm recharge-opt" onclick="selectRechargeAmount(500,this)">$500</button>
+        <button class="btn btn-secondary btn-sm recharge-opt" onclick="selectRechargeAmount(1000,this)">$1,000</button>
+        <button class="btn btn-secondary btn-sm recharge-opt" onclick="selectRechargeAmount(2000,this)">$2,000</button>
+        <button class="btn btn-secondary btn-sm recharge-opt" onclick="selectRechargeAmount(5000,this)">$5,000</button>
+      </div>
+    </div>
+    <div class="wallet-section">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Subir Comprobante</h3>
+      <div class="upload-area" onclick="simulateUpload()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <p>Arrastra tu comprobante aquí o <span>haz clic para seleccionar</span></p>
+        <p style="font-size:12px;margin-top:4px;color:var(--text-muted)">PDF, JPG, PNG (Máx. 5MB)</p>
+      </div>
+    </div>
+    <div class="wallet-section">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Historial de Transacciones</h3>
+      <div class="tx-list">${txHtml}</div>
+    </div>
+  `;
+}
+
+function selectRechargeAmount(amount, btn) {
+  selectedRechargeAmount = amount;
+  document.querySelectorAll('.recharge-opt').forEach(b => {
+    b.classList.remove('btn-primary');
+    b.classList.add('btn-secondary');
+  });
+  btn.classList.remove('btn-secondary');
+  btn.classList.add('btn-primary');
+  showToast(`Monto seleccionado: $${amount.toLocaleString()} MXN`, 'info');
+}
+
+function simulateUpload() {
+  const user = getUser();
+  const amounts = [250, 500, 1000, 2000, 5000];
+  const amount = selectedRechargeAmount || amounts[Math.floor(Math.random() * amounts.length)];
+  user.balance += amount;
+  setUser(user);
+  const txns = getTransactions();
+  txns.unshift({ type: 'credit', desc: 'Recarga de saldo', amount: amount, date: new Date().toISOString() });
+  saveTransactions(txns);
+  updateNav();
+  selectedRechargeAmount = null;
+  showToast(`Comprobante recibido. Se agregaron $${amount.toLocaleString()} MXN a tu saldo.`, 'success');
+  renderWallet();
+}
+
+// ═══════════════════════════════════════════
+// CUSTOM SERVICES (CRUD PERSISTENCE)
+// ═══════════════════════════════════════════
+function getCustomServices() {
+  try { return JSON.parse(localStorage.getItem('tramfast_custom_services') || '[]'); } catch { return []; }
+}
+function saveCustomServices(arr) {
+  localStorage.setItem('tramfast_custom_services', JSON.stringify(arr));
+}
+function getAllServices() {
+  return [...services, ...getCustomServices()];
+}
+
+// ═══════════════════════════════════════════
+// ADMIN PAGE
+// ═══════════════════════════════════════════
+function renderAdminPage() {
+  const user = getUser();
+  if (!user) { navigate('login'); return; }
+
+  // Populate category select
+  const catSel = document.getElementById('adminCategory');
+  catSel.innerHTML = categories.map(c => `<option value="${c.slug}">${c.icon} ${c.name}</option>`).join('');
+
+  // Render filter pills
+  const pillsC = document.getElementById('adminFilterPills');
+  pillsC.innerHTML = `<button class="filter-pill ${adminFilter==='todos'?'active':''}" onclick="adminFilter='todos';renderAdminPage()">Todos</button>` +
+    categories.map(c => `<button class="filter-pill ${adminFilter===c.slug?'active':''}" onclick="adminFilter='${c.slug}';renderAdminPage()">${c.icon} ${c.name}</button>`).join('');
+
+  renderAdminList();
+}
+
+function renderAdminList() {
+  const all = getAllServices();
+  const search = (document.getElementById('adminSearchInput')?.value || '').toLowerCase();
+  let filtered = all.filter(s => {
+    if (adminFilter !== 'todos' && s.categorySlug !== adminFilter) return false;
+    if (search && !s.name.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  document.getElementById('adminResultsInfo').innerHTML = `Mostrando <strong>${filtered.length}</strong> de <strong>${all.length}</strong> servicios`;
+
+  const c = document.getElementById('adminList');
+  if (filtered.length === 0) {
+    c.innerHTML = '<div class="no-results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg><p>No se encontraron servicios.</p></div>';
+    return;
+  }
+
+  // Determine which services are custom (editable/deletable)
+  const customSlugs = getCustomServices().map((_, i) => services.length + i);
+
+  c.innerHTML = '<div class="svc-grid">' + filtered.map((s, _fi) => {
+    const realIdx = all.indexOf(s);
+    const isCustom = realIdx >= services.length;
+    const customIdx = isCustom ? realIdx - services.length : -1;
+    const cat = getCategory(s.categorySlug);
+    return `<div class="svc-card" style="border-left:3px solid ${isCustom ? 'var(--primary)' : 'var(--border)'}">
+      <div class="svc-card-top"><span class="svc-cat-badge">${cat.icon} ${cat.name}</span><span class="svc-time">${s.deliveryTime}</span></div>
+      <div class="svc-name">${s.name}</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px">Campos: ${(s.requiresData||[]).map(f=>'<span style="background:var(--bg-soft);padding:2px 8px;border-radius:100px;border:1px solid var(--border-light);margin-right:4px;display:inline-block;margin-bottom:3px">'+f+'</span>').join('')}</div>
+      <div class="svc-bottom">
+        <div class="svc-price">$${s.price.toLocaleString()} <small>MXN</small></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-secondary btn-sm" onclick="editAdminService(${realIdx})" title="Editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+          ${isCustom ? `<button class="btn btn-sm" style="background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)" onclick="deleteAdminService(${customIdx})" title="Eliminar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+function openAdminForm() {
+  document.getElementById('adminFormContainer').style.display = 'block';
+  document.getElementById('adminFormTitle').textContent = 'Nuevo Servicio';
+  document.getElementById('adminEditIdx').value = '-1';
+  document.getElementById('adminName').value = '';
+  document.getElementById('adminCategory').value = categories[0]?.slug || '';
+  document.getElementById('adminPrice').value = '';
+  document.getElementById('adminDelivery').value = '';
+  document.getElementById('adminFields').value = '';
+  document.getElementById('adminName').focus();
+  window.scrollTo({ top: document.getElementById('adminFormContainer').offsetTop - 80, behavior: 'smooth' });
+}
+
+function closeAdminForm() {
+  document.getElementById('adminFormContainer').style.display = 'none';
+}
+
+function editAdminService(realIdx) {
+  const all = getAllServices();
+  const s = all[realIdx];
+  if (!s) return;
+  document.getElementById('adminFormContainer').style.display = 'block';
+  document.getElementById('adminFormTitle').textContent = 'Editar Servicio';
+  document.getElementById('adminEditIdx').value = String(realIdx);
+  document.getElementById('adminName').value = s.name;
+  document.getElementById('adminCategory').value = s.categorySlug;
+  document.getElementById('adminPrice').value = s.price;
+  document.getElementById('adminDelivery').value = s.deliveryTime;
+  document.getElementById('adminFields').value = (s.requiresData || []).join(', ');
+  window.scrollTo({ top: document.getElementById('adminFormContainer').offsetTop - 80, behavior: 'smooth' });
+}
+
+function saveAdminService() {
+  const name = document.getElementById('adminName').value.trim();
+  const categorySlug = document.getElementById('adminCategory').value;
+  const price = parseFloat(document.getElementById('adminPrice').value) || 0;
+  const deliveryTime = document.getElementById('adminDelivery').value.trim();
+  const fieldsStr = document.getElementById('adminFields').value.trim();
+  const requiresData = fieldsStr ? fieldsStr.split(',').map(f => f.trim()).filter(Boolean) : [];
+
+  if (!name) { showToast('Ingresa el nombre del servicio', 'error'); return; }
+  if (price <= 0) { showToast('Ingresa un precio válido', 'error'); return; }
+  if (!deliveryTime) { showToast('Ingresa el tiempo de entrega', 'error'); return; }
+
+  const editIdx = parseInt(document.getElementById('adminEditIdx').value);
+  const newSvc = { name, price, deliveryTime, categorySlug, requiresData };
+
+  if (editIdx >= services.length) {
+    // Editing custom service
+    const customs = getCustomServices();
+    const ci = editIdx - services.length;
+    if (ci >= 0 && ci < customs.length) {
+      customs[ci] = newSvc;
+      saveCustomServices(customs);
+      showToast('Servicio actualizado correctamente', 'success');
+    }
+  } else if (editIdx >= 0 && editIdx < services.length) {
+    // Editing original service - save as custom override
+    const customs = getCustomServices();
+    customs.push({ ...newSvc, _replaces: editIdx });
+    saveCustomServices(customs);
+    showToast('Servicio actualizado (guardado como personalizado)', 'success');
+  } else {
+    // New service
+    const customs = getCustomServices();
+    customs.push(newSvc);
+    saveCustomServices(customs);
+    showToast('Servicio agregado correctamente', 'success');
+  }
+
+  closeAdminForm();
+  renderAdminPage();
+  renderHome();
+}
+
+function deleteAdminService(customIdx) {
+  const customs = getCustomServices();
+  if (customIdx < 0 || customIdx >= customs.length) return;
+  const svcName = customs[customIdx].name;
+  if (!confirm('¿Estás seguro de eliminar "' + svcName + '"?')) return;
+  customs.splice(customIdx, 1);
+  saveCustomServices(customs);
+  showToast('Servicio eliminado', 'success');
+  renderAdminPage();
+  renderHome();
+}
+
+// ═══════════════════════════════════════════
+// SIMULATE ORDER STATUS CHANGES
+// ═══════════════════════════════════════════
+function simulateStatusUpdate() {
+  const orders = getOrders();
+  let changed = false;
+  orders.forEach(o => {
+    if (o.status === 'pendiente' && Math.random() > 0.6) {
+      o.status = 'procesando';
+      changed = true;
+    } else if (o.status === 'procesando' && Math.random() > 0.7) {
+      o.status = 'completado';
+      changed = true;
+    }
+  });
+  if (changed) {
+    saveOrders(orders);
+  }
+}
+setInterval(simulateStatusUpdate, 15000);
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+function init() {
+  renderHome();
+  updateNav();
+  navigate('home');
+}
+init();
+</script>
+</body>
+</html>
